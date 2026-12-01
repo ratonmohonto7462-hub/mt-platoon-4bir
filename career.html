@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearly Career Plan - MT Platoon</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2;padding-bottom:30px}
+.top{background:#0a1a12;color:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center}
+.back{background:#ff4444;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:900;cursor:pointer}
+.wrap{padding:15px}
+.title{text-align:center;font-size:20px;font-weight:900;margin:10px 0 2px}
+.sub{text-align:center;font-weight:900;font-size:15px;color:#0e5d3e}
+.sub2{text-align:center;font-size:12px;color:#555;margin:5px 0 12px}
+.btn-add{background:#0e5d3e;color:#fff;padding:10px 20px;border:none;border-radius:20px;font-weight:900;display:block;margin:0 auto 12px;cursor:pointer}
+.btn-print{background:#1a4ee8;color:#fff;padding:9px 22px;border:none;border-radius:20px;font-weight:900;display:block;margin:0 auto 12px;cursor:pointer}
+.box{background:#fff;border-radius:12px;padding:10px;overflow-x:auto;border:1px solid #ddd}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th{background:#0e5d3e;color:#fff;padding:9px 5px;font-size:12px;border:1px solid #fff}
+td{border:1px solid #ddd;padding:8px 5px;text-align:center;font-size:12px}
+.btn-del{background:#ff4444;color:#fff;border:none;padding:5px 9px;border-radius:6px;font-weight:900;cursor:pointer}
+#careerModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;justify-content:center;align-items:center;padding:20px}
+.modal-box{background:#fff;width:100%;max-width:380px;border-radius:15px;padding:20px;max-height:90vh;overflow:auto}
+input{width:100%;padding:10px;margin-top:8px;border:1px solid #ccc;border-radius:8px}
+.view-only{color:#0a5c2f;text-align:center;font-weight:900;background:#d4edda;padding:10px;border-radius:10px;margin-bottom:12px}
+body:not(.is-admin) .btn-add{display:none!important}
+@media print{.top,.btn-add,.btn-print,.view-only{display:none!important}table th:last-child,table td:last-child{display:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>MT PLATOON<br>YEARLY CAREER PLAN</b><button class="back" onclick="location.href='index.html'">Back</button></div>
+<div class="wrap">
+<div id="viewBox" class="view-only" style="display:none">👁️ View Mode - শুধু দেখতে পারবেন</div>
+<div class="title">বাৎসরিক ক্যারিয়ার প্লান - ২০২৭ ইং</div>
+<div class="sub">এমটি প্লাটুন ৪ বীর</div>
+<div class="sub2">ঈদুল ফিতর : ২০-০৩-২০২৭ ইং (সম্ভাব্য) | ঈদুল আযহা : ২৬-০৫-২০২৭ ইং (সম্ভাব্য)</div>
+<button class="btn-add" onclick="openCareer()">+ Add করুন</button>
+<button class="btn-print" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+<div class="box">
+<table>
+<thead><tr><th>ক্র/নং</th><th>সেনা নং</th><th>পদবী</th><th>নাম</th><th>কোং</th><th>১ম চক্র</th><th>২য় চক্র</th><th>৩য় চক্র</th><th>৪র্থ চক্র</th><th>অন্যান্য</th><th>মন্তব্য</th><th>একশন</th></tr></thead>
+<tbody id="careerList"><tr><td colspan="12">Loading...</td></tr></tbody>
+</table>
+</div>
+</div>
+<div id="careerModal"><div class="modal-box"><h3>Add Career Plan</h3>
+<input id="cSena" placeholder="সেনা নং">
+<input id="cPodobi" placeholder="পদবী">
+<input id="cNaam" placeholder="নাম">
+<input id="cCoy" placeholder="কোং">
+<input id="c1" placeholder="১ম চক্র">
+<input id="c2" placeholder="২য় চক্র">
+<input id="c3" placeholder="৩য় চক্র">
+<input id="c4" placeholder="৪র্থ চক্র">
+<input id="cOnno" placeholder="অন্যান্য">
+<input id="cMontobbo" placeholder="মন্তব্য">
+<button style="width:100%;padding:11px;background:#0e5d3e;color:#fff;border:none;border-radius:8px;margin-top:10px;font-weight:900" onclick="saveCareer()">Save</button>
+<button style="width:100%;padding:10px;background:#ddd;border:none;border-radius:8px;margin-top:5px" onclick="closeCareer()">Cancel</button>
+</div></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getFirestore,collection,addDoc,getDocs,doc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"mt-platoon-4bir.firebaseapp.com",projectId:"mt-platoon-4bir",storageBucket:"mt-platoon-4bir.firebasestorage.app",messagingSenderId:"720139134198",appId:"1:720139134198:web:4ed98d6e53a7e741dcb8d7"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);const auth=getAuth(app);
+let isAdmin=false;
+function cleanSena(s){return String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g,'')}
+function checkAdminNow(){let sena=cleanSena(localStorage.getItem("sena_no")||localStorage.getItem("mt_army")||localStorage.getItem("pending_sena")||"");let role=String(localStorage.getItem("mt_role")||"").toUpperCase().trim();if(sena==="4521328"||role==="MT CLK"||role==="MTCLK"||role==="ADMIN"){isAdmin=true;document.body.classList.add('is-admin')}else{isAdmin=false;document.body.classList.remove('is-admin');document.getElementById('viewBox').style.display='block'}loadCareer()}
+onAuthStateChanged(auth,()=>checkAdminNow());checkAdminNow();
+window.openCareer=()=>{if(!isAdmin){alert('শুধু অ্যাডমিন');return}document.getElementById('careerModal').style.display='flex'}
+window.closeCareer=()=>{document.getElementById('careerModal').style.display='none'}
+window.saveCareer=async()=>{if(!isAdmin)return;try{await addDoc(collection(db,"careerPlan"),{sena:cSena.value,podobi:cPodobi.value,naam:cNaam.value,coy:cCoy.value,c1:c1.value,c2:c2.value,c3:c3.value,c4:c4.value,onno:cOnno.value,montobbo:cMontobbo.value,created:Date.now()});closeCareer();cSena.value=cPodobi.value=cNaam.value=cCoy.value=c1.value=c2.value=c3.value=c4.value=cOnno.value=cMontobbo.value='';loadCareer()}catch(e){alert(e.message)}};
+window.delCareer=async(id)=>{if(!isAdmin)return;if(confirm('Delete করবা?')){await deleteDoc(doc(db,"careerPlan",id));loadCareer()}};
+async function loadCareer(){try{const snap=await getDocs(collection(db,"careerPlan"));const tb=document.getElementById('careerList');tb.innerHTML='';let i=0;snap.forEach(d=>{i++;const x=d.data();tb.innerHTML+=`<tr><td>${i}</td><td>${x.sena||''}</td><td>${x.podobi||''}</td><td>${x.naam||''}</td><td>${x.coy||''}</td><td>${x.c1||''}</td><td>${x.c2||''}</td><td>${x.c3||''}</td><td>${x.c4||''}</td><td>${x.onno||''}</td><td>${x.montobbo||''}</td><td>${isAdmin?`<button class="btn-del" onclick="delCareer('${d.id}')">🗑️</button>`:''}</td></tr>`});if(i===0)tb.innerHTML='<tr><td colspan="12">কোনো ডাটা নাই</td></tr>'}catch(e){document.getElementById('careerList').innerHTML='<tr><td colspan="12">Error: '+e.message+'</td></tr>'}}
+</script>
+</body>
+</html>
