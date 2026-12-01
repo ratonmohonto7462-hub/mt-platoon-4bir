@@ -17,8 +17,7 @@ body{margin:0;font-family:sans-serif;background:#e8efe9;padding-bottom:80px}
 .searchBox{margin:12px 10px;background:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:8px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .searchBox input{border:0;outline:0;flex:1;font-size:15px}
 .card{background:#fff;border-radius:16px;padding:14px;margin:12px 10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.cardHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.cardHead h3{margin:0;color:#000;font-size:17px}
+.cardHead{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
 .btnRow{display:flex;gap:8px;flex-wrap:wrap}
 .addBtn{background:#0a6b3a;color:#fff;border:0;padding:8px 16px;border-radius:20px;font-weight:700;font-size:14px}
 .printBtn{background:#1a5fc1;color:#fff;border:0;padding:8px 16px;border-radius:20px;font-weight:700;font-size:14px}
@@ -62,21 +61,21 @@ td:last-child,th:last-child{display:none}
 <body>
 <div class="top"><button onclick="goBack()">←</button><h2>📈 Yearly Career Plan</h2><span id="totalCount">0 জন</span></div>
 <div class="subTitle"><b>বাৎসরিক ক্যারিয়ার প্ল্যান - ২০২৭ ইং<br>এমটি প্লাটুন ৪ বীর</b><div>ঈদুল ফিতরের সম্ভাব্য তারিখঃ ১০ মার্চ ২০২৭ ইং<br>ঈদুল আযহার সম্ভাব্য তারিখঃ ১৭ মে ২০২৭ ইং</div></div>
-<div class="searchBox">🔍 <input id="searchInput" placeholder="নাম / সেনা নং / পদবী দিয়ে খুঁজো..." oninput="renderCareer()"></div>
+<div class="searchBox">🔍 <input id="searchInput" placeholder="..." oninput="renderCareer()"></div>
 <div class="card">
-<div class="cardHead"><h3>📋 সবার লিস্ট</h3><div class="btnRow"><button class="printBtn" onclick="doPrint()">🖨️ Print</button><button class="addBtn" onclick="openForm()">+ Add</button></div></div>
-<button class="resetBtn" onclick="loadDefault52()">🔄 ৫২ জনের নতুন লিস্ট লোড করো</button>
-<div class="zoomBar"><button onclick="changeZoom(-0.1)">−</button><span id="zoomLabel">100%</span><button onclick="changeZoom(0.1)">+</button><button class="reset" onclick="resetZoom()">Fit Page</button></div>
+<div class="cardHead"><div class="btnRow"><button class="printBtn" onclick="doPrint()">🖨️ </button><button class="addBtn" onclick="openForm()">+ Add</button></div></div>
+<button class="resetBtn" onclick="loadDefault52()">🔄 </button>
+<div class="zoomBar"><button onclick="changeZoom(-0.1)">−</button><span id="zoomLabel">85%</span><button onclick="changeZoom(0.1)">+</button><button class="reset" onclick="resetZoom()">85%</button></div>
 <div class="zoomWrap" id="zoomWrap"><div class="zoomInner" id="zoomInner"><table><tr><th>ক্র/নং</th><th>সেনা নং</th><th>পদবী</th><th>নাম</th><th>কোং</th><th>১ম চক্র</th><th>২য় চক্র</th><th>৩য় চক্র</th><th>৪র্থ চক্র</th><th>অন্যান্য</th><th>মন্তব্য</th><th>✏️ / 🗑️</th></tr><tbody id="careerList"></tbody></table></div></div>
 <div class="count" id="emptyMsg"></div>
-<div class="count">👉 + / − দিয়ে Zoom করো, Print দিলে ফুল পেজ প্রিন্ট হবে</div>
+<div class="count"></div>
 </div>
 <div class="form" id="formPopup"><div class="formBox"><h3 id="formTitle">নতুন লোক অ্যাড করো</h3><label>সেনা নং</label><input id="fSena" placeholder="যেমন 4521328" inputmode="numeric"><label>পদবী</label><input id="fPodobi" placeholder="যেমন সৈনিক / ল্যান্স কর্পোরাল"><label>নাম</label><input id="fName" placeholder="যেমন রাকিব"><label>কোং</label><input id="fCoy" placeholder="যেমন সদর / এ / বি / সি / ডি"><label>১ম চক্র</label><input id="fC1" placeholder=""><label>২য় চক্র</label><input id="fC2" placeholder=""><label>৩য় চক্র</label><input id="fC3" placeholder=""><label>৪র্থ চক্র</label><input id="fC4" placeholder=""><label>অন্যান্য</label><input id="fOnno" placeholder=""><label>মন্তব্য</label><input id="fMontobbo" placeholder=""><button onclick="saveCareer()">সেভ করো ✅</button><button class="closeBtn" onclick="closeForm()">বাতিল</button></div></div>
 <script>
-let zoom = 1;
+let zoom = 0.85;
 function applyZoom(){ let inner=document.getElementById("zoomInner"); inner.style.transform="scale("+zoom+")"; inner.style.height=(inner.scrollHeight*zoom)+"px"; document.getElementById("zoomWrap").style.height=(inner.scrollHeight*zoom)+"px"; document.getElementById("zoomLabel").innerText=Math.round(zoom*100)+"%"; }
 function changeZoom(d){ zoom=Math.min(2,Math.max(0.3,zoom+d)); applyZoom(); }
-function resetZoom(){ let w=document.getElementById("zoomWrap").clientWidth; zoom=w/1100; applyZoom(); }
+function resetZoom(){ zoom=0.85; applyZoom(); }
 function doPrint(){ let old=zoom; zoom=1; applyZoom(); setTimeout(()=>{ window.print(); setTimeout(()=>{ zoom=old; applyZoom(); },500); },100); }
 let defaultData=[
 {sena:"4506065",podobi:"সার্জেন্ট",name:"মোঃ ইমরান আলী",coy:"সি",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
