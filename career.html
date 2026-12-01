@@ -44,15 +44,17 @@ td.name{font-weight:700;text-align:left}
 .formBox button{width:100%;padding:14px;border:0;border-radius:12px;background:#0a6b3a;color:#fff;font-size:16px;font-weight:700}
 .closeBtn{background:#eee!important;color:#000!important;margin-top:8px}
 @media print{
-@page{size:landscape;margin:8mm}
+@page{size:Legal portrait;margin:5mm}
 body{background:#fff;padding:0}
 .top,.searchBox,.zoomBar,.btnRow,.count,.form,.resetBtn{display:none!important}
 .card{margin:0;box-shadow:none;border-radius:0;padding:0}
-.subTitle{margin:0;box-shadow:none}
+.subTitle{margin:0 0 6px;box-shadow:none;padding:6px}
+.subTitle b{font-size:14px}
+.subTitle div{font-size:10px}
 .zoomWrap{overflow:visible!important;border:0;height:auto!important}
 .zoomInner{transform:none!important;width:100%!important;height:auto!important}
-table{width:100%;font-size:11px}
-th,td{padding:5px 3px}
+table{width:100%;font-size:8px}
+th,td{padding:3px 2px}
 td:last-child,th:last-child{display:none}
 }
 </style>
@@ -60,16 +62,16 @@ td:last-child,th:last-child{display:none}
 <body>
 <div class="top"><button onclick="goBack()">←</button><h2>📈 Yearly Career Plan</h2><span id="totalCount">0 জন</span></div>
 <div class="subTitle"><b>বাৎসরিক ক্যারিয়ার প্ল্যান - ২০২৭ ইং<br>এমটি প্লাটুন ৪ বীর</b><div>ঈদুল ফিতরের সম্ভাব্য তারিখঃ ১০ মার্চ ২০২৭ ইং<br>ঈদুল আযহার সম্ভাব্য তারিখঃ ১৭ মে ২০২৭ ইং</div></div>
-<div class="searchBox">🔍 <input id="searchInput" placeholder="..." oninput="renderCareer()"></div>
+<div class="searchBox">🔍 <input id="searchInput" placeholder="নাম / সেনা নং / পদবী দিয়ে খুঁজো..." oninput="renderCareer()"></div>
 <div class="card">
-<div class="cardHead"><h3>📋 </h3><div class="btnRow"><button class="printBtn" onclick="doPrint()">🖨️ </button><button class="addBtn" onclick="openForm()">+ Add</button></div></div>
-<button class="resetBtn" onclick="loadDefault52()">🔄 </button>
+<div class="cardHead"><h3>📋 সবার লিস্ট</h3><div class="btnRow"><button class="printBtn" onclick="doPrint()">🖨️ Print</button><button class="addBtn" onclick="openForm()">+ Add</button></div></div>
+<button class="resetBtn" onclick="loadDefault52()">🔄 ৫২ জনের নতুন লিস্ট লোড করো</button>
 <div class="zoomBar"><button onclick="changeZoom(-0.1)">−</button><span id="zoomLabel">100%</span><button onclick="changeZoom(0.1)">+</button><button class="reset" onclick="resetZoom()">Fit Page</button></div>
 <div class="zoomWrap" id="zoomWrap"><div class="zoomInner" id="zoomInner"><table><tr><th>ক্র/নং</th><th>সেনা নং</th><th>পদবী</th><th>নাম</th><th>কোং</th><th>১ম চক্র</th><th>২য় চক্র</th><th>৩য় চক্র</th><th>৪র্থ চক্র</th><th>অন্যান্য</th><th>মন্তব্য</th><th>✏️ / 🗑️</th></tr><tbody id="careerList"></tbody></table></div></div>
 <div class="count" id="emptyMsg"></div>
 <div class="count">👉 + / − দিয়ে Zoom করো, Print দিলে ফুল পেজ প্রিন্ট হবে</div>
 </div>
-<div class="form" id="formPopup"><div class="formBox"><h3 id="formTitle">নতুন লোক অ্যাড করো</h3><label>সেনা নং</label><input id="fSena" placeholder="" inputmode="numeric"><label>পদবী</label><input id="fPodobi" placeholder=""><label>নাম</label><input id="fName" placeholder=""><label>কোং</label><input id="fCoy" placeholder=""><label>১ম চক্র</label><input id="fC1" placeholder=""><label>২য় চক্র</label><input id="fC2" placeholder=""><label>৩য় চক্র</label><input id="fC3" placeholder=""><label>৪র্থ চক্র</label><input id="fC4" placeholder=""><label>অন্যান্য</label><input id="fOnno" placeholder=""><label>মন্তব্য</label><input id="fMontobbo" placeholder=""><button onclick="saveCareer()">✅</button><button class="closeBtn" onclick="closeForm()">❌</button></div></div>
+<div class="form" id="formPopup"><div class="formBox"><h3 id="formTitle">নতুন লোক অ্যাড করো</h3><label>সেনা নং</label><input id="fSena" placeholder="যেমন 4521328" inputmode="numeric"><label>পদবী</label><input id="fPodobi" placeholder="যেমন সৈনিক / ল্যান্স কর্পোরাল"><label>নাম</label><input id="fName" placeholder="যেমন রাকিব"><label>কোং</label><input id="fCoy" placeholder="যেমন সদর / এ / বি / সি / ডি"><label>১ম চক্র</label><input id="fC1" placeholder=""><label>২য় চক্র</label><input id="fC2" placeholder=""><label>৩য় চক্র</label><input id="fC3" placeholder=""><label>৪র্থ চক্র</label><input id="fC4" placeholder=""><label>অন্যান্য</label><input id="fOnno" placeholder=""><label>মন্তব্য</label><input id="fMontobbo" placeholder=""><button onclick="saveCareer()">সেভ করো ✅</button><button class="closeBtn" onclick="closeForm()">বাতিল</button></div></div>
 <script>
 let zoom = 1;
 function applyZoom(){ let inner=document.getElementById("zoomInner"); inner.style.transform="scale("+zoom+")"; inner.style.height=(inner.scrollHeight*zoom)+"px"; document.getElementById("zoomWrap").style.height=(inner.scrollHeight*zoom)+"px"; document.getElementById("zoomLabel").innerText=Math.round(zoom*100)+"%"; }
@@ -131,26 +133,13 @@ let defaultData=[
 {sena:"2411465",podobi:"সৈনিক (টিভিটি)",name:"মোঃ সাকিব হাসান",coy:"সদর",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""}
 ];
 function sortBySena(){ careerData.sort((a,b)=>(parseInt(a.sena)||0)-(parseInt(b.sena)||0)); }
-let careerData=[];
-let ver=localStorage.getItem("careerVersion");
-let stored=null;
+let careerData=[]; let ver=localStorage.getItem("careerVersion"); let stored=null;
 try{ stored=JSON.parse(localStorage.getItem("careerData")||"null"); }catch(e){ stored=null; }
-if(ver==="v52" && stored && stored.length>=52){ careerData=stored; }
-else{ careerData=JSON.parse(JSON.stringify(defaultData)); localStorage.setItem("careerVersion","v52"); }
+if(ver==="v52" && stored && stored.length>=52){ careerData=stored; } else{ careerData=JSON.parse(JSON.stringify(defaultData)); localStorage.setItem("careerVersion","v52"); }
 function loadDefault52(){ if(confirm("পুরানো লিস্ট মুছে ৫২ জনের নতুন লিস্ট আনবো?")){ careerData=JSON.parse(JSON.stringify(defaultData)); localStorage.setItem("careerVersion","v52"); renderCareer(); } }
-sortBySena();
-let editIndex=-1;
+sortBySena(); let editIndex=-1;
 function goBack(){ if(document.referrer){ history.back(); } else { window.location.href="index.html"; } }
-function renderCareer(){
-sortBySena();
-let q=document.getElementById("searchInput").value.toLowerCase(); let h=""; let count=0;
-careerData.forEach((c,i)=>{ let all=(c.sena+" "+c.podobi+" "+c.name+" "+c.coy+" "+c.c1+" "+c.c2+" "+c.c3+" "+c.c4+" "+c.onno+" "+c.montobbo).toLowerCase(); if(q && !all.includes(q)) return; count++; h+=`<tr><td>${count}</td><td>${c.sena||"-"}</td><td>${c.podobi||"-"}</td><td class="name">${c.name}</td><td>${c.coy||"-"}</td><td>${c.c1||"-"}</td><td>${c.c2||"-"}</td><td>${c.c3||"-"}</td><td>${c.c4||"-"}</td><td>${c.onno||"-"}</td><td>${c.montobbo||"-"}</td><td><span class="edit" onclick="editCareer(${i})">✏️</span><span class="del" onclick="delCareer(${i})">🗑️</span></td></tr>`; });
-document.getElementById("careerList").innerHTML=h;
-document.getElementById("totalCount").innerText=careerData.length+" জন";
-document.getElementById("emptyMsg").innerText=count===0?"কাউকে পাওয়া যায় নাই":"";
-localStorage.setItem("careerData",JSON.stringify(careerData)); localStorage.setItem("careerVersion","v52");
-setTimeout(applyZoom,50);
-}
+function renderCareer(){ sortBySena(); let q=document.getElementById("searchInput").value.toLowerCase(); let h=""; let count=0; careerData.forEach((c,i)=>{ let all=(c.sena+" "+c.podobi+" "+c.name+" "+c.coy+" "+c.c1+" "+c.c2+" "+c.c3+" "+c.c4+" "+c.onno+" "+c.montobbo).toLowerCase(); if(q && !all.includes(q)) return; count++; h+=`<tr><td>${count}</td><td>${c.sena||"-"}</td><td>${c.podobi||"-"}</td><td class="name">${c.name}</td><td>${c.coy||"-"}</td><td>${c.c1||"-"}</td><td>${c.c2||"-"}</td><td>${c.c3||"-"}</td><td>${c.c4||"-"}</td><td>${c.onno||"-"}</td><td>${c.montobbo||"-"}</td><td><span class="edit" onclick="editCareer(${i})">✏️</span><span class="del" onclick="delCareer(${i})">🗑️</span></td></tr>`; }); document.getElementById("careerList").innerHTML=h; document.getElementById("totalCount").innerText=careerData.length+" জন"; document.getElementById("emptyMsg").innerText=count===0?"কাউকে পাওয়া যায় নাই":""; localStorage.setItem("careerData",JSON.stringify(careerData)); localStorage.setItem("careerVersion","v52"); setTimeout(applyZoom,50); }
 function openForm(){ editIndex=-1; document.getElementById("formTitle").innerText="নতুন লোক অ্যাড করো"; ["fSena","fPodobi","fName","fCoy","fC1","fC2","fC3","fC4","fOnno","fMontobbo"].forEach(id=>document.getElementById(id).value=""); document.getElementById("formPopup").style.display="flex"; }
 function closeForm(){ document.getElementById("formPopup").style.display="none"; }
 function editCareer(i){ editIndex=i; let c=careerData[i]; document.getElementById("formTitle").innerText="এডিট করো - "+c.name; document.getElementById("fSena").value=c.sena||""; document.getElementById("fPodobi").value=c.podobi||""; document.getElementById("fName").value=c.name||""; document.getElementById("fCoy").value=c.coy||""; document.getElementById("fC1").value=c.c1||""; document.getElementById("fC2").value=c.c2||""; document.getElementById("fC3").value=c.c3||""; document.getElementById("fC4").value=c.c4||""; document.getElementById("fOnno").value=c.onno||""; document.getElementById("fMontobbo").value=c.montobbo||""; document.getElementById("formPopup").style.display="flex"; }
