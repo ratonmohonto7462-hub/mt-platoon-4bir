@@ -11,158 +11,154 @@ body{margin:0;font-family:sans-serif;background:#e8efe9;padding-bottom:80px}
 .top button{background:#fff;color:#0a6b3a;border:0;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:800}
 .top h2{margin:0;font-size:19px;flex:1}
 .top span{background:#fff;color:#0a6b3a;padding:6px 14px;border-radius:20px;font-weight:700;font-size:14px}
+.subTitle{text-align:center;background:#fff;margin:12px 10px 0;padding:12px 8px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.subTitle b{font-size:17px;color:#000}
+.subTitle div{font-size:12px;color:#555;margin-top:6px;line-height:1.6}
 .searchBox{margin:12px 10px;background:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:8px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .searchBox input{border:0;outline:0;flex:1;font-size:15px}
 .card{background:#fff;border-radius:16px;padding:14px;margin:12px 10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .cardHead{display:flex;align-items:center;justify-content:space-between}
 .cardHead h3{margin:0;color:#000;font-size:17px}
 .addBtn{background:#0a6b3a;color:#fff;border:0;padding:8px 18px;border-radius:20px;font-weight:700;font-size:14px}
-table{width:100%;border-collapse:collapse;margin-top:12px;color:#000;font-size:14px}
-th{border:1px solid #999;padding:9px 6px;background:#f2f2f2;text-align:center}
-td{border:1px solid #999;padding:9px 6px;text-align:center}
+.wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;color:#000;font-size:13px;min-width:1100px}
+th{border:1px solid #999;padding:9px 6px;background:#f2f2f2;text-align:center;white-space:nowrap}
+td{border:1px solid #999;padding:9px 6px;text-align:center;white-space:nowrap}
 td.name{font-weight:700}
-.call{color:#0a6b3a;font-size:18px;text-decoration:none}
 .del{font-size:16px;cursor:pointer}
 .edit{font-size:16px;cursor:pointer;margin-right:6px}
 .count{padding:10px;text-align:center;color:#666;font-size:13px}
 .form{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:50}
-.formBox{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;padding-bottom:30px}
+.formBox{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;padding-bottom:30px;max-height:90vh;overflow-y:auto}
 .formBox h3{margin:0 0 14px}
-.formBox input{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;margin-bottom:10px;font-size:15px;outline:0}
+.formBox label{font-size:13px;color:#555}
+.formBox input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;margin-bottom:10px;margin-top:4px;font-size:15px;outline:0}
 .formBox button{width:100%;padding:14px;border:0;border-radius:12px;background:#0a6b3a;color:#fff;font-size:16px;font-weight:700}
 .closeBtn{background:#eee!important;color:#000!important;margin-top:8px}
 </style>
 </head>
 <body>
-
 <div class="top">
-  <button onclick="goBack()">←</button>
-  <h2>🚛 Yearly Career Plan</h2>
-  <span id="totalCount">0 জন</span>
+<button onclick="goBack()">←</button>
+<h2>📈 Yearly Career Plan</h2>
+<span id="totalCount">0 জন</span>
 </div>
 
-<div class="searchBox">
-  🔍 <input id="searchInput" placeholder="নাম / SL / জেলা দিয়ে খুঁজো..." oninput="renderCareer()">
+<div class="subTitle">
+<b>বাৎসরিক ক্যারিয়ার প্ল্যান - ২০২৭</b>
+<div>ঈদুল ফিতর : ২৯ মার্চ | ঈদুল আযহা : ০৬ জুন | দুর্গা পূজা : ২১ অক্টোবর</div>
 </div>
+
+<div class="searchBox">🔍 <input id="searchInput" placeholder="নাম / সেনা নং / পদবী দিয়ে খুঁজো..." oninput="renderCareer()"></div>
 
 <div class="card">
-  <div class="cardHead">
-    <h3>📋 সবার লিস্ট</h3>
-    <button class="addBtn" onclick="openForm()">+ Add</button>
-  </div>
-
-  <div style="overflow-x:auto">
-  <table>
-    <tr>
-      <th>SL</th>
-      <th>নাম</th>
-      <th>মোবাইল</th>
-      <th>জেলা</th>
-      <th>✏️ / 🗑️</th>
-    </tr>
-    <tbody id="careerList"></tbody>
-  </table>
-  </div>
-  <div class="count" id="emptyMsg"></div>
+<div class="cardHead"><h3>📋 সবার লিস্ট</h3><button class="addBtn" onclick="openForm()">+ Add</button></div>
+<div class="wrap">
+<table>
+<tr><th>ক্র/নং</th><th>সেনা নং</th><th>পদবী</th><th>নাম</th><th>কোং</th><th>১ম চক্র</th><th>২য় চক্র</th><th>৩য় চক্র</th><th>৪র্থ চক্র</th><th>অন্যান্য</th><th>মন্তব্য</th><th>✏️ / 🗑️</th></tr>
+<tbody id="careerList"></tbody>
+</table>
+</div>
+<div class="count" id="emptyMsg"></div>
+<div class="count">👉 ডানে টান দিলে বাকি কলাম দেখা যাবে</div>
 </div>
 
-<!-- Add / Edit Form -->
 <div class="form" id="formPopup">
-  <div class="formBox">
-    <h3 id="formTitle">নতুন লোক অ্যাড করো</h3>
-    <input id="fSl" placeholder="SL / Army No - যেমন 541" inputmode="numeric">
-    <input id="fName" placeholder="নাম - যেমন রাকিব">
-    <input id="fPhone" placeholder="মোবাইল নাম্বার - যেমন 01757..." inputmode="numeric">
-    <input id="fDist" placeholder="জেলা - যেমন দিনাজপুর">
-    <button onclick="saveCareer()">সেভ করো ✅</button>
-    <button class="closeBtn" onclick="closeForm()">বাতিল</button>
-  </div>
+<div class="formBox">
+<h3 id="formTitle">নতুন লোক অ্যাড করো</h3>
+<label>সেনা নং</label><input id="fSena" placeholder="যেমন 4521328" inputmode="numeric">
+<label>পদবী</label><input id="fPodobi" placeholder="যেমন সৈনিক / ল্যান্স কর্পোরাল">
+<label>নাম</label><input id="fName" placeholder="যেমন রাকিব">
+<label>কোং</label><input id="fCoy" placeholder="যেমন A / B / C / D">
+<label>১ম চক্র</label><input id="fC1" placeholder="যেমন ছুটি / ডিউটি">
+<label>২য় চক্র</label><input id="fC2" placeholder="">
+<label>৩য় চক্র</label><input id="fC3" placeholder="">
+<label>৪র্থ চক্র</label><input id="fC4" placeholder="">
+<label>অন্যান্য</label><input id="fOnno" placeholder="">
+<label>মন্তব্য</label><input id="fMontobbo" placeholder="">
+<button onclick="saveCareer()">সেভ করো ✅</button>
+<button class="closeBtn" onclick="closeForm()">বাতিল</button>
+</div>
 </div>
 
 <script>
-let careerData = JSON.parse(localStorage.getItem("careerData") || `[
-  {"sl":"541","name":"রাকিব","phone":"01757752555","dist":""},
-  {"sl":"542","name":"আরিফ","phone":"01737003661","dist":"দিনাজপুর"},
-  {"sl":"543","name":"পিন্টু","phone":"01715317081","dist":""},
-  {"sl":"544","name":"মাসুম","phone":"01788101474","dist":""},
-  {"sl":"545","name":"সাদ্দাম","phone":"01762050979","dist":""},
-  {"sl":"547","name":"সুজন","phone":"01722781542","dist":"ফরিদপুর"},
-  {"sl":"548","name":"রিয়াজ","phone":"01865374967","dist":"ঢাকা"},
-  {"sl":"549","name":"রাসেল","phone":"01797363680","dist":"গাইবান্ধা"}
-]`);
-let editIndex = -1;
-
-function goBack(){
-  if(document.referrer){ history.back(); }
-  else { window.location.href = "index.html"; }
+let raw = JSON.parse(localStorage.getItem("careerData") || "[]");
+let careerData = [];
+if(raw.length && raw[0].sl){
+  careerData = raw.map(c=>({sena:c.sl||"",podobi:"",name:c.name||"",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:"",phone:c.phone||"",dist:c.dist||""}));
+  localStorage.setItem("careerData", JSON.stringify(careerData));
+} else if(raw.length){
+  careerData = raw;
+} else {
+  careerData = [
+    {sena:"541",podobi:"",name:"রাকিব",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
+    {sena:"542",podobi:"",name:"আরিফ",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
+    {sena:"543",podobi:"",name:"পিন্টু",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
+    {sena:"544",podobi:"",name:"মাসুম",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
+    {sena:"545",podobi:"",name:"সাদ্দাম",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
+    {sena:"547",podobi:"",name:"সুজন",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
+    {sena:"548",podobi:"",name:"রিয়াজ",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""},
+    {sena:"549",podobi:"",name:"রাসেল",coy:"",c1:"",c2:"",c3:"",c4:"",onno:"",montobbo:""}
+  ];
 }
-
+let editIndex = -1;
+function goBack(){ if(document.referrer){ history.back(); } else { window.location.href = "index.html"; } }
 function renderCareer(){
   let q = document.getElementById("searchInput").value.toLowerCase();
-  let h = "";
-  let count = 0;
+  let h = ""; let count = 0;
   careerData.forEach((c,i)=>{
-    if(q && !(c.name.toLowerCase().includes(q) || c.sl.includes(q) || c.dist.toLowerCase().includes(q) || c.phone.includes(q))) return;
+    let all = (c.sena+" "+c.podobi+" "+c.name+" "+c.coy+" "+c.c1+" "+c.c2+" "+c.c3+" "+c.c4+" "+c.onno+" "+c.montobbo).toLowerCase();
+    if(q && !all.includes(q)) return;
     count++;
-    h += `<tr>
-      <td>${c.sl}</td>
-      <td class="name">${c.name}</td>
-      <td><a class="call" href="tel:${c.phone}">📞 ${c.phone}</a></td>
-      <td>${c.dist || "-"}</td>
-      <td><span class="edit" onclick="editCareer(${i})">✏️</span><span class="del" onclick="delCareer(${i})">🗑️</span></td>
-    </tr>`;
+    h += `<tr><td>${count}</td><td>${c.sena||"-"}</td><td>${c.podobi||"-"}</td><td class="name">${c.name}</td><td>${c.coy||"-"}</td><td>${c.c1||"-"}</td><td>${c.c2||"-"}</td><td>${c.c3||"-"}</td><td>${c.c4||"-"}</td><td>${c.onno||"-"}</td><td>${c.montobbo||"-"}</td><td><span class="edit" onclick="editCareer(${i})">✏️</span><span class="del" onclick="delCareer(${i})">🗑️</span></td></tr>`;
   });
   document.getElementById("careerList").innerHTML = h;
   document.getElementById("totalCount").innerText = careerData.length + " জন";
   document.getElementById("emptyMsg").innerText = count===0 ? "কাউকে পাওয়া যায় নাই" : "";
   localStorage.setItem("careerData", JSON.stringify(careerData));
 }
-
 function openForm(){
   editIndex = -1;
   document.getElementById("formTitle").innerText = "নতুন লোক অ্যাড করো";
-  document.getElementById("fSl").value = "";
-  document.getElementById("fName").value = "";
-  document.getElementById("fPhone").value = "";
-  document.getElementById("fDist").value = "";
+  ["fSena","fPodobi","fName","fCoy","fC1","fC2","fC3","fC4","fOnno","fMontobbo"].forEach(id=>document.getElementById(id).value="");
   document.getElementById("formPopup").style.display = "flex";
 }
 function closeForm(){ document.getElementById("formPopup").style.display = "none"; }
-
 function editCareer(i){
-  editIndex = i;
-  let c = careerData[i];
+  editIndex = i; let c = careerData[i];
   document.getElementById("formTitle").innerText = "এডিট করো - " + c.name;
-  document.getElementById("fSl").value = c.sl;
-  document.getElementById("fName").value = c.name;
-  document.getElementById("fPhone").value = c.phone;
-  document.getElementById("fDist").value = c.dist;
+  document.getElementById("fSena").value = c.sena||"";
+  document.getElementById("fPodobi").value = c.podobi||"";
+  document.getElementById("fName").value = c.name||"";
+  document.getElementById("fCoy").value = c.coy||"";
+  document.getElementById("fC1").value = c.c1||"";
+  document.getElementById("fC2").value = c.c2||"";
+  document.getElementById("fC3").value = c.c3||"";
+  document.getElementById("fC4").value = c.c4||"";
+  document.getElementById("fOnno").value = c.onno||"";
+  document.getElementById("fMontobbo").value = c.montobbo||"";
   document.getElementById("formPopup").style.display = "flex";
 }
-
 function saveCareer(){
-  let sl = document.getElementById("fSl").value.trim();
+  let sena = document.getElementById("fSena").value.trim();
+  let podobi = document.getElementById("fPodobi").value.trim();
   let name = document.getElementById("fName").value.trim();
-  let phone = document.getElementById("fPhone").value.trim();
-  let dist = document.getElementById("fDist").value.trim();
-  if(!sl || !name){ alert("SL আর নাম অবশ্যই দিতে হবে!"); return; }
-  if(editIndex >= 0){
-    careerData[editIndex] = {sl, name, phone, dist};
-  } else {
-    careerData.push({sl, name, phone, dist});
-  }
-  careerData.sort((a,b)=> a.sl - b.sl);
-  closeForm();
-  renderCareer();
+  let coy = document.getElementById("fCoy").value.trim();
+  let c1 = document.getElementById("fC1").value.trim();
+  let c2 = document.getElementById("fC2").value.trim();
+  let c3 = document.getElementById("fC3").value.trim();
+  let c4 = document.getElementById("fC4").value.trim();
+  let onno = document.getElementById("fOnno").value.trim();
+  let montobbo = document.getElementById("fMontobbo").value.trim();
+  if(!sena || !name){ alert("সেনা নং আর নাম অবশ্যই দিতে হবে!"); return; }
+  let obj = {sena,podobi,name,coy,c1,c2,c3,c4,onno,montobbo};
+  if(editIndex >= 0){ careerData[editIndex] = obj; } else { careerData.push(obj); }
+  careerData.sort((a,b)=> (a.sena||"").localeCompare(b.sena||""));
+  closeForm(); renderCareer();
 }
-
 function delCareer(i){
-  if(confirm(careerData[i].name + " কে ডিলিট করবা?")){
-    careerData.splice(i,1);
-    renderCareer();
-  }
+  if(confirm(careerData[i].name + " কে ডিলিট করবা?")){ careerData.splice(i,1); renderCareer(); }
 }
-
 renderCareer();
 </script>
 </body>
