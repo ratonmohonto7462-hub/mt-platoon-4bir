@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle X-Ray - MT Platoon 4 BIR</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f2f2f2}
+.topBar{background:#122e18;color:#fff;padding:14px;text-align:center;font-weight:900;font-size:18px}
+.plan{background:#fff;margin:12px;border-radius:16px;padding:14px;text-align:center;border:2px solid #ffcc00}
+.plan b{font-size:18px}
+.plan p{color:#555;font-size:13px}
+.secTitle{padding:6px 14px;font-weight:900;font-size:18px}
+.secTitle span{color:#0a6b3a}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:10px 16px;border:2px solid #0a6b3a;border-radius:20px;background:#fff;font-weight:800;cursor:pointer}
+.tabs button.active{background:#0a6b3a;color:#ffcc00}
+.bannerWrap{padding:0 12px 10px}
+.banner{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none}
+.banner::-webkit-scrollbar{display:none}
+.slide{min-width:100%;scroll-snap-align:center;position:relative;background:#000;border-radius:18px;overflow:hidden;height:260px;display:flex;align-items:center;justify-content:center}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 55%)}
+.slideInfo{position:absolute;left:14px;bottom:14px;z-index:2;color:#fff}
+.slideInfo b{font-size:22px;display:block}
+.slideInfo span{font-size:13px;background:#ffcc00;color:#000;padding:3px 10px;border-radius:20px;font-weight:800}
+.xrayBadge{position:absolute;top:12px;right:12px;z-index:2;background:#ff0000;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.dots{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.dot{width:8px;height:8px;background:#ccc;border-radius:50%;transition:.3s}
+.dot.active{width:26px;background:#0a6b3a;border-radius:10px}
+.hint{text-align:center;color:#888;font-size:12px;padding-bottom:16px}
+</style>
+</head>
+<body>
+<div class="topBar">MT PLATOON 4 BIR</div>
+<div class="plan"><b>📋 YEARLY CAREER PLAN - 2027</b><p>উপরে তোমার ৫২ জনের টেবিল থাকবে<br>তার নিচে এই ব্যানারটা</p></div>
+<div class="secTitle">🚛 <span>VEHICLE X-RAY VIEW</span></div>
+<div class="tabs" id="tabs">
+<button class="active" onclick="goTo(0)">🏍️ মোটর সাইকেল</button>
+<button onclick="goTo(1)">🚙 জীপ</button>
+<button onclick="goTo(2)">🛻 পিকআপ</button>
+<button onclick="goTo(3)">🚛 ৩ টন</button>
+<button onclick="goTo(4)">🚌 বাস</button>
+</div>
+<div class="bannerWrap">
+<div class="banner" id="banner">
+<div class="slide"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"><div class="xrayBadge">☢️ X-RAY</div><div class="slideInfo"><b>মোটর সাইকেল</b><span>Tap করে X-Ray দেখো</span></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80"><div class="xrayBadge">☢️ X-RAY</div><div class="slideInfo"><b>জীপ</b><span>Tap করে X-Ray দেখো</span></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80"><div class="xrayBadge">☢️ X-RAY</div><div class="slideInfo"><b>পিকআপ</b><span>Tap করে X-Ray দেখো</span></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1519003722824-194d2b6b3a2d?w=800&q=80"><div class="xrayBadge">☢️ X-RAY</div><div class="slideInfo"><b>৩ টন</b><span>Tap করে X-Ray দেখো</span></div></div>
+<div class="slide"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&q=80"><div class="xrayBadge">☢️ X-RAY</div><div class="slideInfo"><b>বাস</b><span>Tap করে X-Ray দেখো</span></div></div>
+</div>
+<div class="dots" id="dots"></div>
+<div class="hint">👆 আঙুল দিয়া ডানে-বামে টান দাও</div>
+</div>
+<script>
+let banner=document.getElementById('banner');
+let dotsBox=document.getElementById('dots');
+let tabs=document.querySelectorAll('#tabs button');
+for(let i=0;i<5;i++){ let d=document.createElement('div'); d.className='dot'+(i==0?' active':''); d.onclick=()=>goTo(i); dotsBox.appendChild(d); }
+let dots=document.querySelectorAll('.dot');
+function setActive(n){
+dots.forEach((d,i)=>d.classList.toggle('active',i==n));
+tabs.forEach((t,i)=>t.classList.toggle('active',i==n));
+}
+function goTo(n){ banner.scrollTo({left:n*banner.clientWidth,behavior:'smooth'}); setActive(n); }
+banner.addEventListener('scroll',()=>{
+let n=Math.round(banner.scrollLeft/banner.clientWidth);
+setActive(n);
+});
+setInterval(()=>{
+let n=Math.round(banner.scrollLeft/banner.clientWidth);
+goTo((n+1)%5);
+},4000);
+</script>
+</body>
+</html>
