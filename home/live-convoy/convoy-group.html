@@ -23,32 +23,32 @@ button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;f
 <b>গ্রুপের নাম / ছবি</b>
 <input id="groupName" placeholder="গ্রুপের নাম - যেমন: ঢাকা টু ঘাটাইল" value="ঢাকা টু ঘাটাইল">
 <input id="groupCode" value="PLATOON-4" placeholder="গ্রুপ কোড - PLATOON-4">
-<button class="blue" onclick="saveGroup()">গ্রুপ সেভ করো</button>
+<button class="blue" onclick="saveGroup()">✅</button>
 <p style="margin-top:8px">গ্রুপ: <b id="groupShow">ঢাকা টু ঘাটাইল</b> | কোড: <b>PLATOON-4</b></p>
 </div>
 
 <div class="card">
-<b>১. মেম্বার + গাড়ি একসাথে অ্যাড করো</b>
-<p style="margin-top:6px;color:#2563eb;font-weight:bold">👤 সদস্যের তথ্য</p>
-<input id="senaNo" placeholder="সেনা নং - যেমন: ১২৩৪৫৬৭">
-<select id="podobi"><option>পদবি বাছো</option><option>সৈনিক</option><option>ল্যান্স কর্পোরাল</option><option>কর্পোরাল</option><option>সার্জেন্ট</option><option>ওয়ারেন্ট অফিসার</option><option>লেফটেন্যান্ট</option><option>ক্যাপ্টেন</option></select>
-<input id="nam" placeholder="নাম - যেমন: রতন">
-<input id="baNo" placeholder="বি এ নং - যেমন: BA-১২৩৪৫">
-<input id="mobile" placeholder="মোবাইল নম্বর - যেমন: ০১৭৩৭৯১২০৯৪">
-<p style="margin-top:10px;color:#b45309;font-weight:bold">🚛 গাড়ির তথ্য</p>
-<select id="gariProkar"><option>গাড়ির প্রকার বাছো</option><option>পিকআপ</option><option>ট্রাক</option><option>জিপ</option><option>বাস</option><option>অ্যাম্বুলেন্স</option></select>
-<input id="serial" type="number" placeholder="সিরিয়াল নং - কত নাম্বার গাড়ি? ১, ২, ৩">
-<textarea id="montobbo" placeholder="মন্তব্য - যেমন: সামনে থাকবো, পানি আছে"></textarea>
-<button class="green" onclick="addMember()">+ মেম্বার + গাড়ি অ্যাড করো</button>
+<b>🕴️মুভ জনবল</b>
+<p style="margin-top:6px;color:#2563eb;font-weight:bold">এ্যাড</p>
+<input id="senaNo" placeholder="সেনা নং">
+<select id="podobi"><option>পদবি</option><option>সৈনিক</option><option>ল্যান্স কর্পোরাল</option><option>কর্পোরাল</option><option>সার্জেন্ট</option><option></option><option></option><option>ক্যাপ্টেন</option></select>
+<input id="nam" placeholder="নাম">
+<input id="baNo" placeholder="বিএ নং">
+<input id="mobile" placeholder="মোবাইল নম্বর">
+<p style="margin-top:10px;color:#b45309;font-weight:bold">🚛 গাড়ি</p>
+<select id="gariProkar"><option>গাড়ির প্রকার</option><option>জীপ</option><option>পিকআপ</option><option>৩ টন</option><option>এসি বাস</option><option>নন এসি বাস</option></select>
+<input id="serial" type="number" placeholder="সিরিয়াল নং? ১, ২, ৩">
+<textarea id="montobbo" placeholder="মন্তব্য"></textarea>
+<button class="green" onclick="addMember()">✅</button>
 </div>
 
 <div class="card">
-<b>২. লাইভ - কে কোথায়, স্পিড কত</b>
-<p style="color:#64748b;margin-top:4px">Allow দিলে তোমার স্পিড এখানে দেখা যাইবো।</p>
+<b>লাইভ</b>
+<p style="color:#64748b;margin-top:4px">Allow</p>
 <div id="list"></div>
 </div>
 
-<a href="live-map.html"><button class="blue">🗺️ লাইভ ম্যাপ দেখো - সবাই সবারটা</button></a>
+<a href="live-map.html"><button class="blue">🗺️ লাইভ ম্যাপ</button></a>
 
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
@@ -64,7 +64,7 @@ var WALKIE_CONVOY = "CONVOY-01";
 function saveGroup(){
 GROUP_CODE = document.getElementById('groupCode').value.trim().toUpperCase() || "PLATOON-4";
 document.getElementById('groupShow').innerText = document.getElementById('groupName').value;
-alert("গ্রুপ সেভ হইছে! কোড: "+GROUP_CODE);
+alert("গ্রুপ সেভ);
 loadMembers();
 }
 
