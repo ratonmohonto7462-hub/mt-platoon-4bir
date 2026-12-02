@@ -23,21 +23,22 @@ button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;f
 <b style="font-size:22px">👥 কনভয় গ্রুপ</b>
 <div class="card">
 <b>মুভের তথ্য</b>
+<input id="movecommander" placeholder="মুভে কমান্ডার " value="">
 <input id="groupName" placeholder="মুভের নাম" value="">
-<input id="groupCode" value="PLATOON-4" placeholder="গ্রুপ কোড - PLATOON-4">
+<input id="groupCode" value="PLATOON-4" placeholder="কনভয় কোড">
 <button class="blue" onclick="saveGroup()">✅ সেভ</button>
 <p style="margin-top:8px">কনভয়<b id="groupShow"></b> | কোড: <b id="groupCodeShow">PLATOON-4</b></p>
 </div>
 <div class="card">
-<b>🕴️ মুভ জনবল</b>
+<b>📵চালক🚭</b>
 <p style="margin-top:6px;color:#2563eb;font-weight:bold"></p>
 <input id="senaNo" placeholder="সেনা নং" inputmode="numeric">
 <select id="podobi"><option>পদবি</option><option>সৈনিক</option><option>ল্যান্স কর্পোরাল</option><option>কর্পোরাল</option><option>সার্জেন্ট</option></select>
 <input id="nam" placeholder="নাম">
-<input id="baNo" placeholder="বিএ নং">
 <input id="mobile" placeholder="মোবাইল নম্বর" inputmode="numeric">
 <p style="margin-top:10px;color:#b45309;font-weight:bold">🚛 গাড়ি</p>
 <select id="gariProkar"><option>গাড়ির প্রকার</option><option>জীপ</option><option>পিকআপ</option><option>৩ টন</option><option>এসি বাস</option><option>নন এসি বাস</option></select>
+<input id="baNo" placeholder="গাড়ীর বিএ নং">
 <input id="serial" type="number" placeholder="সিরিয়াল নং">
 <textarea id="montobbo" placeholder="মন্তব্য"></textarea>
 <button class="green" onclick="addMember()">✅ অ্যাড</button>
