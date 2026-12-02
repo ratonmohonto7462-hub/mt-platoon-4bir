@@ -27,9 +27,9 @@
 <div id="map"></div>
 <div id="topBar">
 <b>🚛 কনভয় লাইভ</b>
-<p>শুধু তোমার সেনা নং দাও</p>
-<input id="amarSenaNo" placeholder="সেনা নং - যেমন 4521328" inputmode="numeric">
-<button onclick="joinGroup()">✅ লগইন</button>
+<p>সেনা নং</p>
+<input id="amarSenaNo" placeholder="সেনা নং" inputmode="numeric">
+<button onclick="joinGroup()">লগইন</button>
 <p id="welcome" style="text-align:center;font-weight:bold;color:#16a34a;margin-top:5px"></p>
 </div>
 <div id="convoyBar"><b>কনভয় - <span id="totalText">0 জন</span></b> <span id="chipList"></span></div>
@@ -62,7 +62,7 @@ if(!amarSenaNo){alert("সেনা নং দাও দোস্ত");return;}
 localStorage.setItem('mt_sena_no', amarSenaNo);
 db.ref('convoy/'+groupCode+'/members/'+amarSenaNo).once('value', function(snap){
 var me = snap.val();
-if(!me){ alert("তোমার সেনা নং পাই নাই দোস্ত! অ্যাডমিন (জুয়েল) রে কও তোমারে অ্যাড করতে।"); localStorage.removeItem('mt_sena_no'); return; }
+if(!me){ alert("তোমার সেনা নং পাই নাই দোস্ত! অ্যাডমিন (রতন) রে কও তোমারে অ্যাড করতে।"); localStorage.removeItem('mt_sena_no'); return; }
 alreadyJoined=true;
 amarInfo = me;
 document.getElementById('topBar').style.display='none';
