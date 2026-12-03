@@ -64,7 +64,6 @@ td:last-child,th:last-child{display:none}
 <div class="searchBox">🔍 <input id="searchInput" placeholder="..." oninput="renderCareer()"></div>
 <div class="card">
 <div class="cardHead"><div class="btnRow"><button class="printBtn" onclick="doPrint()">🖨️ </button><button class="addBtn" onclick="openForm()">+ Add</button></div></div>
-<button class="resetBtn" onclick="loadDefault52()">🔄 </button>
 <div class="zoomBar"><button onclick="changeZoom(-0.1)">−</button><span id="zoomLabel">85%</span><button onclick="changeZoom(0.1)">+</button><button class="reset" onclick="resetZoom()">85%</button></div>
 <div class="zoomWrap" id="zoomWrap"><div class="zoomInner" id="zoomInner"><table><tr><th>ক্র/নং</th><th>সেনা নং</th><th>পদবী</th><th>নাম</th><th>কোং</th><th>১ম চক্র</th><th>২য় চক্র</th><th>৩য় চক্র</th><th>৪র্থ চক্র</th><th>অন্যান্য</th><th>মন্তব্য</th><th>✏️ / 🗑️</th></tr><tbody id="careerList"></tbody></table></div></div>
 <div class="count" id="emptyMsg"></div>
