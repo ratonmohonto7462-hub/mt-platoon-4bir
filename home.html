@@ -40,18 +40,18 @@ document.getElementById('weatherRain').textContent=rain+'%';
 document.getElementById('weatherHum').textContent=hum+'%';
 document.getElementById('weatherWind').textContent=wind+' কিমি/ঘ';
 var icon='☀️', msg='', bg='';
-if(code<=1){ icon='☀️'; msg='আজকে রোদ, জীপ নিয়া ঘুরতে বের হন'; bg='linear-gradient(135deg,#f6a609,#ff7b00)'; }
-else if(code<=3){ icon='⛅'; msg='আজকে মেঘলা, জীপ চালানোর জন্য ভালো দিন'; bg='linear-gradient(135deg,#5b7a99,#2f4b66)'; }
-else if(code<=67 || (code>=80 && code<=82)){ icon='🌧️'; msg='আজকে বৃষ্টি, জীপ নিয়া সাবধানে যাইয়েন'; bg='linear-gradient(135deg,#1e6fd9,#0a4db3)'; }
-else if(code>=71 && code<=77){ icon='❄️'; msg='আজকে ঠান্ডা, গরম কাপড় নিয়া বের হন'; bg='linear-gradient(135deg,#4a90d9,#1c3a5e)'; }
-else if(code>=95){ icon='⛈️'; msg='আজকে ঝড়-বৃষ্টি, জরুরি ছাড়া বের হইয়েন না'; bg='linear-gradient(135deg,#333,#000)'; }
-else { icon='🌦️'; msg='আজকে মিশ্র আবহাওয়া, সাবধানে চলাচল করেন'; }
+if(code<=1){ icon='☀️'; msg='এখন রোদ'; bg='linear-gradient(135deg,#f6a609,#ff7b00)'; }
+else if(code<=3){ icon='⛅'; msg='এখন মেঘলা'; bg='linear-gradient(135deg,#5b7a99,#2f4b66)'; }
+else if(code<=67 || (code>=80 && code<=82)){ icon='🌧️'; msg='এখন বৃষ্টি'; bg='linear-gradient(135deg,#1e6fd9,#0a4db3)'; }
+else if(code>=71 && code<=77){ icon='❄️'; msg='এখন ঠান্ডা'; bg='linear-gradient(135deg,#4a90d9,#1c3a5e)'; }
+else if(code>=95){ icon='⛈️'; msg='এখন ঝর বৃষ্টি'; bg='linear-gradient(135deg,#333,#000)'; }
+else { icon='🌦️'; msg='এখন মিশ্র আবহাওয়া'; }
 document.getElementById('weatherIcon').textContent=icon;
 document.getElementById('weatherMsg').textContent=msg;
 box.style.background=bg;
 }).catch(e=>{
 document.getElementById('weatherTemp').textContent='28°C';
-document.getElementById('weatherMsg').textContent='আজকে বৃষ্টি, জীপ নিয়া সাবধানে যাইয়েন';
+document.getElementById('weatherMsg').textContent='এখন বৃষ্টি';
 document.getElementById('weatherRain').textContent='70%';
 document.getElementById('weatherHum').textContent='82%';
 document.getElementById('weatherWind').textContent='15 কিমি/ঘ';
