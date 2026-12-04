@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>পিওএল লেজার</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POL Ledger</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000}
 .top{background:#122e18;padding:8px 6px;display:flex;align-items:center;gap:6px;color:#fff;position:sticky;top:0;z-index:20}
@@ -7,7 +7,6 @@
 .top h1{margin:0;font-size:17px;white-space:nowrap}
 .search{flex:1;display:flex;background:#fff;border-radius:20px;padding:5px 8px;min-width:0}
 .search input{flex:1;border:none;outline:none;font-size:12px;min-width:0}
-.addVeh{background:#fffde7;color:#122e18;border:none;padding:7px 8px;border-radius:8px;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer}
 .wrap{padding:0;display:flex;flex-direction:column}
 .head{text-align:center;padding:4px 0 0}
 .head h2{margin:2px 0 0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
@@ -28,7 +27,7 @@
 .entryRow{display:flex;gap:8px;margin-top:6px}
 .addKmBtn{flex:1;background:#122e18;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:700;cursor:pointer}
 .inRow{display:flex;gap:8px}
-.inRow input{flex:1}
+.inRow input,.inRow select{flex:1}
 .tableWrap{margin:6px 0 0}
 .table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed}
 .table th,.table td{border:1px solid #000;padding:4px 2px;text-align:center;line-height:1.2}
@@ -49,28 +48,28 @@
 }
 </style></head>
 <body>
-<div class="top"><span class="back" onclick="location.href='../index.html'">🔙</span><h1>POL Ledger</h1><div class="search">🔍<input id="search" placeholder="খুঁজো" oninput="render()"></div><button class="addVeh" onclick="openAdd()">Add Entry</button></div>
+<div class="top"><span class="back" onclick="location.href='../index.html'">🔙</span><h1>POL Ledger</h1><div class="search">🔍<input id="search" placeholder="খুঁজো" oninput="render()"></div></div>
 <div class="wrap">
 <div class="head"><h2>পিওএল লেজার</h2><div class="monthRow"><button class="monthBtn" id="monthBtn" onclick="openMonth()">ডিসেম্বর ২০২৬ ▼</button><button class="printBtn" onclick="window.print()">🖨️ Print</button><button class="printBtn" onclick="openPOL()">POL</button></div></div>
 <div class="card">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<div><label>পিওএল গ্রেড</label><b id="v-grade">ডিজেল</b></div>
 <div><label>মাস</label><b id="v-month2">ডিসেম্বর ২০২৬</b></div>
-<div><label>মোট জমা</label><b id="v-total">০</b></div>
+<div><label>মোট গ্রহণ</label><b id="v-total">০</b></div>
 <div><label>মোট খরচ</label><b id="v-used">০</b></div>
+<div><label>অবশিষ্ট</label><b id="v-baki">০</b></div>
 </div>
 </div>
 <div class="sumbox">
-<div class="sum"><small>জমা</small><b id="s-joma">০</b></div>
+<div class="sum"><small>গ্রহণ</small><b id="s-joma">০</b></div>
 <div class="sum"><small>খরচ</small><b id="s-khoroch">০</b></div>
 <div class="sum"><small>অবশিষ্ট</small><b id="s-obosisto">০</b></div>
 </div>
 <div class="entry"><b>নতুন এন্ট্রি</b><br>
 <div class="inRow"><select id="f-grade"><option>ডিজেল</option><option>এমএস-৭৪</option><option>অকটেন-১০০</option><option>কে টু</option><option>গ্রীজ এমপি-০২</option><option>ব্রেক ফ্লুইড</option><option>এইচ ডি-৩০</option><option>জি এক্স-৯০</option><option>অটো ট্রান্সমিশন ফ্লুইড</option><option>এন্টিকোর মাইনাস এস কিউ-৩৬</option><option>১৫ ডব্লিউ ৪০</option><option>২০ ডব্লিউ ৫০</option><option>৮০ ডব্লিউ ৯০</option></select><input type="number" id="f-qty" placeholder="পরিমাণ"></div>
-<div class="inRow"><input id="f-comment" placeholder="মন্তব্য"><select id="f-type"><option>জমা</option><option>খরচ</option></select></div>
+<div class="inRow"><input id="f-comment" placeholder="মন্তব্য"></div>
 <div class="entryRow"><button class="addKmBtn" onclick="addEntry()">ADD</button></div>
 </div>
-<div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>গ্রেড</th><th>জমা</th><th>খরচ</th><th>অবশিষ্ট</th><th>মন্তব্য</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>গ্রেড</th><th>গ্রহণ</th><th>খরচ</th><th>অবশিষ্ট</th><th>মন্তব্য</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div class="footer-simito">MT PLATOON - 4 BIR</div>
 </div>
 
@@ -90,24 +89,23 @@ function closePOL(){ document.getElementById('polPop').classList.add('hidden'); 
 function openMonth(){ let months=[...new Set(entries.map(e=>e.month))]; if(!months.includes(selectedMonth)) months.push(selectedMonth); months.sort().reverse(); $('monthList').innerHTML=months.map(m=>`<button onclick="selectMonth('${m}')">${bnMonth(m)}</button>`).join(''); $('monthPop').classList.remove('hidden'); }
 function selectMonth(m){ selectedMonth=m; save(); closeMonth(); render(); }
 function closeMonth(){ $('monthPop').classList.add('hidden'); }
-function openAdd(){ document.getElementById('f-qty').focus(); }
 function addEntry(){
   let qty=+$('f-qty').value; if(!qty) return alert('পরিমাণ দাও');
   let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-  entries.push({month:selectedMonth, dateStr, grade:$('f-grade').value, qty, type:$('f-type').value, comment:$('f-comment').value||'-'});
+  entries.push({month:selectedMonth, dateStr, grade:$('f-grade').value, qty, type:'গ্রহণ', comment:$('f-comment').value||'-'});
   $('f-qty').value=''; $('f-comment').value=''; save(); render();
 }
 function render(){
   let list=entries.filter(e=>e.month===selectedMonth);
   let joma=0, khoroch=0;
-  list.forEach(e=>{ if(e.type==='জমা') joma+=e.qty; else khoroch+=e.qty; });
+  list.forEach(e=>{ if(e.type==='গ্রহণ') joma+=e.qty; else khoroch+=e.qty; });
   $('s-joma').textContent=bn(joma); $('s-khoroch').textContent=bn(khoroch); $('s-obosisto').textContent=bn(joma-khoroch);
-  $('v-total').textContent=bn(joma); $('v-used').textContent=bn(khoroch);
+  $('v-total').textContent=bn(joma); $('v-used').textContent=bn(khoroch); $('v-baki').textContent=bn(joma-khoroch);
   $('monthBtn').textContent=bnMonth(selectedMonth)+' ▼'; $('v-month2').textContent=bnMonth(selectedMonth);
   let bal=0;
   $('tbody').innerHTML=list.map((e,i)=>{
-    if(e.type==='জমা') bal+=e.qty; else bal-=e.qty;
-    return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${e.grade}</td><td>${e.type==='জমা'?bn(e.qty):'-'}</td><td>${e.type==='খরচ'?bn(e.qty):'-'}</td><td>${bn(bal)}</td><td>${e.comment}</td></tr>`;
+    if(e.type==='গ্রহণ') bal+=e.qty; else bal-=e.qty;
+    return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${e.grade}</td><td>${e.type==='গ্রহণ'?bn(e.qty):'-'}</td><td>${e.type==='খরচ'?bn(e.qty):'-'}</td><td>${bn(bal)}</td><td>${e.comment}</td></tr>`;
   }).join('')||'<tr><td colspan=7>এন্ট্রি নাই</td></tr>';
 }
 render();
