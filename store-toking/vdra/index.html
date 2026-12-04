@@ -2,27 +2,26 @@
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VDRA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000}
+/* TOP - SEARCH CHOTO + ADD VEHICLE DANE */
 .top{background:#122e18;padding:8px 6px;display:flex;align-items:center;gap:6px;color:#fff;position:sticky;top:0;z-index:20}
 .back{font-size:20px;cursor:pointer;background:#1f4a28;padding:5px 9px;border-radius:10px;white-space:nowrap}
 .top h1{margin:0;font-size:17px;white-space:nowrap}
 .search{flex:1;display:flex;background:#fff;border-radius:20px;padding:5px 8px;min-width:0}
 .search input{flex:1;border:none;outline:none;font-size:12px;min-width:0}
 .addVeh{background:#fffde7;color:#122e18;border:none;padding:7px 8px;border-radius:8px;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer}
+/* FULL DISPLAY - BAME DANE FAKA NAI */
 .wrap{padding:0;display:flex;flex-direction:column}
 .head{text-align:center;padding:4px 0 0}
 .head h2{margin:2px 0 0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
 .monthBtn{border:1px solid #000;padding:5px 14px;font-size:14px;font-weight:700;background:#fffde7;cursor:pointer;border-radius:8px;margin:4px auto 0;display:block}
-.card{border:1px solid #000;border-left:none;border-right:none;padding:8px 8px;margin:6px 0 0}
+.card{border:1px solid #000;border-left:none;border-right:none;padding:8px;margin:6px 0 0}
 .card label{font-size:12px;display:block}
 .card b{font-size:16px}
 .card input,.card select{width:100%;padding:7px;margin:3px 0;border:1px solid #000;border-radius:6px}
-.row{display:flex;gap:8px;margin-top:6px}
-.btn{flex:1;padding:8px;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
-.btn-gold{background:#122e18;color:#fff}
-.btn-red{background:#a00;color:#fff}
-.fuelBox{flex:1;background:#fffde7;border:1px solid #000;border-radius:8px;text-align:center;padding:6px 2px;font-size:13px;font-weight:700}
-.fuelBox small{display:block;font-size:11px;font-weight:400}
-.sumbox{display:flex;gap:0;margin:6px 0 0}
+/* EDIT CHOTO */
+.editSmall{background:#122e18;color:#fff;border:none;padding:5px 18px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
+.editSmallRed{background:#a00;color:#fff;border:none;padding:5px 14px;border-radius:8px;font-size:12px;cursor:pointer}
+.sumbox{display:flex;margin:6px 0 0}
 .sum{flex:1;border:1px solid #000;border-right:none;text-align:center;padding:6px 2px}
 .sum:last-child{border-right:1px solid #000}
 .sum small{font-size:11px;white-space:nowrap}
@@ -30,11 +29,21 @@
 .entry{border:1px solid #000;border-left:none;border-right:none;padding:8px;margin:6px 0 0}
 .entry input{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
 .note{font-size:11px;color:#a00;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* TABLE - CROMIK / KM / MONTOBBO 1 LINE, BAKI GULA OPOR-NICH */
 .tableWrap{margin:6px 0 0}
-.table{border-collapse:collapse;width:100%;font-size:10px}
-.table th,.table td{border:1px solid #000;padding:4px 1px;text-align:center;white-space:nowrap!important}
-.table th{background:#122e18;color:#fff;font-size:10px}
-.table td input{width:100%;max-width:55px;padding:3px;text-align:center;font-size:10px}
+.table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed}
+.table th,.table td{border:1px solid #000;padding:4px 2px;text-align:center;line-height:1.2}
+.table th{background:#122e18;color:#fff}
+/* 1 LINE */
+.table th:nth-child(1),.table td:nth-child(1){white-space:nowrap!important;word-break:normal!important}
+.table th:nth-child(5),.table td:nth-child(5){white-space:nowrap!important;word-break:normal!important}
+.table th:nth-child(7),.table td:nth-child(7){white-space:nowrap!important;word-break:normal!important;overflow:hidden;text-overflow:ellipsis}
+/* OPOR-NICH */
+.table th:nth-child(2),.table td:nth-child(2){white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(3),.table td:nth-child(3){white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(4),.table td:nth-child(4){white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(6),.table td:nth-child(6){white-space:normal!important;word-break:break-word!important}
+.table td input{width:100%;max-width:55px;padding:3px;text-align:center;font-size:11px}
 .footer-simito{text-align:center;font-size:12px;margin-top:10px;padding-bottom:5px}
 .hidden{display:none!important}
 .popup{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99}
@@ -55,10 +64,16 @@
 <div><label>গাড়ির প্রকার</label><span id="v-type"><b>জীপ</b></span><select id="e-type" class="hidden"><option>জীপ</option><option>পিকআপ</option><option>ট্রাক</option></select></div>
 <div><label>মাস শুরুর কিঃমিঃ</label><span id="v-start"><b>১২৩৯০০</b></span><input id="e-start" class="hidden" type="number" value="123900"></div>
 <div><label>কেপিএল</label><span id="v-kpl"><b>০৯</b></span><input id="e-kpl" class="hidden" type="number" value="9"></div>
+<div><label>মোট তেল খরচ</label><b id="v-fuel">০ লিটার</b></div>
+<div><label>মাস</label><b id="v-month2">ডিসেম্বর ২০২৬</b></div>
 </div>
-<!-- Edit + Tel Khoroch PASAPASI - Notun Mas nai -->
-<div class="row"><button class="btn btn-gold" id="editBtn" onclick="toggleEdit()">✏️ Edit</button><div class="fuelBox"><small>মোট তেল খরচ</small><span id="v-fuel">০ লিটার</span></div><button class="btn btn-red hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ মুছুন</button><button class="btn btn-gold hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button></div>
-<div class="note hidden" id="editNote">⚠️ Edit + Delete Mode</div>
+<!-- EDIT CHOTO, MAS KHANE -->
+<div style="text-align:center;margin-top:8px">
+<button class="editSmall" id="editBtn" onclick="toggleEdit()">✏️ Edit</button>
+<button class="editSmallRed hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ মুছুন</button>
+<button class="editSmall hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button>
+</div>
+<div class="note hidden" id="editNote" style="text-align:center">⚠️ Edit + Delete Mode</div>
 </div>
 
 <div class="sumbox">
@@ -67,7 +82,7 @@
 <div class="sum"><small>অবশিষ্ট কিঃমিঃ</small><b id="s-obosisto">৭০০</b></div>
 </div>
 
-<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"><div class="note" id="outPreview">আউট অটো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ ৯</div><button class="btn btn-gold" style="width:100%;margin-top:6px" onclick="addEntry()">+ ADD KM</button></div>
+<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"><div class="note" id="outPreview">আউট অটো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ ৯</div><button style="background:#122e18;color:#fff;border:none;padding:9px;border-radius:8px;width:100%;margin-top:6px;font-weight:700" onclick="addEntry()">+ ADD KM</button></div>
 
 <div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>আউট কিঃমিঃ</th><th>ইন কিঃমিঃ</th><th>কিঃমিঃ</th><th>তেল খরচ</th><th>মন্তব্য</th><th class="hidden col-action">অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div class="footer-simito">MT PLATOON - 4 BIR</div>
@@ -95,6 +110,7 @@ function calc(){
   $('s-auth').textContent=bn(v.auth); $('s-cholito').textContent=bn(tKm); $('s-obosisto').textContent=bn(v.auth-tKm);
   $('v-fuel').textContent=bn(tF.toFixed(1))+' লিটার';
   $('monthBtn').textContent=bnMonth(selectedMonth)+' ▼';
+  $('v-month2').textContent=bnMonth(selectedMonth);
   let nextOut=list.length?list[list.length-1].inKm:(entries.filter(e=>e.vid===curId&&e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]?.inKm||v.start);
   $('outPreview').textContent='আউট অটো: '+bn(nextOut)+' | তেল অটো = কিঃমিঃ ÷ '+bn(v.kpl);
 }
@@ -134,7 +150,6 @@ function saveNewVehicle(){
   if(!ba||!start) return alert('বিএ নং + শুরু কিঃমিঃ লিখো');
   let id='v'+Date.now(); vehicles.push({id,ba,type:$('n-type').value,start,kpl,auth}); curId=id; save(); closeAddVeh(); render();
 }
-// Search e onno gari khujle oi gari te jabe
 $('search').addEventListener('change',()=>{ let q=$('search').value; let f=vehicles.find(v=>v.ba===q); if(f){ curId=f.id; save(); render(); } });
 render();
 </script></body></html>
