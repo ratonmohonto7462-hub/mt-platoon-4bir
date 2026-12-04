@@ -2,14 +2,12 @@
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VDRA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000}
-/* TOP - SEARCH CHOTO + ADD VEHICLE DANE */
 .top{background:#122e18;padding:8px 6px;display:flex;align-items:center;gap:6px;color:#fff;position:sticky;top:0;z-index:20}
 .back{font-size:20px;cursor:pointer;background:#1f4a28;padding:5px 9px;border-radius:10px;white-space:nowrap}
 .top h1{margin:0;font-size:17px;white-space:nowrap}
 .search{flex:1;display:flex;background:#fff;border-radius:20px;padding:5px 8px;min-width:0}
 .search input{flex:1;border:none;outline:none;font-size:12px;min-width:0}
 .addVeh{background:#fffde7;color:#122e18;border:none;padding:7px 8px;border-radius:8px;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer}
-/* FULL DISPLAY - BAME DANE FAKA NAI */
 .wrap{padding:0;display:flex;flex-direction:column}
 .head{text-align:center;padding:4px 0 0}
 .head h2{margin:2px 0 0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
@@ -18,9 +16,8 @@
 .card label{font-size:12px;display:block}
 .card b{font-size:16px}
 .card input,.card select{width:100%;padding:7px;margin:3px 0;border:1px solid #000;border-radius:6px}
-/* EDIT CHOTO */
-.editSmall{background:#122e18;color:#fff;border:none;padding:5px 18px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
-.editSmallRed{background:#a00;color:#fff;border:none;padding:5px 14px;border-radius:8px;font-size:12px;cursor:pointer}
+.editSmall{background:#122e18;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.editSmallRed{background:#a00;color:#fff;border:none;padding:9px 10px;border-radius:8px;font-size:13px;cursor:pointer;white-space:nowrap}
 .sumbox{display:flex;margin:6px 0 0}
 .sum{flex:1;border:1px solid #000;border-right:none;text-align:center;padding:6px 2px}
 .sum:last-child{border-right:1px solid #000}
@@ -29,20 +26,20 @@
 .entry{border:1px solid #000;border-left:none;border-right:none;padding:8px;margin:6px 0 0}
 .entry input{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
 .note{font-size:11px;color:#a00;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* TABLE - CROMIK / KM / MONTOBBO 1 LINE, BAKI GULA OPOR-NICH */
+.entryRow{display:flex;gap:8px;margin-top:6px}
+.addKmBtn{flex:1;background:#122e18;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:700;cursor:pointer}
+/* TABLE - CROMIK / KM / MONTOBBO 1 LINE, BAKI OPOR-NICH */
 .tableWrap{margin:6px 0 0}
 .table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed}
 .table th,.table td{border:1px solid #000;padding:4px 2px;text-align:center;line-height:1.2}
 .table th{background:#122e18;color:#fff}
-/* 1 LINE */
-.table th:nth-child(1),.table td:nth-child(1){white-space:nowrap!important;word-break:normal!important}
-.table th:nth-child(5),.table td:nth-child(5){white-space:nowrap!important;word-break:normal!important}
-.table th:nth-child(7),.table td:nth-child(7){white-space:nowrap!important;word-break:normal!important;overflow:hidden;text-overflow:ellipsis}
-/* OPOR-NICH */
-.table th:nth-child(2),.table td:nth-child(2){white-space:normal!important;word-break:break-word!important}
-.table th:nth-child(3),.table td:nth-child(3){white-space:normal!important;word-break:break-word!important}
-.table th:nth-child(4),.table td:nth-child(4){white-space:normal!important;word-break:break-word!important}
-.table th:nth-child(6),.table td:nth-child(6){white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(1),.table td:nth-child(1){width:7%;white-space:nowrap!important;word-break:normal!important}
+.table th:nth-child(2),.table td:nth-child(2){width:17%;white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(3),.table td:nth-child(3){width:14%;white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(4),.table td:nth-child(4){width:14%;white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(5),.table td:nth-child(5){width:11%;white-space:nowrap!important;word-break:normal!important}
+.table th:nth-child(6),.table td:nth-child(6){width:14%;white-space:normal!important;word-break:break-word!important}
+.table th:nth-child(7),.table td:nth-child(7){width:9%;white-space:nowrap!important;word-break:normal!important;overflow:hidden;text-overflow:ellipsis}
 .table td input{width:100%;max-width:55px;padding:3px;text-align:center;font-size:11px}
 .footer-simito{text-align:center;font-size:12px;margin-top:10px;padding-bottom:5px}
 .hidden{display:none!important}
@@ -67,12 +64,6 @@
 <div><label>মোট তেল খরচ</label><b id="v-fuel">০ লিটার</b></div>
 <div><label>মাস</label><b id="v-month2">ডিসেম্বর ২০২৬</b></div>
 </div>
-<!-- EDIT CHOTO, MAS KHANE -->
-<div style="text-align:center;margin-top:8px">
-<button class="editSmall" id="editBtn" onclick="toggleEdit()">✏️ Edit</button>
-<button class="editSmallRed hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ মুছুন</button>
-<button class="editSmall hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button>
-</div>
 <div class="note hidden" id="editNote" style="text-align:center">⚠️ Edit + Delete Mode</div>
 </div>
 
@@ -82,7 +73,10 @@
 <div class="sum"><small>অবশিষ্ট কিঃমিঃ</small><b id="s-obosisto">৭০০</b></div>
 </div>
 
-<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"><div class="note" id="outPreview">আউট অটো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ ৯</div><button style="background:#122e18;color:#fff;border:none;padding:9px;border-radius:8px;width:100%;margin-top:6px;font-weight:700" onclick="addEntry()">+ ADD KM</button></div>
+<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"><div class="note" id="outPreview">আউট অটো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ ৯</div>
+<!-- EDIT EKHON ADD KM ER PASE -->
+<div class="entryRow"><button class="addKmBtn" onclick="addEntry()">+ ADD KM</button><button class="editSmall" id="editBtn" onclick="toggleEdit()">✏️ Edit</button><button class="editSmallRed hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️</button><button class="editSmall hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button></div>
+</div>
 
 <div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>আউট কিঃমিঃ</th><th>ইন কিঃমিঃ</th><th>কিঃমিঃ</th><th>তেল খরচ</th><th>মন্তব্য</th><th class="hidden col-action">অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div class="footer-simito">MT PLATOON - 4 BIR</div>
