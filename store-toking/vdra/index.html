@@ -2,17 +2,17 @@
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VDRA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000}
-.top{background:#122e18;padding:10px;display:flex;align-items:center;gap:8px;color:#fff;position:sticky;top:0;z-index:20}
-.back{font-size:20px;cursor:pointer;background:#1f4a28;padding:5px 10px;border-radius:10px}
-.top h1{margin:0;font-size:18px}
-.search{flex:1;display:flex;background:#fff;border-radius:20px;padding:5px 10px}
-.search input{flex:1;border:none;outline:none;font-size:14px}
-.wrap{padding:4px 8px;display:flex;flex-direction:column}
-.head{text-align:center;padding:0}
+.top{background:#122e18;padding:8px 6px;display:flex;align-items:center;gap:6px;color:#fff;position:sticky;top:0;z-index:20}
+.back{font-size:20px;cursor:pointer;background:#1f4a28;padding:5px 9px;border-radius:10px;white-space:nowrap}
+.top h1{margin:0;font-size:17px;white-space:nowrap}
+.search{flex:1;display:flex;background:#fff;border-radius:20px;padding:5px 8px;min-width:0}
+.search input{flex:1;border:none;outline:none;font-size:12px;min-width:0}
+.addVeh{background:#fffde7;color:#122e18;border:none;padding:7px 8px;border-radius:8px;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer}
+.wrap{padding:0;display:flex;flex-direction:column}
+.head{text-align:center;padding:4px 0 0}
 .head h2{margin:2px 0 0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
 .monthBtn{border:1px solid #000;padding:5px 14px;font-size:14px;font-weight:700;background:#fffde7;cursor:pointer;border-radius:8px;margin:4px auto 0;display:block}
-.align{width:93.5%;margin:0 auto}
-.card{border:1px solid #000;padding:8px;margin:6px auto 0;width:93.5%}
+.card{border:1px solid #000;border-left:none;border-right:none;padding:8px 8px;margin:6px 0 0}
 .card label{font-size:12px;display:block}
 .card b{font-size:16px}
 .card input,.card select{width:100%;padding:7px;margin:3px 0;border:1px solid #000;border-radius:6px}
@@ -20,48 +20,44 @@
 .btn{flex:1;padding:8px;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
 .btn-gold{background:#122e18;color:#fff}
 .btn-red{background:#a00;color:#fff}
-.sumbox{display:flex;gap:6px;width:93.5%;margin:6px auto 0}
-.sum{flex:1;border:1px solid #000;text-align:center;padding:6px 2px}
+.fuelBox{flex:1;background:#fffde7;border:1px solid #000;border-radius:8px;text-align:center;padding:6px 2px;font-size:13px;font-weight:700}
+.fuelBox small{display:block;font-size:11px;font-weight:400}
+.sumbox{display:flex;gap:0;margin:6px 0 0}
+.sum{flex:1;border:1px solid #000;border-right:none;text-align:center;padding:6px 2px}
+.sum:last-child{border-right:1px solid #000}
 .sum small{font-size:11px;white-space:nowrap}
 .sum b{font-size:18px;display:block}
-.entry{border:1px solid #000;padding:8px;width:93.5%;margin:6px auto 0}
+.entry{border:1px solid #000;border-left:none;border-right:none;padding:8px;margin:6px 0 0}
 .entry input{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
 .note{font-size:11px;color:#a00;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* TABLE - AK LINE, OPOR-NICH HOBE NA */
-.tableWrap{width:93.5%;margin:6px auto 0}
+.tableWrap{margin:6px 0 0}
 .table{border-collapse:collapse;width:100%;font-size:10px}
-.table th,.table td{border:1px solid #000;padding:4px 1px;text-align:center;white-space:nowrap!important;word-break:normal!important}
+.table th,.table td{border:1px solid #000;padding:4px 1px;text-align:center;white-space:nowrap!important}
 .table th{background:#122e18;color:#fff;font-size:10px}
-.table td input{width:100%;max-width:55px;padding:3px;text-align:center;font-size:10px;white-space:nowrap}
-.table th:nth-child(1),.table td:nth-child(1){width:30px}
-.table th:nth-child(2),.table td:nth-child(2){width:58px}
-.table th:nth-child(3),.table td:nth-child(3){width:56px}
-.table th:nth-child(4),.table td:nth-child(4){width:56px}
-.table th:nth-child(5),.table td:nth-child(5){width:48px}
-.table th:nth-child(6),.table td:nth-child(6){width:52px}
-.table th:nth-child(7),.table td:nth-child(7){width:60px}
-.table th:nth-child(8),.table td:nth-child(8){width:38px}
+.table td input{width:100%;max-width:55px;padding:3px;text-align:center;font-size:10px}
 .footer-simito{text-align:center;font-size:12px;margin-top:10px;padding-bottom:5px}
 .hidden{display:none!important}
 .popup{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99}
-.popbox{background:#fff;padding:16px;border-radius:12px;width:85%;max-width:320px}
+.popbox{background:#fff;padding:16px;border-radius:12px;width:90%;max-width:340px}
 .popbox h3{margin:0 0 10px;text-align:center}
 .popbox button{width:100%;padding:10px;margin:4px 0;border:1px solid #000;border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
+.popbox input,.popbox select{width:100%;padding:9px;margin:4px 0;border:1px solid #000;border-radius:8px}
 .popbox button.active{background:#122e18;color:#fff}
 </style></head>
 <body>
-<div class="top"><span class="back" onclick="location.href='../index.html'">←</span><h1>VDRA</h1><div class="search">🔍<input id="search" placeholder="Search BA No / Jeep..." oninput="render()"></div></div>
+<div class="top"><span class="back" onclick="location.href='../index.html'">←</span><h1>VDRA</h1><div class="search">🔍<input id="search" placeholder="Search BA..." oninput="render()"></div><button class="addVeh" onclick="openAddVeh()">+ Add Vehicle</button></div>
 <div class="wrap">
 <div class="head"><h2>যানবাহনের বিবরণ</h2><button class="monthBtn" id="monthBtn" onclick="openMonth()">ডিসেম্বর ২০২৬ ▼</button></div>
 
 <div class="card">
-<div class="align" style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
 <div><label>বিএ নং</label><span id="v-ba"><b>০৫৮৩৫৭</b></span><input id="e-ba" class="hidden" value="058357"></div>
 <div><label>গাড়ির প্রকার</label><span id="v-type"><b>জীপ</b></span><select id="e-type" class="hidden"><option>জীপ</option><option>পিকআপ</option><option>ট্রাক</option></select></div>
 <div><label>মাস শুরুর কিঃমিঃ</label><span id="v-start"><b>১২৩৯০০</b></span><input id="e-start" class="hidden" type="number" value="123900"></div>
 <div><label>কেপিএল</label><span id="v-kpl"><b>০৯</b></span><input id="e-kpl" class="hidden" type="number" value="9"></div>
 </div>
-<div class="row"><button class="btn btn-gold" id="editBtn" onclick="toggleEdit()">✏️ Edit</button><button class="btn btn-gold" onclick="newMonth()">+ নতুন মাস</button><button class="btn btn-red hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ মুছুন</button><button class="btn btn-gold hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button></div>
+<!-- Edit + Tel Khoroch PASAPASI - Notun Mas nai -->
+<div class="row"><button class="btn btn-gold" id="editBtn" onclick="toggleEdit()">✏️ Edit</button><div class="fuelBox"><small>মোট তেল খরচ</small><span id="v-fuel">০ লিটার</span></div><button class="btn btn-red hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ মুছুন</button><button class="btn btn-gold hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button></div>
 <div class="note hidden" id="editNote">⚠️ Edit + Delete Mode</div>
 </div>
 
@@ -77,33 +73,40 @@
 <div class="footer-simito">MT PLATOON - 4 BIR</div>
 </div>
 
-<div id="monthPop" class="popup hidden" onclick="if(event.target==this)closeMonth()"><div class="popbox"><h3>মাস সিলেক্ট করো</h3><div id="monthList"></div><button onclick="closeMonth()" style="background:#122e18;color:#fff">বন্ধ করো</button></div></div>
+<div id="monthPop" class="popup hidden" onclick="if(event.target==this)closeMonth()"><div class="popbox"><h3>মাস সিলেক্ট করো</h3><div id="monthList"></div><button onclick="addNewMonth()" style="background:#fffde7;font-weight:700">+ নতুন মাস বানাও</button><button onclick="closeMonth()" style="background:#122e18;color:#fff">বন্ধ করো</button></div></div>
+
+<div id="vehPop" class="popup hidden" onclick="if(event.target==this)closeAddVeh()"><div class="popbox"><h3>+ Add Vehicle</h3><input id="n-ba" placeholder="বিএ নং - 058357"><select id="n-type"><option>জীপ</option><option>পিকআপ</option><option>ট্রাক</option><option>মোটর সাইকেল</option></select><input id="n-start" type="number" placeholder="মাস শুরুর কিঃমিঃ"><input id="n-kpl" type="number" placeholder="কেপিএল - 9"><input id="n-auth" type="number" placeholder="অথরাইজ কিঃমিঃ - 700"><button onclick="saveNewVehicle()" style="background:#122e18;color:#fff">💾 গাড়ি যোগ করো</button><button onclick="closeAddVeh()">বন্ধ করো</button></div></div>
 
 <script>
 function bn(n){ if(n==null||n==='') return '০'; return String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace('.',','); }
 function bnMonth(key){ let [y,m]=key.split('-'); let names=['','জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']; return names[+m]+' '+bn(y); }
-let vehicle={ba:'058357',type:'জীপ',start:123900,kpl:9,auth:700};
+let vehicles=JSON.parse(localStorage.getItem('vdra_vehicles')||'null')||[{id:'v1',ba:'058357',type:'জীপ',start:123900,kpl:9,auth:700}];
+let curId=localStorage.getItem('vdra_cur')||'v1';
 let entries=JSON.parse(localStorage.getItem('vdra_entries')||'[]');
 let selectedMonth=localStorage.getItem('vdra_month')||new Date().toISOString().slice(0,7);
 let editMode=false; const $=id=>document.getElementById(id);
-function save(){ localStorage.setItem('vdra_entries',JSON.stringify(entries)); localStorage.setItem('vdra_vehicle',JSON.stringify(vehicle)); localStorage.setItem('vdra_month',selectedMonth); }
-let savedV=JSON.parse(localStorage.getItem('vdra_vehicle')||'null'); if(savedV) vehicle=savedV;
-function getOut(list,i){ if(i===0){ let prev=entries.filter(e=>e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]; return prev?prev.inKm:vehicle.start; } return list[i-1].inKm; }
-function filtered(){ return entries.filter(e=>e.month===selectedMonth); }
+function vehicle(){ return vehicles.find(v=>v.id===curId)||vehicles[0]; }
+function save(){ localStorage.setItem('vdra_vehicles',JSON.stringify(vehicles)); localStorage.setItem('vdra_entries',JSON.stringify(entries)); localStorage.setItem('vdra_month',selectedMonth); localStorage.setItem('vdra_cur',curId); }
+function getOut(list,i){ if(i===0){ let prev=entries.filter(e=>e.vid===curId&&e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]; return prev?prev.inKm:vehicle().start; } return list[i-1].inKm; }
+function filtered(){ return entries.filter(e=>e.vid===curId&&e.month===selectedMonth); }
 function calc(){
-  let list=filtered(), tKm=0, tF=0;
-  list.forEach((e,i)=>{ let km=e.inKm-getOut(list,i); tKm+=km; tF+=km/vehicle.kpl; });
-  $('s-auth').textContent=bn(vehicle.auth); $('s-cholito').textContent=bn(tKm); $('s-obosisto').textContent=bn(vehicle.auth-tKm);
+  let v=vehicle(), list=filtered(), tKm=0, tF=0;
+  list.forEach((e,i)=>{ let km=e.inKm-getOut(list,i); tKm+=km; tF+=km/v.kpl; });
+  $('s-auth').textContent=bn(v.auth); $('s-cholito').textContent=bn(tKm); $('s-obosisto').textContent=bn(v.auth-tKm);
+  $('v-fuel').textContent=bn(tF.toFixed(1))+' লিটার';
   $('monthBtn').textContent=bnMonth(selectedMonth)+' ▼';
-  let nextOut=list.length?list[list.length-1].inKm:(entries.filter(e=>e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]?.inKm||vehicle.start);
-  $('outPreview').textContent='আউট অটো: '+bn(nextOut)+' | তেল অটো = কিঃমিঃ ÷ '+bn(vehicle.kpl);
+  let nextOut=list.length?list[list.length-1].inKm:(entries.filter(e=>e.vid===curId&&e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]?.inKm||v.start);
+  $('outPreview').textContent='আউট অটো: '+bn(nextOut)+' | তেল অটো = কিঃমিঃ ÷ '+bn(v.kpl);
 }
 function render(){
+  let v=vehicle();
+  $('v-ba').innerHTML='<b>'+bn(v.ba)+'</b>'; $('v-type').innerHTML='<b>'+v.type+'</b>'; $('v-start').innerHTML='<b>'+bn(v.start)+'</b>'; $('v-kpl').innerHTML='<b>'+bn(v.kpl)+'</b>';
+  $('e-ba').value=v.ba; $('e-start').value=v.start; $('e-kpl').value=v.kpl; $('e-type').value=v.type;
   let q=$('search').value.toLowerCase();
-  if(q && !(vehicle.ba.includes(q)||vehicle.type.toLowerCase().includes(q))){ $('tbody').innerHTML='<tr><td colspan=8>কোন গাড়ি পাওয়া যায় নাই</td></tr>'; calc(); return; }
+  if(q && !(v.ba.includes(q)||v.type.toLowerCase().includes(q))){ $('tbody').innerHTML='<tr><td colspan=8>কোন গাড়ি পাওয়া যায় নাই</td></tr>'; calc(); return; }
   let list=filtered();
   $('tbody').innerHTML=list.map((e,i)=>{
-    let out=getOut(list,i), km=e.inKm-out, fuel=(km/vehicle.kpl).toFixed(1);
+    let out=getOut(list,i), km=e.inKm-out, fuel=(km/v.kpl).toFixed(1);
     let realIdx=entries.indexOf(e);
     if(!editMode) return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${bn(out)}</td><td>${bn(e.inKm)}</td><td>${bn(km)}</td><td>${bn(fuel)} লি</td><td>${e.comment}</td><td class="hidden"></td></tr>`;
     return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${bn(out)}</td><td><input type="number" value="${e.inKm}" onchange="entries[${realIdx}].inKm=+this.value;save();render()"></td><td>${bn(km)}</td><td>${bn(fuel)} লি</td><td><input value="${e.comment}" onchange="entries[${realIdx}].comment=this.value;save();render()"></td><td><button onclick="deleteEntry(${realIdx})">🗑️</button></td></tr>`;
@@ -113,17 +116,25 @@ function render(){
 function addEntry(){
   let inKm=+$('f-in').value; if(!inKm) return alert('ইন কিঃমিঃ লিখো');
   let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-  entries.push({month:selectedMonth, dateStr, inKm, comment:$('f-comment').value||'-'});
+  entries.push({vid:curId, month:selectedMonth, dateStr, inKm, comment:$('f-comment').value||'-'});
   $('f-in').value=''; $('f-comment').value=''; save(); render();
 }
 function toggleEdit(){ editMode=!editMode; $('editBtn').textContent=editMode?'❌ বন্ধ':'✏️ Edit'; $('delVehicleBtn').classList.toggle('hidden',!editMode); $('saveBtn').classList.toggle('hidden',!editMode); $('editNote').classList.toggle('hidden',!editMode); ['ba','type','start','kpl'].forEach(k=>{ $('v-'+k).classList.toggle('hidden',editMode); $('e-'+k).classList.toggle('hidden',!editMode); }); render(); }
-function saveVehicle(){ vehicle={...vehicle, ba:$('e-ba').value, type:$('e-type').value, start:+$('e-start').value, kpl:+$('e-kpl').value}; $('v-ba').innerHTML='<b>'+bn(vehicle.ba)+'</b>'; $('v-type').innerHTML='<b>'+vehicle.type+'</b>'; $('v-start').innerHTML='<b>'+bn(vehicle.start)+'</b>'; $('v-kpl').innerHTML='<b>'+bn(vehicle.kpl)+'</b>'; save(); toggleEdit(); }
+function saveVehicle(){ let v=vehicle(); v.ba=$('e-ba').value; v.type=$('e-type').value; v.start=+$('e-start').value; v.kpl=+$('e-kpl').value; save(); toggleEdit(); }
 function deleteEntry(i){ if(confirm('এই এন্ট্রিটা ডিলিট করতে চাও?')){ entries.splice(i,1); save(); render(); } }
-function deleteVehicle(){ if(confirm('সব ডাটা ডিলিট করতে চাও?')){ entries=[]; save(); render(); } }
-function newMonth(){ if(!confirm('নতুন মাস শুরু করবা?')) return; let d=new Date(); selectedMonth=d.toISOString().slice(0,7); save(); render(); }
-function openMonth(){ let months=[...new Set(entries.map(e=>e.month))]; if(!months.includes(selectedMonth)) months.push(selectedMonth); months.sort().reverse(); $('monthList').innerHTML=months.map(m=>`<button class="${m===selectedMonth?'active':''}" onclick="selectMonth('${m}')">${bnMonth(m)}</button>`).join(''); $('monthPop').classList.remove('hidden'); }
+function deleteVehicle(){ if(confirm('এই গাড়ি ডিলিট করতে চাও?')){ vehicles=vehicles.filter(v=>v.id!==curId); entries=entries.filter(e=>e.vid!==curId); if(!vehicles.length){ vehicles=[{id:'v1',ba:'058357',type:'জীপ',start:123900,kpl:9,auth:700}]; } curId=vehicles[0].id; save(); render(); } }
+function openMonth(){ let months=[...new Set(entries.filter(e=>e.vid===curId).map(e=>e.month))]; if(!months.includes(selectedMonth)) months.push(selectedMonth); months.sort().reverse(); $('monthList').innerHTML=months.map(m=>`<button class="${m===selectedMonth?'active':''}" onclick="selectMonth('${m}')">${bnMonth(m)}</button>`).join(''); $('monthPop').classList.remove('hidden'); }
 function selectMonth(m){ selectedMonth=m; save(); closeMonth(); render(); }
 function closeMonth(){ $('monthPop').classList.add('hidden'); }
-$('v-ba').innerHTML='<b>'+bn(vehicle.ba)+'</b>'; $('v-start').innerHTML='<b>'+bn(vehicle.start)+'</b>'; $('v-kpl').innerHTML='<b>'+bn(vehicle.kpl)+'</b>';
+function addNewMonth(){ let d=new Date(); let nm=prompt('নতুন মাস লিখো - যেমন 2027-01', d.toISOString().slice(0,7)); if(nm){ selectedMonth=nm; save(); closeMonth(); render(); } }
+function openAddVeh(){ $('vehPop').classList.remove('hidden'); }
+function closeAddVeh(){ $('vehPop').classList.add('hidden'); }
+function saveNewVehicle(){
+  let ba=$('n-ba').value, start=+$('n-start').value, kpl=+$('n-kpl').value||9, auth=+$('n-auth').value||700;
+  if(!ba||!start) return alert('বিএ নং + শুরু কিঃমিঃ লিখো');
+  let id='v'+Date.now(); vehicles.push({id,ba,type:$('n-type').value,start,kpl,auth}); curId=id; save(); closeAddVeh(); render();
+}
+// Search e onno gari khujle oi gari te jabe
+$('search').addEventListener('change',()=>{ let q=$('search').value; let f=vehicles.find(v=>v.ba===q); if(f){ curId=f.id; save(); render(); } });
 render();
 </script></body></html>
