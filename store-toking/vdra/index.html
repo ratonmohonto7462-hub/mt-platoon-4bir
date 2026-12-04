@@ -1,105 +1,83 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VDRA - STORE TOKING</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VDRA</title>
 <style>
-*{box-sizing:border-box;font-family:Hind Siliguri,Arial}
-body{margin:0;background:#0a2418;color:#fff}
-.top{display:flex;align-items:center;gap:10px;padding:12px;background:#123a27;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:20}
-.top h1{margin:0;color:#e9c46a;font-size:22px;white-space:nowrap}
-.top a{color:#e9c46a;text-decoration:none;border:1px solid #d4af37;padding:6px 10px;border-radius:8px;background:#0a2418}
-.search{flex:1;display:flex;background:#0a2418;border:1.5px solid #d4af37;border-radius:20px;padding:8px 12px}
-.search input{flex:1;background:none;border:none;outline:none;color:#fff}
-.wrap{padding:12px;padding-bottom:40px}
-.vcard{background:#143d2a;border:1.5px solid #d4af37;border-radius:14px;padding:14px}
-.vcard-top{display:flex;justify-content:space-between;align-items:center}
-.vcard-top h3{margin:0;color:#e9c46a}
-.badge{background:#d4af37;color:#0f2e1f;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;border:none;cursor:pointer}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.field label{font-size:12px;color:#e9c46a;display:block}
-.field b{font-size:18px}
-.field input,.field select{width:100%;padding:8px;border-radius:8px;border:1px solid #d4af37;background:#0a2418;color:#fff}
-.row{display:flex;gap:8px;margin-top:12px}
-.btn{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
-.btn-gold{background:#d4af37;color:#0f2e1f}
-.btn-dark{background:#0a2418;color:#e9c46a;border:1px solid #d4af37}
-.btn-red{background:#7a1a1a;color:#fff}
-.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.sum{background:#143d2a;border:1.5px solid #d4af37;border-radius:12px;text-align:center;padding:10px 4px}
-.sum small{color:#e9c46a;font-size:11px}
-.sum b{font-size:22px;color:#ffdf6b;display:block}
-.entry{background:#143d2a;border:1.5px solid #d4af37;border-radius:14px;padding:12px}
-.entry h3{margin:0 0 10px;color:#e9c46a}
-.e-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.e-grid input{width:100%;padding:9px;border-radius:8px;border:1px solid #d4af37;background:#0a2418;color:#fff}
-.note{font-size:12px;color:#ffdf6b;margin-top:6px}
-.table-wrap{overflow-x:auto;margin-top:12px;border:1.5px solid #d4af37;border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:680px;background:#143d2a}
-th{background:#d4af37;color:#0f2e1f;padding:8px;font-size:12px;white-space:nowrap}
-td{padding:8px;text-align:center;border-bottom:1px solid #2a5a3f;font-size:13px;white-space:nowrap}
-td input{width:80px;padding:5px;border-radius:6px;border:1px solid #d4af37;background:#0a2418;color:#fff;text-align:center}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000}
+.top{background:#122e18;padding:12px;display:flex;align-items:center;gap:10px;color:#fff}
+.back{font-size:22px;cursor:pointer;background:#1f4a28;padding:6px 12px;border-radius:10px}
+.top h1{margin:0;font-size:18px;flex:1}
+.search{flex:1;display:flex;background:#fff;border-radius:20px;padding:6px 10px}
+.search input{flex:1;border:none;outline:none;font-size:14px}
+.wrap{padding:8px;min-height:calc(100vh - 54px);display:flex;flex-direction:column}
+.head{text-align:center;position:relative}
+.head h2{margin:4px 0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.head h3{margin:2px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.unit{border:1px solid #000;padding:4px 10px;font-size:12px;position:absolute;right:3.25%;top:0;background:#fffde7}
+.align{width:93.5%;margin:0 auto}
+.card{border:1px solid #000;padding:10px;margin:10px auto;width:93.5%}
+.card label{font-size:12px;display:block}
+.card b{font-size:16px}
+.card input,.card select{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
+.row{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;padding:10px;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+.btn-gold{background:#122e18;color:#fff}
+.btn-red{background:#a00;color:#fff}
+.sumbox{display:flex;gap:6px;width:93.5%;margin:10px auto}
+.sum{flex:1;border:1px solid #000;text-align:center;padding:8px}
+.sum small{font-size:11px}
+.sum b{font-size:18px;display:block}
+.entry{border:1px solid #000;padding:10px;width:93.5%;margin:0 auto}
+.entry input{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
+.note{font-size:12px;color:#a00;margin-top:4px}
+.tableWrap{overflow-x:auto;width:100%}
+.table{border-collapse:collapse;width:93.5%;min-width:1050px;margin:0 auto;font-size:12px;table-layout:fixed}
+.table th,.table td{border:1px solid #000;padding:6px;text-align:center}
+.table th{background:#122e18;color:#fff}
+.table td input{width:80px;padding:4px;text-align:center}
+.footer-simito{text-align:center;font-size:12px;margin-top:auto;padding-top:30px;padding-bottom:5px}
 .hidden{display:none!important}
-</style>
-</head>
+</style></head>
 <body>
-<div class="top">
-  <a href="../index.html">←</a>
-  <h1>VDRA</h1>
-  <div class="search">🔍 <input id="search" placeholder="Search BA No / Jeep..." oninput="render()"></div>
-</div>
+<div class="top"><span class="back" onclick="location.href='../index.html'">←</span><h1>VDRA</h1><div class="search">🔍<input id="search" placeholder="Search BA No / Jeep..." oninput="render()"></div></div>
 <div class="wrap">
-  <div class="vcard">
-    <div class="vcard-top"><h3>যানবাহনের বিবরণ</h3><button class="badge" onclick="newMonth()">+ নতুন মাস</button></div>
-    <div class="g2">
-      <div class="field"><label>বিএ নং</label><span id="v-ba"><b>০৫৮৩৫৭</b></span><input id="e-ba" class="hidden" value="058357"></div>
-      <div class="field"><label>গাড়ির প্রকার</label><span id="v-type"><b>জীপ</b></span><select id="e-type" class="hidden"><option>জীপ</option><option>পিকআপ</option><option>ট্রাক</option><option>মোটর সাইকেল</option></select></div>
-      <div class="field"><label>মাস শুরুর কিঃমিঃ</label><span id="v-start"><b>১২৩৪৫৬</b></span><input id="e-start" class="hidden" type="number" value="123456"></div>
-      <div class="field"><label>কেপিএল</label><span id="v-kpl"><b>০৯</b></span><input id="e-kpl" class="hidden" type="number" value="9"></div>
-      <div class="field"><label>অথরাইজ কিঃমিঃ</label><span id="v-auth"><b>৭০০</b></span><input id="e-auth" class="hidden" type="number" value="700"></div>
-      <div class="field"><label>মোট তেল খরচ</label><b id="v-fuel">৪৫ লিটার</b></div>
-    </div>
-    <div class="row">
-      <button class="btn btn-gold" id="editBtn" onclick="toggleEdit()">✏️ Edit</button>
-      <button class="btn btn-red hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ যানবাহন মুছুন</button>
-      <button class="btn btn-dark hidden" id="saveBtn" onclick="saveVehicle()">💾 সংরক্ষণ করুন</button>
-    </div>
-    <div class="note hidden" id="editNote">⚠️ Edit + Delete Mode চালু - উপরে + নিচের লেজার ২টাই Edit করা যাইবো</div>
-  </div>
-  <div class="summary">
-    <div class="sum"><small>অথরাইজ কিঃমিঃ</small><b id="s-auth">700</b></div>
-    <div class="sum"><small>চলিত কিঃমিঃ</small><b id="s-cholito">0</b></div>
-    <div class="sum"><small>অবশিষ্ট কিঃমিঃ</small><b id="s-obosisto">700</b></div>
-  </div>
-  <div class="entry">
-    <h3>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</h3>
-    <div class="e-grid">
-      <input type="date" id="f-date">
-      <input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *">
-      <input type="number" id="f-fuel" placeholder="তেল খরচ (লিটার)">
-      <input id="f-comment" placeholder="মন্তব্য">
-    </div>
-    <div class="note" id="outPreview">আউট কিঃমিঃ অটো আসবো: ১২৩৪৫৬</div>
-    <div class="row"><button class="btn btn-gold" onclick="addEntry()">+ ADD KM</button></div>
-  </div>
-  <div class="table-wrap"><table><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>আউট কিঃমিঃ</th><th>ইন কিঃমিঃ</th><th>কিঃমিঃ</th><th>তেল খরচ</th><th>মন্তব্য</th><th class="hidden col-action">অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="head"><h2>যানবাহনের বিবরণ</h2><h3>Vehicle Data Report Access</h3><div class="unit">BA 058357</div></div>
+
+<div class="card">
+<div class="align" style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div><label>বিএ নং</label><span id="v-ba"><b>০৫৮৩৫৭</b></span><input id="e-ba" class="hidden" value="058357"></div>
+<div><label>গাড়ির প্রকার</label><span id="v-type"><b>জীপ</b></span><select id="e-type" class="hidden"><option>জীপ</option><option>পিকআপ</option><option>ট্রাক</option></select></div>
+<div><label>মাস শুরুর কিঃমিঃ</label><span id="v-start"><b>১২৩৪৫৬</b></span><input id="e-start" class="hidden" type="number" value="123456"></div>
+<div><label>কেপিএল</label><span id="v-kpl"><b>০৯</b></span><input id="e-kpl" class="hidden" type="number" value="9"></div>
+<div><label>অথরাইজ কিঃমিঃ</label><span id="v-auth"><b>৭০০</b></span><input id="e-auth" class="hidden" type="number" value="700"></div>
+<div><label>মোট তেল খরচ</label><b id="v-fuel">৪৫ লিটার</b></div>
+</div>
+<div class="row"><button class="btn btn-gold" id="editBtn" onclick="toggleEdit()">✏️ Edit</button><button class="btn btn-red hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ যানবাহন মুছুন</button><button class="btn btn-gold hidden" id="saveBtn" onclick="saveVehicle()">💾 সংরক্ষণ করুন</button></div>
+<div class="note hidden" id="editNote">⚠️ Edit + Delete Mode - উপরে + লেজার ২টাই Edit করা যাইবো</div>
+<div class="row"><button class="btn" style="background:#122e18;color:#fff" onclick="newMonth()">+ নতুন মাস</button></div>
+</div>
+
+<div class="sumbox">
+<div class="sum"><small>অথরাইজ কিঃমিঃ</small><b id="s-auth">700</b></div>
+<div class="sum"><small>চলিত কিঃমিঃ</small><b id="s-cholito">0</b></div>
+<div class="sum"><small>অবশিষ্ট কিঃমিঃ</small><b id="s-obosisto">700</b></div>
+</div>
+
+<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="date" id="f-date"><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input type="number" id="f-fuel" placeholder="তেল খরচ (লিটার)"><input id="f-comment" placeholder="মন্তব্য"><div class="note" id="outPreview">আউট কিঃমিঃ অটো আসবো: ১২৩৪৫৬</div><button class="btn btn-gold" style="width:100%;margin-top:6px" onclick="addEntry()">+ ADD KM</button></div>
+
+<div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>আউট কিঃমিঃ</th><th>ইন কিঃমিঃ</th><th>কিঃমিঃ</th><th>তেল খরচ</th><th>মন্তব্য</th><th class="hidden col-action">অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="footer-simito">MT PLATOON - 4 BIR</div>
 </div>
 <script>
 let vehicle={ba:'058357',type:'জীপ',start:123456,kpl:9,auth:700};
 let entries=[{date:'2024-10-01',inKm:123700,fuel:25,comment:'ঢাকা ডিউটি'},{date:'2024-10-02',inKm:123900,fuel:20,comment:'-'}];
-let editMode=false; const $=id=>document.getElementById(id);
-$('f-date').valueAsDate=new Date();
-function getOut(i){ if(i===0) return vehicle.start; return entries[i-1].inKm; }
-function calc(){ let tKm=0,tF=0; entries.forEach((e,i)=>{ tKm+=e.inKm-getOut(i); tF+=Number(e.fuel||0); }); $('s-auth').textContent=vehicle.auth; $('s-cholito').textContent=tKm; $('s-obosisto').textContent=vehicle.auth-tKm; $('v-fuel').textContent=tF+' লিটার'; let n=entries.length?entries[entries.length-1].inKm:vehicle.start; $('outPreview').textContent='আউট কিঃমিঃ অটো আসবো: '+n+' | কিঃমিঃ = ইন - আউট'; }
-function render(){ let q=$('search').value.toLowerCase(); if(q && !(vehicle.ba.includes(q)||vehicle.type.toLowerCase().includes(q))){ $('tbody').innerHTML='<tr><td colspan=8>কোন গাড়ি পাওয়া যায় নাই</td></tr>'; calc(); return; } $('tbody').innerHTML=entries.map((e,i)=>{ let out=getOut(i),km=e.inKm-out; if(!editMode) return `<tr><td>${i+1}</td><td>${e.date}</td><td>${out}</td><td>${e.inKm}</td><td>${km}</td><td>${e.fuel} L</td><td>${e.comment}</td><td class="hidden"></td></tr>`; return `<tr><td>${i+1}</td><td><input type="date" value="${e.date}" onchange="entries[${i}].date=this.value;render()"></td><td>${out}</td><td><input type="number" value="${e.inKm}" onchange="entries[${i}].inKm=+this.value;render()"></td><td>${km}</td><td><input type="number" value="${e.fuel}" onchange="entries[${i}].fuel=+this.value;render()"></td><td><input value="${e.comment}" onchange="entries[${i}].comment=this.value;render()"></td><td><button onclick="deleteEntry(${i})">🗑️</button></td></tr>`; }).join('')||'<tr><td colspan=8>এখনো এন্ট্রি নাই</td></tr>'; document.querySelectorAll('.col-action').forEach(c=>c.classList.toggle('hidden',!editMode)); calc(); }
-function addEntry(){ let inKm=+$('f-in').value; if(!inKm) return alert('ইন কিঃমিঃ লিখো'); entries.push({date:$('f-date').value,inKm,fuel:+$('f-fuel').value||0,comment:$('f-comment').value||'-'}); $('f-in').value='';$('f-fuel').value='';$('f-comment').value=''; $('f-date').valueAsDate=new Date(); render(); }
-function toggleEdit(){ editMode=!editMode; $('editBtn').textContent=editMode?'❌ Edit বন্ধ':'✏️ Edit'; $('delVehicleBtn').classList.toggle('hidden',!editMode); $('saveBtn').classList.toggle('hidden',!editMode); $('editNote').classList.toggle('hidden',!editMode); ['ba','type','start','kpl','auth'].forEach(k=>{ $('v-'+k).classList.toggle('hidden',editMode); $('e-'+k).classList.toggle('hidden',!editMode); }); render(); }
-function saveVehicle(){ vehicle={ba:$('e-ba').value,type:$('e-type').value,start:+$('e-start').value,kpl:+$('e-kpl').value,auth:+$('e-auth').value}; $('v-ba').innerHTML='<b>'+vehicle.ba+'</b>'; $('v-type').innerHTML='<b>'+vehicle.type+'</b>'; $('v-start').innerHTML='<b>'+vehicle.start+'</b>'; $('v-kpl').innerHTML='<b>'+vehicle.kpl+'</b>'; $('v-auth').innerHTML='<b>'+vehicle.auth+'</b>'; toggleEdit(); }
-function deleteEntry(i){ if(confirm('এই এন্ট্রিটা ডিলিট করতে চাও?')){ entries.splice(i,1); render(); } }
-function deleteVehicle(){ if(confirm('বিএ '+vehicle.ba+' গাড়িটা + সব লেজার ডিলিট করতে চাও?')){ entries=[]; render(); alert('গাড়ি ডিলিট হইছে'); } }
-function newMonth(){ if(!confirm('নতুন মাস শুরু করবা?')) return; let last=entries.length?entries[entries.length-1].inKm:vehicle.start; vehicle.start=last; entries=[]; $('v-start').innerHTML='<b>'+last+'</b>'; render(); }
+let editMode=false;const $=id=>document.getElementById(id);$('f-date').valueAsDate=new Date();
+function getOut(i){return i===0?vehicle.start:entries[i-1].inKm}
+function calc(){let tKm=0,tF=0;entries.forEach((e,i)=>{tKm+=e.inKm-getOut(i);tF+=Number(e.fuel||0)});$('s-auth').textContent=vehicle.auth;$('s-cholito').textContent=tKm;$('s-obosisto').textContent=vehicle.auth-tKm;$('v-fuel').textContent=tF+' লিটার';let n=entries.length?entries[entries.length-1].inKm:vehicle.start;$('outPreview').textContent='আউট কিঃমিঃ অটো আসবো: '+n+' | কিঃমিঃ = ইন - আউট'}
+function render(){let q=$('search').value.toLowerCase();if(q&&!(vehicle.ba.includes(q)||vehicle.type.toLowerCase().includes(q))){$('tbody').innerHTML='<tr><td colspan=8>কোন গাড়ি পাওয়া যায় নাই</td></tr>';calc();return} $('tbody').innerHTML=entries.map((e,i)=>{let out=getOut(i),km=e.inKm-out;if(!editMode)return `<tr><td>${i+1}</td><td>${e.date}</td><td>${out}</td><td>${e.inKm}</td><td>${km}</td><td>${e.fuel} L</td><td>${e.comment}</td><td class="hidden"></td></tr>`;return `<tr><td>${i+1}</td><td><input type="date" value="${e.date}" onchange="entries[${i}].date=this.value;render()"></td><td>${out}</td><td><input type="number" value="${e.inKm}" onchange="entries[${i}].inKm=+this.value;render()"></td><td>${km}</td><td><input type="number" value="${e.fuel}" onchange="entries[${i}].fuel=+this.value;render()"></td><td><input value="${e.comment}" onchange="entries[${i}].comment=this.value;render()"></td><td><button onclick="deleteEntry(${i})">🗑️</button></td></tr>`}).join('')||'<tr><td colspan=8>এখনো এন্ট্রি নাই</td></tr>';document.querySelectorAll('.col-action').forEach(c=>c.classList.toggle('hidden',!editMode));calc()}
+function addEntry(){let inKm=+$('f-in').value;if(!inKm)return alert('ইন কিঃমিঃ লিখো');entries.push({date:$('f-date').value,inKm,fuel:+$('f-fuel').value||0,comment:$('f-comment').value||'-'});$('f-in').value='';$('f-fuel').value='';$('f-comment').value='';$('f-date').valueAsDate=new Date();render()}
+function toggleEdit(){editMode=!editMode;$('editBtn').textContent=editMode?'❌ Edit বন্ধ':'✏️ Edit';$('delVehicleBtn').classList.toggle('hidden',!editMode);$('saveBtn').classList.toggle('hidden',!editMode);$('editNote').classList.toggle('hidden',!editMode);['ba','type','start','kpl','auth'].forEach(k=>{$('v-'+k).classList.toggle('hidden',editMode);$('e-'+k).classList.toggle('hidden',!editMode)});render()}
+function saveVehicle(){vehicle={ba:$('e-ba').value,type:$('e-type').value,start:+$('e-start').value,kpl:+$('e-kpl').value,auth:+$('e-auth').value};$('v-ba').innerHTML='<b>'+vehicle.ba+'</b>';$('v-type').innerHTML='<b>'+vehicle.type+'</b>';$('v-start').innerHTML='<b>'+vehicle.start+'</b>';$('v-kpl').innerHTML='<b>'+vehicle.kpl+'</b>';$('v-auth').innerHTML='<b>'+vehicle.auth+'</b>';toggleEdit()}
+function deleteEntry(i){if(confirm('এই এন্ট্রিটা ডিলিট করতে চাও?')){entries.splice(i,1);render()}}
+function deleteVehicle(){if(confirm('বিএ '+vehicle.ba+' গাড়িটা + সব লেজার ডিলিট করতে চাও?')){entries=[];render();alert('গাড়ি ডিলিট হইছে')}}
+function newMonth(){if(!confirm('নতুন মাস শুরু করবা?'))return;let last=entries.length?entries[entries.length-1].inKm:vehicle.start;vehicle.start=last;entries=[];$('v-start').innerHTML='<b>'+last+'</b>';render()}
 render();
-</script>
-</body>
-</html>
+</script></body></html>
