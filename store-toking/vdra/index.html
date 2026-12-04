@@ -2,46 +2,46 @@
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VDRA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000}
-.top{background:#122e18;padding:12px;display:flex;align-items:center;gap:10px;color:#fff;position:sticky;top:0;z-index:20}
-.back{font-size:22px;cursor:pointer;background:#1f4a28;padding:6px 12px;border-radius:10px}
+.top{background:#122e18;padding:10px;display:flex;align-items:center;gap:8px;color:#fff;position:sticky;top:0;z-index:20}
+.back{font-size:20px;cursor:pointer;background:#1f4a28;padding:5px 10px;border-radius:10px}
 .top h1{margin:0;font-size:18px}
-.search{flex:1;display:flex;background:#fff;border-radius:20px;padding:6px 10px}
+.search{flex:1;display:flex;background:#fff;border-radius:20px;padding:5px 10px}
 .search input{flex:1;border:none;outline:none;font-size:14px}
-.wrap{padding:8px;min-height:calc(100vh - 54px);display:flex;flex-direction:column}
-.head{text-align:center;position:relative;padding-bottom:4px}
-.head h2{margin:4px 0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
-.monthBtn{border:1px solid #000;padding:6px 16px;font-size:14px;font-weight:700;background:#fffde7;cursor:pointer;border-radius:8px;margin:6px auto;display:block}
+.wrap{padding:4px 8px;display:flex;flex-direction:column}
+.head{text-align:center;padding:0}
+.head h2{margin:2px 0 0;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.monthBtn{border:1px solid #000;padding:5px 14px;font-size:14px;font-weight:700;background:#fffde7;cursor:pointer;border-radius:8px;margin:4px auto 0;display:block}
 .align{width:93.5%;margin:0 auto}
-.card{border:1px solid #000;padding:10px;margin:10px auto;width:93.5%}
+.card{border:1px solid #000;padding:8px;margin:6px auto 0;width:93.5%}
 .card label{font-size:12px;display:block}
 .card b{font-size:16px}
-.card input,.card select{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
-.row{display:flex;gap:8px;margin-top:8px}
+.card input,.card select{width:100%;padding:7px;margin:3px 0;border:1px solid #000;border-radius:6px}
+.row{display:flex;gap:8px;margin-top:6px}
 .btn{flex:1;padding:8px;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
 .btn-gold{background:#122e18;color:#fff}
 .btn-red{background:#a00;color:#fff}
-.sumbox{display:flex;gap:6px;width:93.5%;margin:10px auto}
-.sum{flex:1;border:1px solid #000;text-align:center;padding:8px}
-.sum small{font-size:11px}
+.sumbox{display:flex;gap:6px;width:93.5%;margin:6px auto 0}
+.sum{flex:1;border:1px solid #000;text-align:center;padding:6px 2px}
+.sum small{font-size:11px;white-space:nowrap}
 .sum b{font-size:18px;display:block}
-.entry{border:1px solid #000;padding:10px;width:93.5%;margin:0 auto}
+.entry{border:1px solid #000;padding:8px;width:93.5%;margin:6px auto 0}
 .entry input{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
-.note{font-size:12px;color:#a00;margin-top:4px}
-/* TABLE CHOTO - FULL DEKHA JABE, SCROLL LAGBE NA */
-.tableWrap{width:93.5%;margin:0 auto}
-.table{border-collapse:collapse;width:100%;font-size:11px;table-layout:auto}
-.table th,.table td{border:1px solid #000;padding:4px 2px;text-align:center;word-break:break-word}
-.table th{background:#122e18;color:#fff;font-size:11px;padding:5px 2px}
-.table td input{width:100%;max-width:60px;padding:3px;text-align:center;font-size:11px}
-.table th:nth-child(1),.table td:nth-child(1){width:28px}
-.table th:nth-child(2),.table td:nth-child(2){width:62px}
-.table th:nth-child(3),.table td:nth-child(3){width:58px}
-.table th:nth-child(4),.table td:nth-child(4){width:58px}
-.table th:nth-child(5),.table td:nth-child(5){width:38px}
-.table th:nth-child(6),.table td:nth-child(6){width:48px}
-.table th:nth-child(7),.table td:nth-child(7){width:70px}
-.table th:nth-child(8),.table td:nth-child(8){width:40px}
-.footer-simito{text-align:center;font-size:12px;margin-top:auto;padding-top:30px;padding-bottom:5px}
+.note{font-size:11px;color:#a00;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* TABLE - AK LINE, OPOR-NICH HOBE NA */
+.tableWrap{width:93.5%;margin:6px auto 0}
+.table{border-collapse:collapse;width:100%;font-size:10px}
+.table th,.table td{border:1px solid #000;padding:4px 1px;text-align:center;white-space:nowrap!important;word-break:normal!important}
+.table th{background:#122e18;color:#fff;font-size:10px}
+.table td input{width:100%;max-width:55px;padding:3px;text-align:center;font-size:10px;white-space:nowrap}
+.table th:nth-child(1),.table td:nth-child(1){width:30px}
+.table th:nth-child(2),.table td:nth-child(2){width:58px}
+.table th:nth-child(3),.table td:nth-child(3){width:56px}
+.table th:nth-child(4),.table td:nth-child(4){width:56px}
+.table th:nth-child(5),.table td:nth-child(5){width:48px}
+.table th:nth-child(6),.table td:nth-child(6){width:52px}
+.table th:nth-child(7),.table td:nth-child(7){width:60px}
+.table th:nth-child(8),.table td:nth-child(8){width:38px}
+.footer-simito{text-align:center;font-size:12px;margin-top:10px;padding-bottom:5px}
 .hidden{display:none!important}
 .popup{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99}
 .popbox{background:#fff;padding:16px;border-radius:12px;width:85%;max-width:320px}
@@ -62,7 +62,7 @@
 <div><label>কেপিএল</label><span id="v-kpl"><b>০৯</b></span><input id="e-kpl" class="hidden" type="number" value="9"></div>
 </div>
 <div class="row"><button class="btn btn-gold" id="editBtn" onclick="toggleEdit()">✏️ Edit</button><button class="btn btn-gold" onclick="newMonth()">+ নতুন মাস</button><button class="btn btn-red hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️ মুছুন</button><button class="btn btn-gold hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button></div>
-<div class="note hidden" id="editNote">⚠️ Edit + Delete Mode - উপরে + লেজার ২টাই Edit করা যাইবো</div>
+<div class="note hidden" id="editNote">⚠️ Edit + Delete Mode</div>
 </div>
 
 <div class="sumbox">
@@ -71,7 +71,7 @@
 <div class="sum"><small>অবশিষ্ট কিঃমিঃ</small><b id="s-obosisto">৭০০</b></div>
 </div>
 
-<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"><div class="note" id="outPreview">আউট কিঃমিঃ অটো আসবো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ কেপিএল</div><button class="btn btn-gold" style="width:100%;margin-top:6px" onclick="addEntry()">+ ADD KM</button></div>
+<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"><div class="note" id="outPreview">আউট অটো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ ৯</div><button class="btn btn-gold" style="width:100%;margin-top:6px" onclick="addEntry()">+ ADD KM</button></div>
 
 <div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>আউট কিঃমিঃ</th><th>ইন কিঃমিঃ</th><th>কিঃমিঃ</th><th>তেল খরচ</th><th>মন্তব্য</th><th class="hidden col-action">অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div class="footer-simito">MT PLATOON - 4 BIR</div>
@@ -96,7 +96,7 @@ function calc(){
   $('s-auth').textContent=bn(vehicle.auth); $('s-cholito').textContent=bn(tKm); $('s-obosisto').textContent=bn(vehicle.auth-tKm);
   $('monthBtn').textContent=bnMonth(selectedMonth)+' ▼';
   let nextOut=list.length?list[list.length-1].inKm:(entries.filter(e=>e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]?.inKm||vehicle.start);
-  $('outPreview').textContent='আউট কিঃমিঃ অটো আসবো: '+bn(nextOut)+' | তেল অটো = কিঃমিঃ ÷ '+bn(vehicle.kpl)+' কেপিএল';
+  $('outPreview').textContent='আউট অটো: '+bn(nextOut)+' | তেল অটো = কিঃমিঃ ÷ '+bn(vehicle.kpl);
 }
 function render(){
   let q=$('search').value.toLowerCase();
