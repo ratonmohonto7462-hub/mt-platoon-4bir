@@ -28,7 +28,9 @@
 .note{font-size:11px;color:#a00;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .entryRow{display:flex;gap:8px;margin-top:6px}
 .addKmBtn{flex:1;background:#122e18;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:700;cursor:pointer}
-/* TABLE - CROMIK / KM / MONTOBBO 1 LINE, BAKI OPOR-NICH */
+/* IN KM + MONTOBBO PASAPASI */
+.inRow{display:flex;gap:8px}
+.inRow input{flex:1}
 .tableWrap{margin:6px 0 0}
 .table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed}
 .table th,.table td{border:1px solid #000;padding:4px 2px;text-align:center;line-height:1.2}
@@ -73,8 +75,10 @@
 <div class="sum"><small>অবশিষ্ট কিঃমিঃ</small><b id="s-obosisto">৭০০</b></div>
 </div>
 
-<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"><div class="note" id="outPreview">আউট অটো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ ৯</div>
-<!-- EDIT EKHON ADD KM ER PASE -->
+<div class="entry"><b>নতুন এন্ট্রি - খালি ইন কিঃমিঃ লিখো</b><br>
+<!-- IN KM + MONTOBBO PASAPASI -->
+<div class="inRow"><input type="number" id="f-in" placeholder="ইন কিঃমিঃ লিখো *"><input id="f-comment" placeholder="মন্তব্য (ইচ্ছা)"></div>
+<div class="note" id="outPreview">আউট অটো: ১২৩৯০০ | তেল অটো = কিঃমিঃ ÷ ৯</div>
 <div class="entryRow"><button class="addKmBtn" onclick="addEntry()">+ ADD KM</button><button class="editSmall" id="editBtn" onclick="toggleEdit()">✏️ Edit</button><button class="editSmallRed hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️</button><button class="editSmall hidden" id="saveBtn" onclick="saveVehicle()">💾 Save</button></div>
 </div>
 
