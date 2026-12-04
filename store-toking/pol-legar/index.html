@@ -26,6 +26,10 @@
 .entry input,.entry select{width:100%;padding:8px;margin:4px 0;border:1px solid #000;border-radius:6px}
 .entryRow{display:flex;gap:8px;margin-top:6px}
 .addKmBtn{flex:1;background:#122e18;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:700;cursor:pointer}
+.editSmall{background:#122e18;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.editSmall.active{background:#c8a951;color:#000}
+.editSmallRed{background:#a00;color:#fff;border:none;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer;white-space:nowrap}
+.printSmall{background:#fffde7;color:#122e18;border:1px solid #000;padding:9px 12px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .cancelBtn{background:#a00;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer}
 .inRow{display:flex;gap:8px}
 .inRow input,.inRow select{flex:1}
@@ -42,7 +46,7 @@
 .popbox button{width:100%;padding:10px;margin:4px 0;border:1px solid #000;border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
 .popbox input,.popbox select{width:100%;padding:9px;margin:4px 0;border:1px solid #000;border-radius:8px}
 @media print{
-.top,.entry,.printBtn{display:none!important}
+.top,.entry,.printBtn,.printSmall,.editSmall,.editSmallRed,.col-action{display:none!important}
 }
 </style></head>
 <body>
@@ -65,9 +69,10 @@
 <div class="entry"><b id="entryTitle">নতুন এন্ট্রি</b><br>
 <div class="inRow"><select id="f-grade" onchange="document.getElementById('v-grade').textContent=this.value"><option>ডিজেল</option><option>এমএস-৭৪</option><option>অকটেন-১০০</option><option>কে টু</option><option>গ্রীজ এমপি-০২</option><option>ব্রেক ফ্লুইড</option><option>এইচ ডি-৩০</option><option>জি এক্স-৯০</option><option>অটো ট্রান্সমিশন ফ্লুইড</option><option>এন্টিকোর মাইনাস এস কিউ-৩৬</option><option>১৫ ডব্লিউ ৪০</option><option>২০ ডব্লিউ ৫০</option><option>৮০ ডব্লিউ ৯০</option></select><input type="number" id="f-qty" placeholder="পরিমাণ"></div>
 <div class="inRow"><input id="f-comment" placeholder="মন্তব্য"></div>
-<div class="entryRow"><button class="addKmBtn" id="addBtn" onclick="addEntry()">ADD</button><button class="cancelBtn hidden" id="cancelBtn" onclick="cancelEdit()">বাতিল</button></div>
+<div class="entryRow"><button class="addKmBtn" id="addBtn" onclick="addEntry()">ADD</button><button class="editSmall" id="editBtn" onclick="toggleEditMode()">✏️</button><button class="editSmallRed" onclick="deleteCurrent()">🗑️</button><button class="printSmall" onclick="window.print()">🖨️</button></div>
+<div class="entryRow hidden" id="cancelRow"><button class="cancelBtn" style="width:100%" onclick="cancelEdit()">বাতিল - Edit বাদ দাও</button></div>
 </div>
-<div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>গ্রেড</th><th>গ্রহণ</th><th>খরচ</th><th>অবশিষ্ট</th><th>মন্তব্য</th><th>অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>গ্রেড</th><th>গ্রহণ</th><th>খরচ</th><th>অবশিষ্ট</th><th>মন্তব্য</th><th class="col-action hidden">অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div class="footer-simito">MT PLATOON - 4 BIR</div>
 </div>
 
@@ -78,13 +83,20 @@ function bn(n){ if(n==null||n==='') return '০'; return String(n).replace(/[0-9
 function bnMonth(key){ let [y,m]=key.split('-'); let names=['','জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']; return names[+m]+' '+bn(y); }
 let entries=JSON.parse(localStorage.getItem('pol_legar_entries')||'[]');
 let selectedMonth=localStorage.getItem('pol_legar_month')||new Date().toISOString().slice(0,7);
-let editIndex=-1;
+let editIndex=-1, editMode=false;
 const $=id=>document.getElementById(id);
 function save(){ localStorage.setItem('pol_legar_entries',JSON.stringify(entries)); localStorage.setItem('pol_legar_month',selectedMonth); }
 function isGrohon(e){ return e.type==='গ্রহণ'||e.type==='জমা'; }
 function openMonth(){ let months=[...new Set(entries.map(e=>e.month))]; if(!months.includes(selectedMonth)) months.push(selectedMonth); months.sort().reverse(); $('monthList').innerHTML=months.map(m=>`<button onclick="selectMonth('${m}')">${bnMonth(m)}</button>`).join(''); $('monthPop').classList.remove('hidden'); }
 function selectMonth(m){ selectedMonth=m; save(); closeMonth(); render(); }
 function closeMonth(){ $('monthPop').classList.add('hidden'); }
+function toggleEditMode(){
+  editMode=!editMode;
+  $('editBtn').textContent=editMode?'❌':'✏️';
+  $('editBtn').classList.toggle('active',editMode);
+  document.querySelectorAll('.col-action').forEach(c=>c.classList.toggle('hidden',!editMode));
+  render();
+}
 function addEntry(){
   let qty=+$('f-qty').value; if(!qty) return alert('পরিমাণ দাও');
   let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
@@ -93,7 +105,7 @@ function addEntry(){
     entries[editIndex].qty=qty;
     entries[editIndex].comment=$('f-comment').value||'-';
     editIndex=-1;
-    $('entryTitle').textContent='নতুন এন্ট্রি'; $('addBtn').textContent='ADD'; $('cancelBtn').classList.add('hidden');
+    $('entryTitle').textContent='নতুন এন্ট্রি'; $('addBtn').textContent='ADD'; $('cancelRow').classList.add('hidden');
   }else{
     entries.push({month:selectedMonth, dateStr, grade:$('f-grade').value, qty, type:'গ্রহণ', comment:$('f-comment').value||'-'});
   }
@@ -104,16 +116,25 @@ function editEntry(realIdx){
   editIndex=realIdx;
   $('f-grade').value=e.grade; $('v-grade').textContent=e.grade;
   $('f-qty').value=e.qty; $('f-comment').value=e.comment==='-'?'':e.comment;
-  $('entryTitle').textContent='এডিট করতেছো - '+bn(realIdx+1)+' নং'; $('addBtn').textContent='UPDATE'; $('cancelBtn').classList.remove('hidden');
+  $('entryTitle').textContent='এডিট করতেছো - '+bn(realIdx+1)+' নং'; $('addBtn').textContent='UPDATE'; $('cancelRow').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function cancelEdit(){
   editIndex=-1; $('f-qty').value=''; $('f-comment').value='';
-  $('entryTitle').textContent='নতুন এন্ট্রি'; $('addBtn').textContent='ADD'; $('cancelBtn').classList.add('hidden');
+  $('entryTitle').textContent='নতুন এন্ট্রি'; $('addBtn').textContent='ADD'; $('cancelRow').classList.add('hidden');
 }
 function deleteEntry(realIdx){
   if(confirm('এই এন্ট্রি ডিলিট করবা?')){
     entries.splice(realIdx,1); save(); render();
+  }
+}
+function deleteCurrent(){
+  if(editIndex>=0){ deleteEntry(editIndex); cancelEdit(); return; }
+  let listIdx=[];
+  entries.forEach((e,i)=>{ if(e.month===selectedMonth) listIdx.push(i); });
+  if(!listIdx.length) return alert('ডিলিট করার মতন এন্ট্রি নাই');
+  if(confirm('শেষের এন্ট্রি ডিলিট করবা?')){
+    entries.splice(listIdx[listIdx.length-1],1); save(); render();
   }
 }
 function render(){
@@ -127,8 +148,9 @@ function render(){
   $('tbody').innerHTML=list.map((e,i)=>{
     let realIdx=entries.indexOf(e);
     if(isGrohon(e)) bal+=e.qty; else bal-=e.qty;
-    return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${e.grade}</td><td>${isGrohon(e)?bn(e.qty):'-'}</td><td>${e.type==='খরচ'?bn(e.qty):'-'}</td><td>${bn(bal)}</td><td>${e.comment}</td><td><button onclick="editEntry(${realIdx})">✏️</button> <button onclick="deleteEntry(${realIdx})">🗑️</button></td></tr>`;
+    return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${e.grade}</td><td>${isGrohon(e)?bn(e.qty):'-'}</td><td>${e.type==='খরচ'?bn(e.qty):'-'}</td><td>${bn(bal)}</td><td>${e.comment}</td><td class="col-action ${editMode?'':'hidden'}"><button onclick="editEntry(${realIdx})">✏️</button> <button onclick="deleteEntry(${realIdx})">🗑️</button></td></tr>`;
   }).join('')||'<tr><td colspan=8>এন্ট্রি নাই</td></tr>';
+  document.querySelectorAll('.col-action').forEach(c=>{ if(c.tagName==='TH') c.classList.toggle('hidden',!editMode); });
 }
 render();
 </script></body></html>
