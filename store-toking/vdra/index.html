@@ -79,7 +79,7 @@
 <!-- IN KM + MONTOBBO PASAPASI -->
 <div class="inRow"><input type="number" id="f-in" placeholder="ইন কিঃমিঃ"><input id="f-comment" placeholder="মন্তব্য"></div>
 <div class="note" id="outPreview"></div>
-<div class="entryRow"><button class="addKmBtn" onclick="addEntry()"> ADD KM</button><button class="editSmall" id="editBtn" onclick="toggleEdit()">🗡️</button><button class="editSmallRed hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️</button><button class="editSmall hidden" id="saveBtn" onclick="saveVehicle()"> Save</button></div>
+<div class="entryRow"><button class="addKmBtn" onclick="addEntry()"> ADD KM</button><button class="editSmall" id="editBtn" onclick="toggleEdit()">🗡️</button><button class="editSmallRed hidden" id="delVehicleBtn" onclick="deleteVehicle()">🗑️</button><button class="editSmall hidden" id="saveBtn" onclick="saveVehicle()">✔️</button></div>
 </div>
 
 <div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>আউট কিঃমিঃ</th><th>ইন কিঃমিঃ</th><th>কিঃমিঃ</th><th>তেল খরচ</th><th>মন্তব্য</th><th class="hidden col-action">অ্যাকশন</th></tr></thead><tbody id="tbody"></tbody></table></div>
@@ -88,7 +88,7 @@
 
 <div id="monthPop" class="popup hidden" onclick="if(event.target==this)closeMonth()"><div class="popbox"><h3>মাস</h3><div id="monthList"></div><button onclick="addNewMonth()" style="background:#fffde7;font-weight:700">নতুন মাস</button><button onclick="closeMonth()" style="background:#122e18;color:#fff">🛠️</button></div></div>
 
-<div id="vehPop" class="popup hidden" onclick="if(event.target==this)closeAddVeh()"><div class="popbox"><h3>+ Add Vehicle</h3><input id="n-ba" placeholder="বিএ নং - 058357"><select id="n-type"><option>জীপ</option><option>পিকআপ</option><option>ট্রাক</option><option>মোটর সাইকেল</option></select><input id="n-start" type="number" placeholder="মাস শুরুর কিঃমিঃ"><input id="n-kpl" type="number" placeholder="কেপিএল - 9"><input id="n-auth" type="number" placeholder="বরাদ্দ কিঃমিঃ - 700"><button onclick="saveNewVehicle()" style="background:#122e18;color:#fff"> গাড়ি</button><button onclick="closeAddVeh()">🚫</button></div></div>
+<div id="vehPop" class="popup hidden" onclick="if(event.target==this)closeAddVeh()"><div class="popbox"><h3>+ Add Vehicle</h3><input id="n-ba" placeholder="বিএ নং - 058357"><select id="n-type"><option>জীপ</option><option>পিকআপ</option><option>৩ টন</option><option>মোটর সাইকেল</option></select><input id="n-start" type="number" placeholder="মাস শুরুর কিঃমিঃ"><input id="n-kpl" type="number" placeholder="কেপিএল - 9"><input id="n-auth" type="number" placeholder="বরাদ্দ কিঃমিঃ - 700"><button onclick="saveNewVehicle()" style="background:#122e18;color:#fff"> গাড়ি</button><button onclick="closeAddVeh()">🚫</button></div></div>
 
 <script>
 function bn(n){ if(n==null||n==='') return '০'; return String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace('.',','); }
@@ -124,7 +124,7 @@ function render(){
     let realIdx=entries.indexOf(e);
     if(!editMode) return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${bn(out)}</td><td>${bn(e.inKm)}</td><td>${bn(km)}</td><td>${bn(fuel)} লি</td><td>${e.comment}</td><td class="hidden"></td></tr>`;
     return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${bn(out)}</td><td><input type="number" value="${e.inKm}" onchange="entries[${realIdx}].inKm=+this.value;save();render()"></td><td>${bn(km)}</td><td>${bn(fuel)} লি</td><td><input value="${e.comment}" onchange="entries[${realIdx}].comment=this.value;save();render()"></td><td><button onclick="deleteEntry(${realIdx})">🗑️</button></td></tr>`;
-  }).join('')||'<tr><td colspan=8>এই মাসে এখনো এন্ট্রি নাই</td></tr>';
+  }).join('')||'<tr><td colspan=8>এন্ট্রি নাই</td></tr>';
   document.querySelectorAll('.col-action').forEach(c=>c.classList.toggle('hidden',!editMode)); calc();
 }
 function addEntry(){
