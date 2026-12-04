@@ -55,8 +55,9 @@
 .popbox h3{margin:0 0 10px;text-align:center}
 .popbox button{width:100%;padding:10px;margin:4px 0;border:1px solid #000;border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
 .popbox input,.popbox select{width:100%;padding:9px;margin:4px 0;border:1px solid #000;border-radius:8px}
+.vdraNote{font-size:11px;text-align:center;color:#555;margin:4px 0 0}
 @media print{
-.top,.entry,.printSmall,.editSmall,.editSmallRed,.gradeRow,.col-action{display:none!important}
+.top,.entry,.printSmall,.editSmall,.editSmallRed,.gradeRow,.col-action,.vdraNote{display:none!important}
 }
 </style></head>
 <body>
@@ -68,17 +69,18 @@
 <div><label>পিওএল গ্রেড</label><b id="v-grade">ডিজেল</b></div>
 <div><label>মাস</label><b id="v-month2">ডিসেম্বর ২০২৬</b></div>
 <div><label>মোট গ্রহণ</label><b id="v-total">০</b></div>
-<div><label>মোট খরচ</label><b id="v-used">০</b></div>
+<div><label>মোট খরচ (VDRA)</label><b id="v-used">০</b></div>
 </div>
 </div>
 <div class="sumbox">
 <div class="sum"><small>গ্রহণ</small><b id="s-joma">০</b></div>
-<div class="sum"><small>খরচ</small><b id="s-khoroch">০</b></div>
+<div class="sum"><small>খরচ (VDRA)</small><b id="s-khoroch">০</b></div>
 <div class="sum"><small>অবশিষ্ট</small><b id="s-obosisto">০</b></div>
 </div>
+<div class="vdraNote" id="vdraNote">VDRA থেকে খরচ অটো আসবে</div>
 <div class="gradeRow" id="gradeRow"></div>
-<div class="entry"><b id="entryTitle">নতুন এন্ট্রি</b><br>
-<div class="inRow"><select id="f-grade" onchange="selectGrade(this.value)"><option>ডিজেল</option><option>এমএস-৭৪</option><option>অকটেন-১০০</option><option>কে টু</option><option>গ্রীজ এমপি-০২</option><option>ব্রেক ফ্লুইড</option><option>এইচ ডি-৩০</option><option>জি এক্স-৯০</option><option>অটো ট্রান্সমিশন ফ্লুইড</option><option>এন্টিকোর মাইনাস এস কিউ-৩৬</option><option>১৫ ডব্লিউ ৪০</option><option>২০ ডব্লিউ ৫০</option><option>৮০ ডব্লিউ ৯০</option></select><input type="number" id="f-qty" placeholder="পরিমাণ"></div>
+<div class="entry"><b id="entryTitle">নতুন এন্ট্রি (শুধু গ্রহণ)</b><br>
+<div class="inRow"><select id="f-grade" onchange="selectGrade(this.value)"><option>ডিজেল</option><option>এমএস-৭৪</option><option>অকটেন-১০০</option><option>কে টু</option><option>গ্রীজ এমপি-০২</option><option>ব্রেক ফ্লুইড</option><option>এইচ ডি-৩০</option><option>জি এক্স-৯০</option><option>অটো ট্রান্সমিশন ফ্লুইড</option><option>এন্টিকোর মাইনাস এস কিউ-৩৬</option><option>১৫ ডব্লিউ ৪০</option><option>২০ ডব্লিউ ৫০</option><option>৮০ ডব্লিউ ৯০</option></select><input type="number" id="f-qty" placeholder="গ্রহণ পরিমাণ"></div>
 <div class="inRow"><input id="f-comment" placeholder="মন্তব্য"></div>
 <div class="entryRow"><button class="addKmBtn" id="addBtn" onclick="addEntry()">ADD</button><button class="editSmall" id="editBtn" onclick="toggleEditMode()">✏️</button><button class="editSmallRed" onclick="deleteCurrent()">🗑️</button><button class="printSmall" onclick="window.print()">🖨️</button></div>
 <div class="entryRow hidden" id="cancelRow"><button class="cancelBtn" style="width:100%" onclick="cancelEdit()">বাতিল - Edit বাদ দাও</button></div>
@@ -91,13 +93,52 @@
 function bn(n){ if(n==null||n==='') return '০'; return String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace('.',','); }
 function bnMonth(key){ let [y,m]=key.split('-'); let names=['','জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']; return names[+m]+' '+bn(y); }
 const GRADES=['ডিজেল','এমএস-৭৪','অকটেন-১০০','কে টু','গ্রীজ এমপি-০২','ব্রেক ফ্লুইড','এইচ ডি-৩০','জি এক্স-৯০','অটো ট্রান্সমিশন ফ্লুইড','এন্টিকোর মাইনাস এস কিউ-৩৬','১৫ ডব্লিউ ৪০','২০ ডব্লিউ ৫০','৮০ ডব্লিউ ৯০'];
+const MS74_BA=['026866','026464'];
 let entries=JSON.parse(localStorage.getItem('pol_legar_entries')||'[]');
 let selectedMonth=localStorage.getItem('pol_legar_month')||new Date().toISOString().slice(0,7);
 let selectedGrade=localStorage.getItem('pol_legar_grade')||'ডিজেল';
 let editIndex=-1, editMode=false;
 const $=id=>document.getElementById(id);
 function save(){ localStorage.setItem('pol_legar_entries',JSON.stringify(entries)); localStorage.setItem('pol_legar_month',selectedMonth); localStorage.setItem('pol_legar_grade',selectedGrade); }
-function isGrohon(e){ return e.type==='গ্রহণ'||e.type==='জমা'; }
+function isGrohon(e){ return e.type==='গ্রহণ'||e.type==='জমা'||!e.type; }
+
+// --- VDRA থেকে খরচ - VDRA এর আসল হিসাব ---
+function getVdraTotals(month){
+  let diesel=0, ms74=0;
+  let vehicles=[];
+  let vdraEntries=[];
+  try{ vehicles=JSON.parse(localStorage.getItem('vdra_vehicles')||'[]'); }catch(e){}
+  try{ vdraEntries=JSON.parse(localStorage.getItem('vdra_entries')||'[]'); }catch(e){}
+  if(!vehicles.length) return {diesel:0, ms74:0};
+
+  vehicles.forEach(v=>{
+    let ba=String(v.ba||'').replace(/[^0-9]/g,'');
+    let isMs74 = MS74_BA.includes(ba);
+    let list = vdraEntries.filter(e=>e.vid===v.id && e.month===month);
+    // VDRA এর মতন Out বের করা
+    list.forEach((e,i)=>{
+      let out;
+      if(i===0){
+        let prev = vdraEntries.filter(x=>x.vid===v.id && x.month<month).sort((a,b)=>b.inKm-a.inKm)[0];
+        out = prev ? prev.inKm : v.start;
+      } else {
+        out = list[i-1].inKm;
+      }
+      let km = e.inKm - out;
+      if(km<0) km=0;
+      let fuel = km / (v.kpl||1);
+      if(isMs74) ms74+=fuel; else diesel+=fuel;
+    });
+  });
+  return {diesel, ms74};
+}
+function getVdraKhorochForGrade(grade, month){
+  let t=getVdraTotals(month);
+  if(grade==='ডিজেল') return t.diesel;
+  if(grade==='এমএস-৭৪') return t.ms74;
+  return 0;
+}
+
 function selectGrade(g){ selectedGrade=g; $('f-grade').value=g; $('v-grade').textContent=g; save(); render(); }
 function openMonth(){ let months=[...new Set(entries.map(e=>e.month))]; if(!months.includes(selectedMonth)) months.push(selectedMonth); months.sort().reverse(); $('monthList').innerHTML=months.map(m=>`<button onclick="selectMonth('${m}')">${bnMonth(m)}</button>`).join(''); $('monthPop').classList.remove('hidden'); }
 function selectMonth(m){ selectedMonth=m; save(); closeMonth(); render(); }
@@ -106,25 +147,37 @@ function toggleEditMode(){ editMode=!editMode; $('editBtn').textContent=editMode
 function addEntry(){
   let qty=+$('f-qty').value; if(!qty) return alert('পরিমাণ দাও');
   let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-  if(editIndex>=0){ entries[editIndex].grade=$('f-grade').value; entries[editIndex].qty=qty; entries[editIndex].comment=$('f-comment').value||'-'; selectedGrade=$('f-grade').value; editIndex=-1; $('entryTitle').textContent='নতুন এন্ট্রি'; $('addBtn').textContent='ADD'; $('cancelRow').classList.add('hidden'); }
+  if(editIndex>=0){ entries[editIndex].grade=$('f-grade').value; entries[editIndex].qty=qty; entries[editIndex].comment=$('f-comment').value||'-'; selectedGrade=$('f-grade').value; editIndex=-1; $('entryTitle').textContent='নতুন এন্ট্রি (শুধু গ্রহণ)'; $('addBtn').textContent='ADD'; $('cancelRow').classList.add('hidden'); }
   else{ entries.push({month:selectedMonth, dateStr, grade:selectedGrade, qty, type:'গ্রহণ', comment:$('f-comment').value||'-'}); }
   $('f-qty').value=''; $('f-comment').value=''; save(); render();
 }
 function editEntry(realIdx){ let e=entries[realIdx]; editIndex=realIdx; selectedGrade=e.grade; $('f-grade').value=e.grade; $('v-grade').textContent=e.grade; $('f-qty').value=e.qty; $('f-comment').value=e.comment==='-'?'':e.comment; $('entryTitle').textContent='এডিট করতেছো - '+bn(realIdx+1)+' নং'; $('addBtn').textContent='UPDATE'; $('cancelRow').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
-function cancelEdit(){ editIndex=-1; $('f-qty').value=''; $('f-comment').value=''; $('entryTitle').textContent='নতুন এন্ট্রি'; $('addBtn').textContent='ADD'; $('cancelRow').classList.add('hidden'); }
+function cancelEdit(){ editIndex=-1; $('f-qty').value=''; $('f-comment').value=''; $('entryTitle').textContent='নতুন এন্ট্রি (শুধু গ্রহণ)'; $('addBtn').textContent='ADD'; $('cancelRow').classList.add('hidden'); }
 function deleteEntry(realIdx){ if(confirm('এই এন্ট্রি ডিলিট করবা?')){ entries.splice(realIdx,1); save(); render(); } }
 function deleteCurrent(){ if(editIndex>=0){ deleteEntry(editIndex); cancelEdit(); return; } let listIdx=[]; entries.forEach((e,i)=>{ if(e.month===selectedMonth && e.grade===selectedGrade) listIdx.push(i); }); if(!listIdx.length) return alert('ডিলিট করার মতন এন্ট্রি নাই'); if(confirm('শেষের এন্ট্রি ডিলিট করবা?')){ entries.splice(listIdx[listIdx.length-1],1); save(); render(); } }
 function render(){
+  // VDRA ডাটা ফ্রেশ করে নেওয়া
   $('gradeRow').innerHTML=GRADES.map(g=>`<button class="gradeBtn ${g===selectedGrade?'active':''}" onclick="selectGrade('${g}')">${g}</button>`).join('');
   $('f-grade').value=selectedGrade; $('v-grade').textContent=selectedGrade;
   let list=entries.filter(e=>e.month===selectedMonth && e.grade===selectedGrade);
-  let joma=0, khoroch=0; list.forEach(e=>{ if(isGrohon(e)) joma+=e.qty; else khoroch+=e.qty; });
-  $('s-joma').textContent=bn(joma); $('s-khoroch').textContent=bn(khoroch); $('s-obosisto').textContent=bn(joma-khoroch);
-  $('v-total').textContent=bn(joma); $('v-used').textContent=bn(khoroch);
+  let joma=0, manualKhoroch=0; list.forEach(e=>{ if(isGrohon(e)) joma+=e.qty; else manualKhoroch+=e.qty; });
+  let vdraKhoroch=getVdraKhorochForGrade(selectedGrade, selectedMonth);
+  let khoroch = (selectedGrade==='ডিজেল'||selectedGrade==='এমএস-৭৪') ? vdraKhoroch : manualKhoroch;
+  $('s-joma').textContent=bn(joma); $('s-khoroch').textContent=bn(khoroch.toFixed(1)); $('s-obosisto').textContent=bn((joma-khoroch).toFixed(1));
+  $('v-total').textContent=bn(joma); $('v-used').textContent=bn(khoroch.toFixed(1));
   $('monthBtn').textContent=bnMonth(selectedMonth)+' ▼'; $('v-month2').textContent=bnMonth(selectedMonth);
-  let bal=0;
-  $('tbody').innerHTML=list.map((e,i)=>{ let realIdx=entries.indexOf(e); if(isGrohon(e)) bal+=e.qty; else bal-=e.qty; return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${e.grade}</td><td>${isGrohon(e)?bn(e.qty):'-'}</td><td>${e.type==='খরচ'?bn(e.qty):'-'}</td><td>${bn(bal)}</td><td>${e.comment}</td><td class="col-action ${editMode?'':'hidden'}"><button onclick="editEntry(${realIdx})">✏️</button> <button onclick="deleteEntry(${realIdx})">🗑️</button></td></tr>`; }).join('')||'<tr><td colspan=8>এই গ্রেডে এন্ট্রি নাই</td></tr>';
+  if(selectedGrade==='ডিজেল'||selectedGrade==='এমএস-৭৪'){
+    $('vdraNote').textContent='VDRA থেকে খরচ আসছে: '+bn(khoroch.toFixed(1))+' লিটার';
+  } else {
+    $('vdraNote').textContent='এই গ্রেডে VDRA থেকে খরচ আসে না';
+  }
+  let rows=list.map((e,i)=>{ let realIdx=entries.indexOf(e); return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${e.grade}</td><td>${bn(e.qty)}</td><td>${i===0?bn(khoroch.toFixed(1)):'-'}</td><td>${bn((joma-khoroch).toFixed(1))}</td><td>${e.comment}</td><td class="col-action ${editMode?'':'hidden'}"><button onclick="editEntry(${realIdx})">✏️</button> <button onclick="deleteEntry(${realIdx})">🗑️</button></td></tr>`; }).join('');
+  if(!rows){
+    rows=`<tr><td>১</td><td>-</td><td>${selectedGrade}</td><td>-</td><td>${bn(khoroch.toFixed(1))}</td><td>${bn((joma-khoroch).toFixed(1))}</td><td>VDRA খরচ</td><td class="col-action ${editMode?'':'hidden'}"></td></tr>`;
+  }
+  $('tbody').innerHTML=rows;
   document.querySelectorAll('.col-action').forEach(c=>{ if(c.tagName==='TH') c.classList.toggle('hidden',!editMode); });
 }
 render();
+setInterval(render, 2000);
 </script></body></html>
