@@ -56,12 +56,14 @@
 .popbox button{width:100%;padding:10px;margin:4px 0;border:1px solid #000;border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
 .popbox input,.popbox select{width:100%;padding:9px;margin:4px 0;border:1px solid #000;border-radius:8px}
 .vdraNote{font-size:11px;text-align:center;color:#555;margin:4px 0 0}
+.sync{font-size:11px;text-align:center;padding:3px;color:#122e18}
 @media print{
-.top,.entry,.printSmall,.editSmall,.editSmallRed,.gradeRow,.col-action,.vdraNote{display:none!important}
+.top,.entry,.printSmall,.editSmall,.editSmallRed,.gradeRow,.col-action,.vdraNote,.sync{display:none!important}
 }
 </style></head>
 <body>
 <div class="top"><span class="back" onclick="location.href='../index.html'">🔙</span><h1>POL Ledger</h1><div class="search">🔍<input id="search" placeholder="খুঁজো" oninput="render()"></div></div>
+<div class="sync" id="syncStatus">● Connecting...</div>
 <div class="wrap">
 <div class="head"><h2>পিওএল লেজার</h2><div class="monthRow"><button class="monthBtn" id="monthBtn" onclick="openMonth()">ডিসেম্বর ২০২৬ ▼</button></div></div>
 <div class="card">
@@ -89,6 +91,20 @@
 <div class="footer-simito">MT PLATOON - 4 BIR</div>
 </div>
 <div id="monthPop" class="popup hidden" onclick="if(event.target==this)closeMonth()"><div class="popbox"><h3>মাস</h3><div id="monthList"></div><button onclick="closeMonth()" style="background:#122e18;color:#fff">বন্ধ করুন</button></div></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = { apiKey: "AIzaSyBGiXYT6hsfbe5UzjqZEB7cfs7Oz8uKxYc", authDomain: "admin-clk.firebaseapp.com", projectId: "admin-clk", storageBucket: "admin-clk.firebasestorage.app", messagingSenderId: "515452290143", appId: "1:515452290143:web:42c55faae53fe3eb5907ea", measurementId: "G-JEJT3BD49W" };
+let polDoc=null, vdraDoc=null, lastPol=0, lastVdra=0;
+try{
+  const app=initializeApp(firebaseConfig); const db=getFirestore(app);
+  polDoc=doc(db,"pol","4bir-main"); vdraDoc=doc(db,"vdra","4bir-main");
+  document.getElementById('syncStatus').textContent="● Cloud Sync ON - admin-clk";
+  onSnapshot(polDoc,(snap)=>{ if(snap.exists()){ let d=snap.data(); if(d.updatedAt && d.updatedAt===lastPol) return; if(d.updatedAt) lastPol=d.updatedAt; if(window._savingPol) return; if(d.entries) localStorage.setItem('pol_legar_entries',JSON.stringify(d.entries)); if(d.month) localStorage.setItem('pol_legar_month',d.month); if(d.grade) localStorage.setItem('pol_legar_grade',d.grade); if(window.reloadPol) window.reloadPol(); } });
+  onSnapshot(vdraDoc,(snap)=>{ if(snap.exists()){ let d=snap.data(); if(d.updatedAt && d.updatedAt===lastVdra) return; if(d.updatedAt) lastVdra=d.updatedAt; if(d.vehicles) localStorage.setItem('vdra_vehicles',JSON.stringify(d.vehicles)); if(d.entries) localStorage.setItem('vdra_entries',JSON.stringify(d.entries)); if(d.month) localStorage.setItem('vdra_month',d.month); if(window.render) window.render(); } });
+}catch(e){ document.getElementById('syncStatus').textContent="● Local Mode"; }
+window._cloudSavePol=async()=>{ if(!polDoc) return; window._savingPol=true; try{ let ts=Date.now(); lastPol=ts; await setDoc(polDoc,{ entries:JSON.parse(localStorage.getItem('pol_legar_entries')||'[]'), month:localStorage.getItem('pol_legar_month')||'', grade:localStorage.getItem('pol_legar_grade')||'ডিজেল', updatedAt:ts }); }catch(e){ console.log(e); } setTimeout(()=>window._savingPol=false,1500); };
+</script>
 <script>
 function bn(n){ if(n==null||n==='') return '০'; return String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace('.',','); }
 function bnMonth(key){ let [y,m]=key.split('-'); let names=['','জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']; return names[+m]+' '+bn(y); }
@@ -99,12 +115,11 @@ let selectedMonth=localStorage.getItem('pol_legar_month')||new Date().toISOStrin
 let selectedGrade=localStorage.getItem('pol_legar_grade')||'ডিজেল';
 let editIndex=-1, editMode=false;
 const $=id=>document.getElementById(id);
-function save(){ localStorage.setItem('pol_legar_entries',JSON.stringify(entries)); localStorage.setItem('pol_legar_month',selectedMonth); localStorage.setItem('pol_legar_grade',selectedGrade); }
+function save(){ localStorage.setItem('pol_legar_entries',JSON.stringify(entries)); localStorage.setItem('pol_legar_month',selectedMonth); localStorage.setItem('pol_legar_grade',selectedGrade); if(window._cloudSavePol) window._cloudSavePol(); }
 function isGrohon(e){ return e.type==='গ্রহণ'||e.type==='জমা'||!e.type; }
 function getVdraTotals(month){
   let diesel=0, ms74=0;
-  let vehicles=[];
-  let vdraEntries=[];
+  let vehicles=[]; let vdraEntries=[];
   try{ vehicles=JSON.parse(localStorage.getItem('vdra_vehicles')||'[]'); }catch(e){}
   try{ vdraEntries=JSON.parse(localStorage.getItem('vdra_entries')||'[]'); }catch(e){}
   if(!vehicles.length) return {diesel:0, ms74:0};
@@ -117,11 +132,8 @@ function getVdraTotals(month){
       if(i===0){
         let prev = vdraEntries.filter(x=>x.vid===v.id && x.month<month).sort((a,b)=>b.inKm-a.inKm)[0];
         out = prev ? prev.inKm : v.start;
-      } else {
-        out = list[i-1].inKm;
-      }
-      let km = e.inKm - out;
-      if(km<0) km=0;
+      } else { out = list[i-1].inKm; }
+      let km = e.inKm - out; if(km<0) km=0;
       let fuel = km / (v.kpl||1);
       if(isMs74) ms74+=fuel; else diesel+=fuel;
     });
@@ -160,18 +172,15 @@ function render(){
   $('s-joma').textContent=bn(joma); $('s-khoroch').textContent=bn(khoroch.toFixed(1)); $('s-obosisto').textContent=bn((joma-khoroch).toFixed(1));
   $('v-total').textContent=bn(joma); $('v-used').textContent=bn(khoroch.toFixed(1));
   $('monthBtn').textContent=bnMonth(selectedMonth)+' ▼'; $('v-month2').textContent=bnMonth(selectedMonth);
-  if(selectedGrade==='ডিজেল'||selectedGrade==='এমএস-৭৪'){
-    $('vdraNote').textContent='VDRA থেকে খরচ আসছে: '+bn(khoroch.toFixed(1))+' লিটার';
-  } else {
-    $('vdraNote').textContent='এই গ্রেডে VDRA থেকে খরচ আসে না';
-  }
+  if(selectedGrade==='ডিজেল'||selectedGrade==='এমএস-৭৪'){ $('vdraNote').textContent='VDRA Cloud থেকে খরচ আসছে: '+bn(khoroch.toFixed(1))+' লিটার'; }
+  else { $('vdraNote').textContent='এই গ্রেডে VDRA থেকে খরচ আসে না'; }
   let rows=list.map((e,i)=>{ let realIdx=entries.indexOf(e); return `<tr><td>${bn(i+1)}</td><td>${bn(e.dateStr)}</td><td>${e.grade}</td><td>${bn(e.qty)}</td><td>${i===0?bn(khoroch.toFixed(1)):'-'}</td><td>${bn((joma-khoroch).toFixed(1))}</td><td>${e.comment}</td><td class="col-action ${editMode?'':'hidden'}"><button onclick="editEntry(${realIdx})">✏️</button> <button onclick="deleteEntry(${realIdx})">🗑️</button></td></tr>`; }).join('');
-  if(!rows){
-    rows=`<tr><td>১</td><td>-</td><td>${selectedGrade}</td><td>-</td><td>${bn(khoroch.toFixed(1))}</td><td>${bn((joma-khoroch).toFixed(1))}</td><td>VDRA খরচ</td><td class="col-action ${editMode?'':'hidden'}"></td></tr>`;
-  }
+  if(!rows){ rows=`<tr><td>১</td><td>-</td><td>${selectedGrade}</td><td>-</td><td>${bn(khoroch.toFixed(1))}</td><td>${bn((joma-khoroch).toFixed(1))}</td><td>VDRA খরচ</td><td class="col-action ${editMode?'':'hidden'}"></td></tr>`; }
   $('tbody').innerHTML=rows;
   document.querySelectorAll('.col-action').forEach(c=>{ if(c.tagName==='TH') c.classList.toggle('hidden',!editMode); });
 }
+window.reloadPol=()=>{ entries=JSON.parse(localStorage.getItem('pol_legar_entries')||'[]'); selectedMonth=localStorage.getItem('pol_legar_month')||selectedMonth; selectedGrade=localStorage.getItem('pol_legar_grade')||selectedGrade; render(); };
+window.render=render;
 render();
 setInterval(render, 2000);
 </script></body></html>
