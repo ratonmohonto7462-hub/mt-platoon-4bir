@@ -1,179 +1,32 @@
-<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>পিওএল খরচের বিবরণী</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000}
-.wrap{padding:8px;min-height:calc(100vh - 54px);display:flex;flex-direction:column}
-.head{text-align:center}
-.head h2{margin:4px 0;font-size:22px;text-decoration:underline;text-underline-offset:4px}
-.head h3{margin:2px 0;font-size:17px;text-decoration:underline}
-.tableWrap{overflow-x:auto;width:100%}
-.table{border-collapse:collapse;width:92%;min-width:900px;margin:0 auto;font-size:15px}
-.table th,.table td{border:1px solid #000;padding:6px 3px;text-align:center}
-.table th{background:#eee;font-size:13px;line-height:1.3}
-.table td{line-height:1.3}
-.table td[contenteditable]{background:#fffde7}
-#totalRow td{background:#ffcc00 !important;font-weight:900;color:#000}
-.btnRow{display:flex;gap:10px}
-.saveBtn{flex:1;background:#122e18;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0}
-.printBtn{flex:1;background:#c8a951;color:#000;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0}
-.addBtn{flex:1;background:#2563eb;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0}
-.delBtn{flex:1;background:#dc2626;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0}
-.searchBox{width:100%;padding:12px;border:2px solid #122e18;border-radius:10px;font-size:14px;margin:8px 0}
-.monthRow{display:flex;gap:8px}
-.monthRow select{flex:1;padding:12px;border:2px solid #122e18;border-radius:10px;font-weight:bold}
-.monthRow button{padding:12px 16px;background:#122e18;color:#fff;border:none;border-radius:10px;font-weight:900}
-.vdraBox{background:#e8f5e9;border:1px solid #122e18;padding:6px;text-align:center;font-size:12px;font-weight:700;margin:6px 0}
-.footer{text-align:center;font-size:12px;margin-top:auto;padding-top:20px}
-@media print{
-@page{size:A4 portrait;margin:8mm 6mm 8mm 6mm}
-body{margin:0}
-.btnRow,.hint,.searchBox,.monthRow,.vdraBox{display:none!important}
-.wrap{padding:0 !important;min-height:0;display:block;width:100% !important}
-.head h2{font-size:20px !important;margin:2px 0 !important}
-.head h3{font-size:16px !important;margin:2px 0 !important}
-.head div{font-size:13px !important}
-.tableWrap{overflow:visible !important;width:100% !important}
-.table{width:92% !important;min-width:0 !important;font-size:14px !important;table-layout:fixed !important;margin:0 auto !important}
-.table th{font-size:13px !important;padding:4px 1px !important;line-height:1.25 !important;white-space:normal !important}
-.table td{padding:5px 1px !important;line-height:1.3 !important;font-size:14px !important}
-.table th:nth-child(1),.table td:nth-child(1){width:5%}
-.table th:nth-child(2),.table td:nth-child(2){width:10%}
-.table th:nth-child(3),.table td:nth-child(3){width:12%}
-.table th:nth-child(4),.table td:nth-child(4){width:11%}
-.table th:nth-child(5),.table td:nth-child(5){width:11%}
-.table th:nth-child(6),.table td:nth-child(6){width:12%}
-.table th:nth-child(7),.table td:nth-child(7){width:7%}
-.table th:nth-child(8),.table td:nth-child(8){width:7%}
-.table th:nth-child(9),.table td:nth-child(9){width:12%}
-.table th:nth-child(10),.table td:nth-child(10){width:13%}
-.table td[contenteditable]{background:#fff}
-.footer{position:fixed;bottom:5mm;left:0;right:0;margin:0;padding:0;font-size:12px}
-}
-</style></head>
-<body>
-<div class="wrap">
-<div class="head"><div style="font-size:12px">সীমিত</div><h2 id="monthTitle" contenteditable="true">পিওএল খরচের বিবরণী জুলাই-২০২৬</h2><h3 contenteditable="true">৪ বীর এমটি</h3></div>
-<input id="searchInput" class="searchBox" placeholder="🔍">
-<div class="monthRow">
-<select id="monthSelect">
-<option value="জুলাই-২০২৬">জুলাই-২০২৬</option>
-<option value="আগস্ট-২০২৬">আগস্ট-২০২৬</option>
-<option value="জুন-২০২৬">জুন-২০২৬</option>
-<option value="সেপ্টেম্বর-২০২৬">সেপ্টেম্বর-২০২৬</option>
-<option value="অক্টোবর-২০২৬">অক্টোবর-২০২৬</option>
-<option value="নভেম্বর-২০২৬">নভেম্বর-২০২৬</option>
-<option value="ডিসেম্বর-২০২৬">ডিসেম্বর-২০২৬</option>
-</select>
-<button onclick="loadMonth()">🔍</button>
-</div>
-<p class="hint" style="text-align:center;color:#666;font-size:12px"><span id="syncStatus" style="color:green"></span></p>
-<div class="vdraBox" id="vdraBox">VDRA থেকে খরচ: লোড হইতেছে...</div>
-<div class="btnRow"><button class="saveBtn" id="saveBtn">✅</button><button class="addBtn" onclick="addRow()">🆕</button><button class="delBtn" onclick="deleteRow()">❌</button><button class="printBtn" onclick="window.print()">🖨️</button></div>
-<div class="tableWrap"><table class="table"><tbody id="polBody">
-<tr><th>ক্র/নং</th><th>বিএ নং</th><th>পূর্বের ট্যাংকি<br>ব্যালেন্স</th><th>চলতি মাসে<br>ইস্যু</th><th>চলতি মাসে<br>খরচ</th><th>অবশিষ্ট ট্যাংকি<br>ব্যালেন্স</th><th>কেপিএল</th><th>সময়</th><th>মোট চলতি<br>কিঃমিঃ</th><th>মন্তব্য</th></tr>
-<tr><td>১।</td><td contenteditable="true">০২৬৮৬৬</td><td contenteditable="true">-</td><td contenteditable="true">১৫</td><td contenteditable="true">১৫</td><td contenteditable="true">-</td><td contenteditable="true">৩০</td><td contenteditable="true"></td><td contenteditable="true">৪৫০</td><td contenteditable="true"></td></tr>
-<tr><td>২।</td><td contenteditable="true">০২৬৪৬৪</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true">৩০</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true"></td></tr>
-<tr><td>৩।</td><td contenteditable="true">০৩৭৬১৮</td><td contenteditable="true">-</td><td contenteditable="true">১২০</td><td contenteditable="true">৭৬</td><td contenteditable="true">৪২</td><td contenteditable="true">০৯</td><td contenteditable="true"></td><td contenteditable="true">৭০২</td><td contenteditable="true"></td></tr>
-<tr><td>৪।</td><td contenteditable="true">০৩৫০৬৫</td><td contenteditable="true">-</td><td contenteditable="true">১৭৩</td><td contenteditable="true">১৫৯</td><td contenteditable="true">১৪</td><td contenteditable="true">০৭</td><td contenteditable="true"></td><td contenteditable="true">১১১৩</td><td contenteditable="true"></td></tr>
-<tr><td>৫।</td><td contenteditable="true">০৩৪৯৩২</td><td contenteditable="true">-</td><td contenteditable="true">১০৫</td><td contenteditable="true">৯৩</td><td contenteditable="true">১২</td><td contenteditable="true">০৯</td><td contenteditable="true"></td><td contenteditable="true">৮৬৭</td><td contenteditable="true"></td></tr>
-<tr><td>৬।</td><td contenteditable="true">০৩৪৫৮৫</td><td contenteditable="true">-</td><td contenteditable="true">৬৬৪</td><td contenteditable="true">৬০৬</td><td contenteditable="true">২৮</td><td contenteditable="true">৫.৫</td><td contenteditable="true"></td><td contenteditable="true">১৮৬৬</td><td contenteditable="true"></td></tr>
-<tr><td>৭।</td><td contenteditable="true">০৩২৯৭৯</td><td contenteditable="true">-</td><td contenteditable="true">২৬৭</td><td contenteditable="true">২৬৫</td><td contenteditable="true">০২</td><td contenteditable="true">০৭</td><td contenteditable="true"></td><td contenteditable="true">১৬৪৫</td><td contenteditable="true"></td></tr>
-<tr><td>৮।</td><td contenteditable="true">০৩২৯৫৬</td><td contenteditable="true">-</td><td contenteditable="true">১২০</td><td contenteditable="true">১২০</td><td contenteditable="true">-</td><td contenteditable="true">০৬</td><td contenteditable="true"></td><td contenteditable="true">৭২০</td><td contenteditable="true"></td></tr>
-<tr><td>৯।</td><td contenteditable="true">০৩২৯১৪</td><td contenteditable="true">-</td><td contenteditable="true">৯০</td><td contenteditable="true">৯০</td><td contenteditable="true">-</td><td contenteditable="true">০৭</td><td contenteditable="true"></td><td contenteditable="true">৬৬০</td><td contenteditable="true"></td></tr>
-<tr><td>১০।</td><td contenteditable="true">০৩২৬৪৮</td><td contenteditable="true">-</td><td contenteditable="true">১৫২</td><td contenteditable="true">১৪৪</td><td contenteditable="true">০৮</td><td contenteditable="true">০৭</td><td contenteditable="true"></td><td contenteditable="true">১০০৮</td><td contenteditable="true"></td></tr>
-<tr id="totalRow"><td colspan="2">মোট</td><td>০</td><td>০</td><td>০</td><td>০</td><td>-</td><td>-</td><td>০</td><td></td></tr>
-</tbody></table></div>
-<div class="footer">সীমিত</div>
-</div>
-<script>
-function bn2en(s){return s.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/,/g,'')}
-function en2bn(s){return String(s).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
-function numVal(t){t=t.trim();if(t===''||t==='-'||t==='–')return 0;var n=parseFloat(bn2en(t));return isNaN(n)?0:n}
-function fmt(n){return en2bn(n.toFixed(0))}
-function calcRow(tr){var c=tr.cells;if(c.length<10)return;var purbo=numVal(c[2].textContent);var issu=numVal(c[3].textContent);var khoroch=numVal(c[4].textContent);var kpl=parseFloat(bn2en(c[6].textContent.trim()))||0;var obosisto=purbo+issu-khoroch;c[5].textContent=obosisto===0?'-':fmt(obosisto);if(khoroch>0&&kpl>0){c[8].textContent=fmt(Math.round(khoroch*kpl))}}
-function calcTotal(){ var sums=[0,0,0,0,0]; document.querySelectorAll('#polBody tr').forEach(function(tr){ if(tr.id==='totalRow') return; if(tr.cells.length>=10 && tr.cells[0].textContent.indexOf('।')!==-1){ sums[0]+=numVal(tr.cells[2].textContent); sums[1]+=numVal(tr.cells[3].textContent); sums[2]+=numVal(tr.cells[4].textContent); sums[3]+=numVal(tr.cells[5].textContent); sums[4]+=numVal(tr.cells[8].textContent); } }); var t=document.getElementById('totalRow'); if(t){ t.cells[1].textContent = sums[0]===0?'-':fmt(sums[0]); t.cells[2].textContent = sums[1]===0?'-':fmt(sums[1]); t.cells[3].textContent = sums[2]===0?'-':fmt(sums[2]); t.cells[4].textContent = sums[3]===0?'-':fmt(sums[3]); t.cells[7].textContent = sums[4]===0?'-':fmt(sums[4]); } }
-function calcAll(){document.querySelectorAll('#polBody tr').forEach(function(tr){if(tr.id==='totalRow')return;if(tr.cells.length>=10&&tr.cells[0].textContent.indexOf('।')!==-1)calcRow(tr)});calcTotal();}
-document.getElementById('polBody').addEventListener('input',function(e){var tr=e.target.closest('tr');if(tr && tr.id!=='totalRow')calcRow(tr);calcTotal();});
-function addRow(){ var dataRows=document.querySelectorAll('#polBody tr:not(#totalRow)'); var n=dataRows.length; var tr=document.createElement('tr'); tr.innerHTML='<td>'+en2bn(n)+'।</td><td contenteditable="true"></td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>'; var total=document.getElementById('totalRow'); document.getElementById('polBody').insertBefore(tr,total); calcTotal(); }
-function deleteRow(){ var rows=document.querySelectorAll('#polBody tr'); var dataCount=0; rows.forEach(function(r){if(r.cells.length>=10&&r.cells[0].textContent.indexOf('।')!==-1)dataCount++;}); if(dataCount>1){ var total=document.getElementById('totalRow'); total.previousElementSibling.remove(); calcTotal(); }else{alert('আর ডিলিট করা যাইবো না');} }
-document.getElementById('searchInput').addEventListener('input',function(){var q=this.value.toLowerCase().trim();document.querySelectorAll('#polBody tr').forEach(function(tr){if(tr.id==='totalRow')return;if(tr.cells.length>=10&&tr.cells[0].textContent.indexOf('।')!==-1){var txt=tr.cells[0].textContent+tr.cells[1].textContent;tr.style.display=(!q||txt.toLowerCase().includes(q))?'':'none'}})})
-function banglaMonthToKey(s){ var p=s.split('-'); var names={'জানুয়ারি':'01','ফেব্রুয়ারি':'02','মার্চ':'03','এপ্রিল':'04','মে':'05','জুন':'06','জুলাই':'07','আগস্ট':'08','সেপ্টেম্বর':'09','অক্টোবর':'10','নভেম্বর':'11','ডিসেম্বর':'12'}; var m=names[p[0]]||'07'; var y=p[1]?p[1].replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)):'2026'; return y+'-'+m; }
-function applyVdraToTable(vehicles, entries, monthKey){
-  var map={};
-  vehicles.forEach(v=>{
-    var ba=String(v.ba||'').replace(/[^0-9]/g,'');
-    var list=entries.filter(e=>e.vid===v.id && e.month===monthKey);
-    var tKm=0;
-    list.forEach((e,i)=>{
-      var out;
-      if(i===0){ var prev=entries.filter(x=>x.vid===v.id && x.month<monthKey).sort((a,b)=>b.inKm-a.inKm)[0]; out=prev?prev.inKm:v.start; }
-      else { out=list[i-1].inKm; }
-      var km=e.inKm-out; if(km<0) km=0; tKm+=km;
-    });
-    map[ba]={km:tKm, fuel: tKm/(v.kpl||1), kpl:v.kpl||0};
-  });
-  var matched=0;
-  document.querySelectorAll('#polBody tr').forEach(function(tr){
-    if(tr.id==='totalRow') return;
-    if(tr.cells.length>=10 && tr.cells[0].textContent.indexOf('।')!==-1){
-      var ba=bn2en(tr.cells[1].textContent.trim());
-      if(map[ba]){
-        matched++;
-        tr.cells[6].textContent = en2bn(String(map[ba].kpl));
-        tr.cells[4].textContent = fmt(Math.round(map[ba].fuel));
-        tr.cells[8].textContent = fmt(Math.round(map[ba].km));
-        calcRow(tr);
-      }
-    }
-  });
-  calcTotal();
-  document.getElementById('vdraBox').textContent='VDRA ('+monthKey+') থেকে '+matched+'টা গাড়ির খরচ + কিঃমিঃ অটো বসছে';
-}
-window.applyVdraToTable=applyVdraToTable;
-window.banglaMonthToKey=banglaMonthToKey;
-calcAll();
-</script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,setDoc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-// --- ১. এই পেজের নিজের Firebase (pol-store) ---
-const firebaseConfig={apiKey:"AIzaSyBvthd7-6f209cGgYzUXjoE9Y4uCeSeuCWE4A",authDomain:"pol-store-cb405.firebaseapp.com",projectId:"pol-store-cb405",storageBucket:"pol-store-cb405.firebasestorage.app",messagingSenderId:"572668756469",appId:"1:572668756469:web:ae1le74566fa62ad257a4a",measurementId:"G-2085W4V2RL"};
-const app=initializeApp(firebaseConfig);const db=getFirestore(app);
-// --- ২. VDRA এর Firebase (admin-clk) ---
-const vdraConfig={apiKey:"AIzaSyBGiXYT6hsfbe5UzjqZEB7cfs7Oz8uKxYc",authDomain:"admin-clk.firebaseapp.com",projectId:"admin-clk",storageBucket:"admin-clk.firebasestorage.app",messagingSenderId:"515452290143",appId:"1:515452290143:web:42c55faae53fe3eb5907ea",measurementId:"G-JEJT3BD49W"};
-const vdraApp=initializeApp(vdraConfig,"vdra-app");
-const vdraDb=getFirestore(vdraApp);
-let currentMonth="জুলাই-২০২৬";
-function getRef(m){return doc(db,"support_forms","support2_"+m)}
-async function loadMonth(){
-  const m=document.getElementById('monthSelect').value;currentMonth=m;
-  document.getElementById('monthTitle').innerText="পিওএল খরচের বিবরণী "+m;
-  document.getElementById('syncStatus').innerText="";
-  const snap=await getDoc(getRef(m));
-  if(snap.exists()){document.getElementById('polBody').innerHTML=snap.data().html;document.getElementById('syncStatus').innerText=" • "+m+" ✅";calcAll();}
-  else{document.getElementById('syncStatus').innerText=" • "+m+""}
-  // VDRA থেকে ঐ মাসেরটা টানা
-  let key=window.banglaMonthToKey(m);
-  try{
-    const vSnap=await getDoc(doc(vdraDb,"vdra","4bir-main"));
-    if(vSnap.exists()){ let d=vSnap.data(); window.applyVdraToTable(d.vehicles||[], d.entries||[], key); }
-  }catch(e){ document.getElementById('vdraBox').textContent='VDRA লোড হয় নাই: '+e.message; }
-}
-window.loadMonth=loadMonth;
-document.getElementById('saveBtn').onclick=async()=>{
-  document.getElementById('syncStatus').innerText="";
-  await setDoc(getRef(currentMonth),{html:document.getElementById('polBody').innerHTML,updatedAt:Date.now(),month:currentMonth,title:"পিওএল খরচের বিবরণী - "+currentMonth});
-  document.getElementById('syncStatus').innerText=" • ✅ "+currentMonth+" ";
-  alert('✅ '+currentMonth)
-};
-loadMonth();
-// VDRA লাইভ - VDRA তে KM দিলেই এই পেজেও আপডেট
-onSnapshot(doc(vdraDb,"vdra","4bir-main"),(snap)=>{
-  if(snap.exists()){
-    let d=snap.data();
-    let key=window.banglaMonthToKey(document.getElementById('monthSelect').value);
-    window.applyVdraToTable(d.vehicles||[], d.entries||[], key);
-  }
-});
-</script>
-</body></html>
+<!DOCTYPE html> <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>পিওএল খরচের বিবরণী</title> <style> *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff;color:#000} .wrap{padding:8px;min-height:calc(100vh - 54px);display:flex;flex-direction:column} .head{text-align:center} .head h2{margin:4px 0;font-size:22px;text-decoration:underline;text-underline-offset:4px} .head h3{margin:2px 0;font-size:17px;text-decoration:underline} .tableWrap{overflow-x:auto;width:100%} .table{border-collapse:collapse;width:92%;min-width:900px;margin:0 auto;font-size:15px} .table th,.table td{border:1px solid #000;padding:6px 3px;text-align:center} .table th{background:#eee;font-size:13px;line-height:1.3} .table td{line-height:1.3} .table td[contenteditable]{background:#fffde7} #totalRow td{background:#ffcc00 !important;font-weight:900;color:#000} .btnRow{display:flex;gap:10px} .saveBtn{flex:1;background:#122e18;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0} .printBtn{flex:1;background:#c8a951;color:#000;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0} .addBtn{flex:1;background:#2563eb;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0} .delBtn{flex:1;background:#dc2626;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:900;margin:12px 0} .searchBox{width:100%;padding:12px;border:2px solid #122e18;border-radius:10px;font-size:14px;margin:8px 0} .monthRow{display:flex;gap:8px} .monthRow select{flex:1;padding:12px;border:2px solid #122e18;border-radius:10px;font-weight:bold} .monthRow button{padding:12px 16px;background:#122e18;color:#fff;border:none;border-radius:10px;font-weight:900} .vdraBox{background:#e8f5e9;border:1px solid #122e18;padding:6px;text-align:center;font-size:12px;font-weight:700;margin:6px 0} .footer{text-align:center;font-size:12px;margin-top:auto;padding-top:20px} @media print{ @page{size:A4 portrait;margin:8mm 6mm 8mm 6mm} body{margin:0} .btnRow,.hint,.searchBox,.monthRow,.vdraBox{display:none!important} .wrap{padding:0 !important;min-height:0;display:block;width:100% !important} .head h2{font-size:20px !important;margin:2px 0 !important} .head h3{font-size:16px !important;margin:2px 0 !important} .head div{font-size:13px !important} .tableWrap{overflow:visible !important;width:100% !important} .table{width:92% !important;min-width:0 !important;font-size:14px !important;table-layout:fixed !important;margin:0 auto !important} .table th{font-size:13px !important;padding:4px 1px !important;line-height:1.25 !important;white-space:normal !important} .table td{padding:5px 1px !important;line-height:1.3 !important;font-size:14px !important} .table th:nth-child(1),.table td:nth-child(1){width:5%} .table th:nth-child(2),.table td:nth-child(2){width:10%} .table th:nth-child(3),.table td:nth-child(3){width:12%} .table th:nth-child(4),.table td:nth-child(4){width:11%} .table th:nth-child(5),.table td:nth-child(5){width:11%} .table th:nth-child(6),.table td:nth-child(6){width:12%} .table th:nth-child(7),.table td:nth-child(7){width:7%} .table th:nth-child(8),.table td:nth-child(8){width:7%} .table th:nth-child(9),.table td:nth-child(9){width:12%} .table th:nth-child(10),.table td:nth-child(10){width:13%} .table td[contenteditable]{background:#fff} .footer{position:fixed;bottom:5mm;left:0;right:0;margin:0;padding:0;font-size:12px} } </style></head> <body> <div class="wrap"> <div class="head"><div style="font-size:12px">সীমিত</div><h2 id="monthTitle" contenteditable="true">পিওএল খরচের বিবরণী ডিসেম্বর-২০২৬</h2><h3 contenteditable="true">৪ বীর এমটি</h3></div> <input id="searchInput" class="searchBox" placeholder="🔍"> <div class="monthRow"> <select id="monthSelect"> <option value="জুলাই-২০২৬">জুলাই-২০২৬</option> <option value="আগস্ট-২০২৬">আগস্ট-২০২৬</option> <option value="জুন-২০২৬">জুন-২০২৬</option> <option value="সেপ্টেম্বর-২০২৬">সেপ্টেম্বর-২০২৬</option> <option value="অক্টোবর-২০২৬">অক্টোবর-২০২৬</option> <option value="নভেম্বর-২০২৬">নভেম্বর-২০২৬</option> <option value="ডিসেম্বর-২০২৬" selected>ডিসেম্বর-২০২৬</option> <option value="জানুয়ারি-২০২৭">জানুয়ারি-২০২৭</option> <option value="ফেব্রুয়ারি-২০২৭">ফেব্রুয়ারি-২০২৭</option> <option value="মার্চ-২০২৭">মার্চ-২০২৭</option> <option value="এপ্রিল-২০২৭">এপ্রিল-২০২৭</option> <option value="মে-২০২৭">মে-২০২৭</option> <option value="জুন-২০২৭">জুন-২০২৭</option> </select> <button onclick="loadMonth()">🔍</button> </div> <p class="hint" style="text-align:center;color:#666;font-size:12px"><span id="syncStatus" style="color:green"></span></p> <div class="vdraBox" id="vdraBox">VDRA থেকে খরচ: লোড হইতেছে...</div> <div class="btnRow"><button class="saveBtn" id="saveBtn">✅</button><button class="addBtn" onclick="addRow()">🆕</button><button class="delBtn" onclick="deleteRow()">❌</button><button class="printBtn" onclick="window.print()">🖨️</button></div> <div class="tableWrap"><table class="table"><tbody id="polBody"> <tr><th>ক্র/নং</th><th>বিএ নং</th><th>পূর্বের ট্যাংকি<br>ব্যালেন্স</th><th>চলতি মাসে<br>ইস্যু</th><th>চলতি মাসে<br>খরচ</th><th>অবশিষ্ট ট্যাংকি<br>ব্যালেন্স</th><th>কেপিএল</th><th>সময়</th><th>মোট চলতি<br>কিঃমিঃ</th><th>মন্তব্য</th></tr> <tr id="totalRow"><td colspan="2">মোট</td><td>০</td><td>০</td><td>০</td><td>০</td><td>-</td><td>-</td><td>০</td><td></td></tr> </tbody></table></div> <div class="footer">সীমিত</div> </div> <script> function bn2en(s){return String(s||'').replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/,/g,'')} function en2bn(s){return String(s).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})} function numVal(t){t=String(t||'').trim();if(t===''||t==='-'||t==='–')return 0;var n=parseFloat(bn2en(t));return isNaN(n)?0:n} function fmt(n){return en2bn(n.toFixed(0))} // English লিখলেই Bangla হইবো
+ function toBanglaText(s){ return String(s||'').replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]); }
+ function convertCellToBangla(cell){ let txt=cell.textContent; let converted=toBanglaText(txt); if(txt!==converted){ let sel=window.getSelection(); cell.textContent=converted; try{ let r=document.createRange(); r.selectNodeContents(cell); r.collapse(false); sel.removeAllRanges(); sel.addRange(r); }catch(e){} } }
+ function calcRow(tr){var c=tr.cells;if(c.length<10)return;var purbo=numVal(c[2].textContent);var issu=numVal(c[3].textContent);var khoroch=numVal(c[4].textContent);var kpl=parseFloat(bn2en(c[6].textContent.trim()))||0;var obosisto=purbo+issu-khoroch;c[5].textContent=obosisto===0?'-':fmt(obosisto);if(khoroch>0&&kpl>0){c[8].textContent=fmt(Math.round(khoroch*kpl))}} function calcTotal(){ var sums=[0,0,0,0,0]; document.querySelectorAll('#polBody tr').forEach(function(tr){ if(tr.id==='totalRow') return; if(tr.cells.length>=10 && tr.cells[0].textContent.indexOf('।')!==-1){ sums[0]+=numVal(tr.cells[2].textContent); sums[1]+=numVal(tr.cells[3].textContent); sums[2]+=numVal(tr.cells[4].textContent); sums[3]+=numVal(tr.cells[5].textContent); sums[4]+=numVal(tr.cells[8].textContent); } }); var t=document.getElementById('totalRow'); if(t){ t.cells[1].textContent = sums[0]===0?'-':fmt(sums[0]); t.cells[2].textContent = sums[1]===0?'-':fmt(sums[1]); t.cells[3].textContent = sums[2]===0?'-':fmt(sums[2]); t.cells[4].textContent = sums[3]===0?'-':fmt(sums[3]); t.cells[7].textContent = sums[4]===0?'-':fmt(sums[4]); } } function calcAll(){document.querySelectorAll('#polBody tr').forEach(function(tr){if(tr.id==='totalRow')return;if(tr.cells.length>=10&&tr.cells[0].textContent.indexOf('।')!==-1)calcRow(tr)});calcTotal();}
+ document.getElementById('polBody').addEventListener('input',function(e){var cell=e.target; if(cell && cell.hasAttribute('contenteditable')) convertCellToBangla(cell); var tr=e.target.closest('tr');if(tr && tr.id!=='totalRow')calcRow(tr);calcTotal();});
+ // টাইটেলেও English -> Bangla
+ document.getElementById('monthTitle').addEventListener('input',function(){ convertCellToBangla(this); });
+ function addRow(){ var dataRows=document.querySelectorAll('#polBody tr:not(#totalRow)'); var n=dataRows.length; var tr=document.createElement('tr'); tr.innerHTML='<td>'+en2bn(n)+'।</td><td contenteditable="true"></td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true">-</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>'; var total=document.getElementById('totalRow'); document.getElementById('polBody').insertBefore(tr,total); calcTotal(); } function deleteRow(){ var rows=document.querySelectorAll('#polBody tr'); var dataCount=0; rows.forEach(function(r){if(r.cells.length>=10&&r.cells[0].textContent.indexOf('।')!==-1)dataCount++;}); if(dataCount>1){ var total=document.getElementById('totalRow'); total.previousElementSibling.remove(); calcTotal(); }else{alert('আর ডিলিট করা যাইবো না');} } document.getElementById('searchInput').addEventListener('input',function(){var q=toBanglaText(this.value.toLowerCase().trim());document.querySelectorAll('#polBody tr').forEach(function(tr){if(tr.id==='totalRow')return;if(tr.cells.length>=10&&tr.cells[0].textContent.indexOf('।')!==-1){var txt=tr.cells[0].textContent+tr.cells[1].textContent;tr.style.display=(!q||txt.toLowerCase().includes(q))?'':'none'}})}) function banglaMonthToKey(s){ var p=s.split('-'); var names={'জানুয়ারি':'01','ফেব্রুয়ারি':'02','মার্চ':'03','এপ্রিল':'04','মে':'05','জুন':'06','জুলাই':'07','আগস্ট':'08','সেপ্টেম্বর':'09','অক্টোবর':'10','নভেম্বর':'11','ডিসেম্বর':'12'}; var m=names[p[0]]||'12'; var y=p[1]?p[1].replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)):'2026'; return y+'-'+m; }
+ // --- সব VDRA থেকে আসবো: গাড়ি লিস্ট + খরচ + কিঃমিঃ + কেপিএল ---
+ function applyVdraToTable(vehicles, entries, monthKey){
+   vehicles=[...(vehicles||[])].sort((a,b)=>String(a.ba).localeCompare(String(b.ba)));
+   let saved={};
+   // আগের হাতে লেখা পূর্বের ব্যালেন্স + ইস্যু + মন্তব্য ধইরা রাখি, যাতে VDRA আপডেটে মুছা না যায়
+   document.querySelectorAll('#polBody tr').forEach(tr=>{ if(tr.id==='totalRow')return; if(tr.cells.length>=10 && tr.cells[0].textContent.indexOf('।')!==-1){ let ba=bn2en(tr.cells[1].textContent.trim()); if(ba) saved[ba]={purbo:tr.cells[2].textContent, issu:tr.cells[3].textContent, somoy:tr.cells[7].textContent, montobbo:tr.cells[9].textContent}; } });
+   let body=document.getElementById('polBody');
+   let header=body.querySelector('tr');
+   let totalRow=document.getElementById('totalRow');
+   body.innerHTML=''; body.appendChild(header);
+   vehicles.forEach((v,idx)=>{
+     let ba=String(v.ba||'').replace(/[^0-9]/g,'');
+     let list=entries.filter(e=>e.vid===v.id && e.month===monthKey);
+     let tKm=0; list.forEach((e,i)=>{ let out; if(i===0){ let prev=entries.filter(x=>x.vid===v.id && x.month<monthKey).sort((a,b)=>b.inKm-a.inKm)[0]; out=prev?prev.inKm:v.start; } else { out=list[i-1].inKm; } let km=e.inKm-out; if(km<0) km=0; tKm+=km; });
+     let fuel=tKm/(v.kpl||1);
+     let s=saved[ba]||{purbo:'-',issu:'-',somoy:'',montobbo:''};
+     let tr=document.createElement('tr');
+     tr.innerHTML='<td>'+en2bn(idx+1)+'।</td><td contenteditable="true">'+en2bn(ba)+'</td><td contenteditable="true">'+toBanglaText(s.purbo)+'</td><td contenteditable="true">'+toBanglaText(s.issu)+'</td><td contenteditable="true">'+fmt(Math.round(fuel))+'</td><td contenteditable="true">-</td><td contenteditable="true">'+toBanglaText(String(v.kpl||''))+'</td><td contenteditable="true">'+toBanglaText(s.somoy)+'</td><td contenteditable="true">'+fmt(Math.round(tKm))+'</td><td contenteditable="true">'+s.montobbo+'</td>';
+     body.appendChild(tr); calcRow(tr);
+   });
+   body.appendChild(totalRow); calcTotal();
+   document.getElementById('vdraBox').textContent='VDRA ('+monthKey+') থেকে '+vehicles.length+'টা গাড়ির বিএ + কেপিএল + খরচ + কিঃমিঃ অটো বসছে | English লিখলেও Bangla হইবো';
+ }
+ window.applyVdraToTable=applyVdraToTable; window.banglaMonthToKey=banglaMonthToKey; calcAll(); </script> <script type="module"> import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"; import {getFirestore,doc,setDoc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"; const firebaseConfig={apiKey:"AIzaSyBvthd7-6f209cGgYzUXjoE9Y4uCeSeuCWE4A",authDomain:"pol-store-cb405.firebaseapp.com",projectId:"pol-store-cb405",storageBucket:"pol-store-cb405.firebasestorage.app",messagingSenderId:"572668756469",appId:"1:572668756469:web:ae1le74566fa62ad257a4a",measurementId:"G-2085W4V2RL"}; const app=initializeApp(firebaseConfig);const db=getFirestore(app); const vdraConfig={apiKey:"AIzaSyBGiXYT6hsfbe5UzjqZEB7cfs7Oz8uKxYc",authDomain:"admin-clk.firebaseapp.com",projectId:"admin-clk",storageBucket:"admin-clk.firebasestorage.app",messagingSenderId:"515452290143",appId:"1:515452290143:web:42c55faae53fe3eb5907ea",measurementId:"G-JEJT3BD49W"}; const vdraApp=initializeApp(vdraConfig,"vdra-app"); const vdraDb=getFirestore(vdraApp); let currentMonth="ডিসেম্বর-২০২৬"; function getRef(m){return doc(db,"support_forms","support2_"+m)} async function loadMonth(){ const m=document.getElementById('monthSelect').value;currentMonth=m; document.getElementById('monthTitle').innerText="পিওএল খরচের বিবরণী "+m; document.getElementById('syncStatus').innerText=""; const snap=await getDoc(getRef(m)); if(snap.exists()){document.getElementById('polBody').innerHTML=snap.data().html;document.getElementById('syncStatus').innerText=" • "+m+" ✅";calcAll();} else{document.getElementById('syncStatus').innerText=" • "+m+""} let key=window.banglaMonthToKey(m); try{ const vSnap=await getDoc(doc(vdraDb,"vdra","4bir-main")); if(vSnap.exists()){ let d=vSnap.data(); window.applyVdraToTable(d.vehicles||[], d.entries||[], key); } }catch(e){ document.getElementById('vdraBox').textContent='VDRA লোড হয় নাই: '+e.message; } } window.loadMonth=loadMonth; document.getElementById('saveBtn').onclick=async()=>{ document.getElementById('syncStatus').innerText=""; await setDoc(getRef(currentMonth),{html:document.getElementById('polBody').innerHTML,updatedAt:Date.now(),month:currentMonth,title:"পিওএল খরচের বিবরণী - "+currentMonth}); document.getElementById('syncStatus').innerText=" • ✅ "+currentMonth+" "; alert('✅ '+currentMonth) }; loadMonth(); onSnapshot(doc(vdraDb,"vdra","4bir-main"),(snap)=>{ if(snap.exists()){ let d=snap.data(); let key=window.banglaMonthToKey(document.getElementById('monthSelect').value); window.applyVdraToTable(d.vehicles||[], d.entries||[], key); } }); </script> </body></html>
