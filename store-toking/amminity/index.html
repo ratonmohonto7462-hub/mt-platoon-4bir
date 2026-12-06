@@ -30,7 +30,7 @@ input.edit:focus{background:#fffde7!important}
 .sig-label{font-size:11px;margin-top:1px;text-align:center}
 .small-para{font-size:11px;text-align:justify;margin-top:8px;line-height:1.5}
 .khata-row{display:flex;justify-content:flex-start;align-items:flex-end;margin-top:8px;font-size:11px}
-.barcodeBox{text-align:left;margin-left:130px;margin-right:0}.barcodeBox svg{height:45px}.barcodeNum{font-size:11px;font-weight:900;letter-spacing:1px;text-align:center}
+.barcodeBox{text-align:left;margin-left:135px;margin-right:0}.barcodeBox svg{height:45px}.barcodeNum{font-size:11px;font-weight:900;letter-spacing:1px;text-align:center}
 .footnote{font-size:11px;text-align:left;margin-top:10px;line-height:1.45}
 .bottom{margin-top:12px;display:flex;justify-content:space-between}.bottom .c{width:50%;text-align:center}
 .unit-line{margin:6px 0 3px 78px;text-align:left;font-size:11px}
@@ -105,7 +105,7 @@ window.addEventListener('resize',fitPage);window.addEventListener('load',fitPage
 function loadSig(inp,imgId){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var im=document.getElementById(imgId);im.src=e.target.result;im.style.display='block';};r.readAsDataURL(f);}
 function getDigits(t){t=t.replace(/[^0-9A-Za-z]/g,'');if(t.startsWith('O'))return '0'+t.slice(1);return t;}
 function formatNum(d){return '*'+d.split('').join(' ')+'*';}
-function drawBarcode(d){try{JsBarcode("#barcode",d,{format:"CODE128",lineColor:"#000",background:"#fff",displayValue:false,height:45,width:2.2,margin:0});}catch(e){}}
+function drawBarcode(d){try{JsBarcode("#barcode",d,{format:"CODE128",lineColor:"#000",background:"#fff",displayValue:false,height:45,width:1.5,margin:0});}catch(e){}}
 drawBarcode("026113000085");
 document.getElementById('khataInput').addEventListener('input',function(){var d=getDigits(this.value);document.getElementById('barcodeNum').innerText=formatNum(d);drawBarcode(d);});
 document.getElementById('nameInput').addEventListener('input',function(){document.getElementById('nameMirror').innerText='বিএ-'+this.value;});
