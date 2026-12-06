@@ -1,60 +1,66 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On Payment</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#ddd;color:#000;font-size:14px;line-height:1.6}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#ddd;color:#000;font-size:14px;line-height:1.55}
 .topbar{background:#122e18;color:#fff;padding:7px;display:flex;gap:8px;justify-content:center;position:sticky;top:0;z-index:20}
 .topbar button{padding:7px 12px;border:none;border-radius:7px;font-weight:700;cursor:pointer}
-.page{width:210mm;min-height:297mm;background:#fff;margin:10px auto;padding:12mm 10mm 10mm}
+/* স্ক্রিনেও হুবহু A4 - প্রিন্টের মতোই */
+.wrap{width:100%;overflow-x:auto;padding:10px 0;display:flex;justify-content:center}
+.page{width:210mm;min-height:297mm;height:297mm;flex-shrink:0;background:#fff;margin:0;padding:10mm 10mm 8mm;box-shadow:0 0 10px rgba(0,0,0,.25);overflow:hidden}
 .top-right{text-align:right;font-size:11px}
 .head{text-align:center}.head .onpay{font-size:15px;font-weight:700}.head h1{margin:2px 0;font-size:17px;font-weight:900}.head p{margin:0;font-size:11px}
 .name-block{margin-left:38%;text-align:left}
-.logo-right{font-size:24px;margin:4px 0 0;text-align:center}
-.name-line{font-weight:700;font-size:14px;margin:3px 0 8px;text-align:left}
-input.edit{border:none!important;background:transparent!important;outline:none!important;font-family:inherit;font-size:inherit;font-weight:inherit;color:#000;padding:0;margin:0;text-align:inherit}
+.logo-right{font-size:22px;margin:2px 0 0;text-align:center}
+.name-line{font-weight:700;font-size:14px;margin:2px 0 6px;text-align:left}
+input.edit{border:none!important;background:transparent!important;outline:none!important;font-family:inherit;font-size:inherit;font-weight:inherit;color:#000;padding:0;margin:0;text-align:inherit;max-width:100%}
 input.edit:focus{background:#fffde7!important}
-.cert{font-weight:700;text-align:left}.pay-line{margin:5px 0;text-align:left}
-.part{text-align:center;font-weight:900;text-decoration:underline;margin:12px 0 8px;font-size:14.5px}
-.part2{text-align:center;font-weight:900;text-decoration:none;margin:12px 0 8px;font-size:14.5px}
+.cert{font-weight:700;text-align:left}.pay-line{margin:4px 0;text-align:left}
+.part{text-align:center;font-weight:900;text-decoration:underline;margin:10px 0 6px;font-size:14.5px}
+.part2{text-align:center;font-weight:900;text-decoration:none;margin:10px 0 6px;font-size:14.5px}
 .para{text-align:left}
-.para-2line{font-size:13.8px;line-height:1.6;text-align:justify}
+.para-2line{font-size:13.8px;line-height:1.55;text-align:justify}
 .flexrow{display:flex;gap:6px;margin-top:0}
-.pratis{width:72px;flex-shrink:0;text-align:center;font-weight:700;font-size:13px;padding-top:92px}
-.list{flex:1;margin:0;padding:0;list-style:none}
-.list li{margin:4px 0;text-align:left}
-.list li.one-line{white-space:nowrap;font-size:13.2px}
-.sigbox{min-height:62px;display:flex;align-items:center;justify-content:center;cursor:pointer}.sigbox img{max-width:100%;max-height:62px;object-fit:contain}
-.sig-label{font-size:11.5px;margin-top:2px;text-align:center}
-.small-para{font-size:12.8px;text-align:justify;margin-top:10px;line-height:1.55}
-.khata-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
-.barcodeBox{text-align:right}.barcodeBox svg{height:42px}.barcodeNum{font-size:11px;letter-spacing:1px;text-align:center}
-.footnote{font-size:11.5px;text-align:left;margin-top:12px;line-height:1.5}
-.bottom{margin-top:18px;display:flex;justify-content:space-between}.bottom .c{width:50%;text-align:center}
-.unit-line{margin:8px 0 4px 78px;text-align:left}
-.prattyan-j{margin:4px 0 0 78px;text-align:left;font-size:13.2px;white-space:nowrap}
-.station-sig-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
-.station-left{text-align:left;font-size:14px;font-weight:400}
+.pratis{width:72px;flex-shrink:0;text-align:center;font-weight:700;font-size:13px;padding-top:78px}
+.list{flex:1;margin:0;padding:0;list-style:none;min-width:0}
+.list li{margin:3px 0;text-align:left}
+/* চ / ছ - ১ লাইনে, কিন্তু ডান দিকে বাইর হইবো না */
+.list li.one-line{white-space:nowrap;font-size:12.6px;letter-spacing:-0.1px;overflow:hidden}
+.sigbox{min-height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer}.sigbox img{max-width:100%;max-height:48px;object-fit:contain}
+.sig-label{font-size:11.5px;margin-top:1px;text-align:center}
+.small-para{font-size:12.8px;text-align:justify;margin-top:8px;line-height:1.5}
+.khata-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.barcodeBox{text-align:right}.barcodeBox svg{height:40px}.barcodeNum{font-size:11px;letter-spacing:1px;text-align:center}
+.footnote{font-size:11.5px;text-align:left;margin-top:10px;line-height:1.45}
+.bottom{margin-top:12px;display:flex;justify-content:space-between}.bottom .c{width:50%;text-align:center}
+.unit-line{margin:6px 0 3px 78px;text-align:left}
+.prattyan-j{margin:3px 0 0 78px;text-align:left;font-size:12.8px;white-space:nowrap;overflow:hidden}
+.station-sig-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+.station-left{text-align:left;font-size:14px}
 .sig-right{width:45%;text-align:center;margin-right:2%}
-@media print{body{background:#fff}.topbar{display:none!important}.page{margin:0;width:auto;min-height:297mm}input.edit{background:#fff!important}}
+@page{size:A4;margin:0}
+@media print{
+html,body{width:210mm;height:297mm;background:#fff}
+body{margin:0}
+.topbar{display:none!important}
+.wrap{padding:0;overflow:visible;display:block}
+.page{margin:0!important;width:210mm;height:297mm;min-height:297mm;max-height:297mm;padding:10mm 10mm 8mm;overflow:hidden;box-shadow:none}
+input.edit{background:#fff!important}
+}
 </style></head>
 <body>
 <div class="topbar"><button onclick="location.href='../index.html'">🔙 Back</button><button onclick="window.print()">🖨️ Print</button></div>
-<div class="page">
+<div class="wrap"><div class="page">
 <div class="top-right">বি এ এফ জেড - ২১৫০ এর পরিবর্তে</div>
 <div class="head"><div class="onpay">অন পেমেন্ট</div><h1>যানবাহনের সংভূতিপত্র এবং আদেশনামা</h1><p>(সংযোজনী ৩ দ্রঃ বিভিন্ন আদেশনামা ২-৯ দ্রষ্টব্য)</p></div>
 <div class="name-block">
 <div class="logo-right">🦅</div>
 <div class="name-line">বিএ-<input class="edit" id="nameInput" value="11854 Capt Mahir Al Rafid" style="width:235px;text-align:left"></div>
 </div>
-<div class="cert">প্রত্যায়ন করা যাচ্ছে যে, আমার ব্যক্তিগত ব্যবহারের জন্য সরকারি লোনে কোন ব্যক্তিগত গাড়ী প্রাপ্ত হই নাই।।</div>
+<div class="cert">প্রত্যায়ন করা যাচ্ছে যে, আমার ব্যক্তিগত ব্যবহারের জন্য সরকারি সোনে কোন ব্যক্তিগত গাড়ী প্রাপ্ত হই নাই।</div>
 <div class="pay-line">প্রতিষ্ঠানটি কর্তৃক হতে নগদ পরিশোধ ......... 1 X Jeep</div>
 <div class="part">প্রথম অংশ যানবাহনের চাহিদা</div>
-
-<!-- ২ লাইনে -->
 <div class="para para-2line">সাধারণ সেনা পরিবহন কার্যে ব্যবহার হইবে এই উদ্দেশ্যে ৫/২০০৩ সেশন পরিবহন অধিনিয়মের বিধিমতে ৪/১১-তে সম্পূর্ণ পোস্টানোর জন্য আদায় করা হইবে এই সামরিক প্রত্যেকের সাইন, প্রতিষ্ঠান অর্থ বিভাগ যানবাহন বিভাগ যাইতে তৈরির ক্ষেত্রে সরবরাহ ও যান বিধি ১৯৯৯-এ (ক) মোতাবেক এই নথিভুক্ত ও গণি মালিক করতে হবে।</div>
-
-<!-- চাহিদা লাইন - ক বরাবর, ক-খ এর সমান স্পেস -->
 <div class="unit-line">চাহিদা উত্থাপনকারী ইউনিট:- <b>4 Bir</b></div>
-
 <div class="flexrow">
 <div class="pratis">প্রতিস্বাক্ষর
 <div class="sigbox" onclick="document.getElementById('sig1').click()"><img id="sig1Img" style="display:none"></div>
@@ -65,20 +71,13 @@ input.edit:focus{background:#fffde7!important}
 <li>(খ) যে সময়ে দরকার: প্রয়োজনমত</li>
 <li>(গ) যে স্থানে দরকার: এম টি পার্ক</li>
 <li>(ঘ) কয়টি, কিনি, ইত্যাদি কিসের মধ্যে সময়সীমা 4 ঘণ্টা</li>
-<!-- ঙ - Airport...Komlapur উপরে উঠছে -->
 <li>(ঙ) ব্যবহার স্থান: ...উইলট মাট পার্ক- হাতে ...হতে ...Airport/Saptol/Sadarghat/Uttara/Gulshan/Shamol/Komlapur<br>Railstation/Nandon park/Fantasi kingdom/Savar/Rajendrapur And Mirpur Cantonment Departure And Return</li>
-<!-- চ - ১ লাইনে -->
 <li class="one-line">(চ) কর্তব্যের ধারা এবং প্রতিকার (উদাহরণ যখন পেশাদার ফেরত আসবে,বি/এ/ভিডিও সিগন্যাল নিদান, ইত্যাদি) এমটিএনএ-৫/২০০৩ মোতাবেক</li>
-<!-- ছ - ১ লাইনে -->
 <li class="one-line">(ছ) সরকারি অথবা রেজিমেন্টের ভাড়ায় অথবা ব্যক্তিগত যানবাহন কিনা, উত্তর নিবিষ্ট অনুযায়ী এবং প্রত্যেকটির ভাড়ার শ্রেণী ধনাগ করতে হবে</li>
 <li>(জ) গাড়ি/গাড়িগুলি কিসের বিরুদ্ধে ভাড়া/ভাড়ার জন্য যানবাহন দরকার: <span id="nameMirror">বিএ-11854 Capt Mahir Al Rafid</span></li>
 </ul>
 </div>
-
-<!-- প্রত্যায়ন - জ বরাবর নিচে থেকে শুরু, ১ লাইনে -->
 <div class="prattyan-j">প্রত্যায়ন করা যাচ্ছে যে, এমটিএনএ ৫/২০০৩ গাড়িটি চাহিদা করা হয়েছে, যে গাড়ি ব্যবহার করা হবে তার কিলোমিটারের হিসাব আছে।</div>
-
-<!-- স্টেশন : + সংযুক্ত অফিসারের স্বাক্ষর একই লাইনে -->
 <div class="station-sig-row">
 <div class="station-left">স্টেশন :</div>
 <div class="sig-right">
@@ -87,22 +86,18 @@ input.edit:focus{background:#fffde7!important}
 <div class="sig-label">সংযুক্ত অফিসারের স্বাক্ষর</div>
 </div>
 </div>
-
-<!-- নম্বর পদ্ধতি - ২ লাইনে -->
-<div class="small-para">নম্বর পদবী, নাম, ইউনিট অথবা যে সংস্থার ব্যক্তি ভ্রমন করিতেছে। যদি পরিবারের জন্য হয় তাহাহইলে পরিবারের কর্তার নাম, পদবী, ইউনিট অথবা সংস্থার এবং পরিবারের বিবরণসহ সন্তানদের সঠিক বয়স দিতে হইবে। ফরমের যে অংশে অপর্যাপ্ত জায়গা থাকে সেখানে আলাদাভাবে তালিকা অবশ্যই সংযুক্ত করিতে হইবে।</div>
-
-<!-- দ্বিতীয় অংশ - আন্ডারলাইন নাই -->
+<div class="small-para">নম্বর পদ্ধতি, নাম, ইউনিট অথবা যে সকল ব্যক্তি ভ্রমণ করিতেছে যদি পরিবারের জন্য হয় তাহাইলে পরিবারের কর্তার নাম, পদবী, ইউনিট অথবা সংস্থা এবং পরিবারের বিবরণসহ সঠিক বয়ান দিতে হইবে। ভ্রমণের যে অংশে পেশাদার জ্যেষ্ঠ থাকে সেখানে আনসারগণকে অফিস অঞ্চলসহ যুক্ত করিতে হইবে।</div>
 <div class="part2">দ্বিতীয় অংশ - পেশাদার অফিসারের পরিবহন আদেশনামা</div>
 <div class="para">যানবাহন পরিবর্তন ইউনিটের অথবা পরিবহন ইস্যুকারী কিলোমিটার নিয়ন্ত্রণ ইউনিটের সংযুক্ত ইউনিটের দিকে হইবে।</div>
 <div class="khata-row"><div>সংযুক্ত খাতা নং : <input class="edit" id="khataInput" value="O26113000085" style="width:135px;font-weight:700"> | বিকলনীয়।</div><div class="barcodeBox"><svg id="barcode"></svg><div class="barcodeNum" id="barcodeNum">026113000085</div></div></div>
 <div class="footnote">সূত্রপশি, 4 BIR । চিহ্নিত অর্ডার এ্যাসিড। সীলমোহর সহ দেখানোর পর অনুমতিপত্র যান সরবরাহ করিবেন। ( টিকা দেখা যান: পদ নং: নিম্নলিখিত যান সরবরাহ করা ইহাতে/ উপরের সংভূতিপত্র অনুযায়ী আপনার ইউনিট প্রতিনিধি পাওয়া করিবে নিম্নটি লিখুন)</div>
 <div class="bottom"><div style="text-align:left"></div><div class="c"><div class="sigbox" onclick="document.getElementById('sig3').click()"><img id="sig3Img" style="display:none"></div><input type="file" id="sig3" accept="image/*" hidden onchange="loadSig(this,'sig3Img')"><div class="sig-label">স্টেশন পরিবহন অফিসারের স্বাক্ষর</div></div></div>
-</div>
+</div></div>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script>
 function loadSig(inp,imgId){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var im=document.getElementById(imgId);im.src=e.target.result;im.style.display='block';};r.readAsDataURL(f);}
 function getDigits(t){t=t.replace(/[^0-9A-Za-z]/g,'');if(t.startsWith('O'))return '0'+t.slice(1);return t;}
-function drawBarcode(d){try{JsBarcode("#barcode",d,{format:"CODE128",lineColor:"#000",background:"#fff",displayValue:false,height:42,width:1.8,margin:0});}catch(e){}}
+function drawBarcode(d){try{JsBarcode("#barcode",d,{format:"CODE128",lineColor:"#000",background:"#fff",displayValue:false,height:40,width:1.8,margin:0});}catch(e){}}
 drawBarcode("026113000085");
 document.getElementById('khataInput').addEventListener('input',function(){var d=getDigits(this.value);document.getElementById('barcodeNum').innerText=d;drawBarcode(d);});
 document.getElementById('nameInput').addEventListener('input',function(){document.getElementById('nameMirror').innerText='বিএ-'+this.value;});
