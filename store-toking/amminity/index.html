@@ -9,11 +9,10 @@
 .page{width:210mm;min-height:297mm;height:297mm;background:#fff;margin:0;padding:10mm 10mm 8mm;box-shadow:0 0 10px rgba(0,0,0,.25);overflow:hidden}
 .top-right{text-align:right;font-size:11px}
 .head{text-align:center}.head .onpay{font-size:15px;font-weight:700}.head h1{margin:2px 0;font-size:17px;font-weight:900}.head p{margin:0;font-size:11px}
-/* নামের ব্লক - ব্যক্তিগত গাড়ী প্রাপ্ত হই নাই এর ব্যক্তিগত এর ব বরাবর */
+/* নাম - ব্যক্তিগত গাড়ী প্রাপ্ত হই নাই এর ব বরাবর */
 .name-block{margin-left:60%;text-align:left}
-.top-sign{width:220px;text-align:center;margin:6px 0 0}
-.top-sign .sigbox{min-height:48px;border:1px dashed #ccc;border-radius:6px}
-.name-line{font-weight:700;font-size:14px;margin:2px 0 6px;text-align:left}
+.top-sign{width:235px;text-align:left;margin:2px 0 0}
+.name-line{font-weight:700;font-size:14px;margin:0 0 6px;text-align:left;white-space:nowrap}
 input.edit{border:none!important;background:transparent!important;outline:none!important;font-family:inherit;font-size:inherit;font-weight:inherit;color:#000;padding:0;margin:0;text-align:inherit;max-width:100%}
 input.edit:focus{background:#fffde7!important}
 .cert{font-weight:700;text-align:left}.pay-line{margin:4px 0;text-align:left}
@@ -23,10 +22,12 @@ input.edit:focus{background:#fffde7!important}
 .para-2line{font-size:13.8px;line-height:1.55;text-align:justify}
 .flexrow{display:flex;gap:6px;margin-top:0}
 .pratis{width:72px;flex-shrink:0;text-align:center;font-weight:700;font-size:13px;padding-top:78px}
+/* সব সাইন একই রকম ছোট - প্রতিস্বাক্ষর এর মতো */
+.sigbox{min-height:38px;max-height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none!important;background:transparent!important}
+.sigbox img{max-width:100%;max-height:38px;object-fit:contain}
 .list{flex:1;margin:0;padding:0;list-style:none;min-width:0}
-.list li{margin:3px 0;text-align:left}
-.list li.one-line{white-space:nowrap;font-size:12.6px;letter-spacing:-0.1px;overflow:hidden}
-.sigbox{min-height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer}.sigbox img{max-width:100%;max-height:48px;object-fit:contain}
+.list li{margin:3px 0;text-align:left;word-break:break-word}
+.list li.one-line{white-space:nowrap;font-size:11.4px;letter-spacing:-0.2px;overflow:hidden}
 .sig-label{font-size:11.5px;margin-top:1px;text-align:center}
 .small-para{font-size:12.8px;text-align:justify;margin-top:8px;line-height:1.5}
 .khata-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
@@ -47,7 +48,6 @@ body{margin:0}
 .scale-box{width:auto;transform:none!important}
 .page{margin:0!important;width:210mm;height:297mm;min-height:297mm;max-height:297mm;padding:10mm 10mm 8mm;overflow:hidden;box-shadow:none}
 input.edit{background:#fff!important}
-.top-sign .sigbox{border:none!important}
 }
 </style></head>
 <body>
@@ -55,12 +55,10 @@ input.edit{background:#fff!important}
 <div class="wrap"><div class="scale-box" id="scaleBox"><div class="page">
 <div class="top-right">বি এ এফ জেড - ২১৫০ এর পরিবর্তে</div>
 <div class="head"><div class="onpay">অন পেমেন্ট</div><h1>যানবাহনের সংভূতিপত্র এবং আদেশনামা</h1><p>(সংযোজনী ৩ দ্রঃ বিভিন্ন আদেশনামা ২-৯ দ্রষ্টব্য)</p></div>
-<!-- ঈগল বাদ, নামের উপরে সাইন -->
 <div class="name-block">
 <div class="top-sign">
 <div class="sigbox" onclick="document.getElementById('sigTop').click()"><img id="sigTopImg" style="display:none"></div>
 <input type="file" id="sigTop" accept="image/*" hidden onchange="loadSig(this,'sigTopImg')">
-<div class="sig-label" style="font-size:10px;color:#666">সাইন দিতে এখানে চাপ দিন</div>
 </div>
 <div class="name-line">বিএ-<input class="edit" id="nameInput" value="11854 Capt Mahir Al Rafid" style="width:235px;text-align:left"></div>
 </div>
@@ -79,7 +77,7 @@ input.edit{background:#fff!important}
 <li>(খ) যে সময়ে দরকার: প্রয়োজনমত</li>
 <li>(গ) যে স্থানে দরকার: এম টি পার্ক</li>
 <li>(ঘ) কয়টি, কিনি, ইত্যাদি কিসের মধ্যে সময়সীমা 4 ঘণ্টা</li>
-<li>(ঙ) ব্যবহার স্থান: ...উইলট মাট পার্ক- হাতে...হতে...Airport/Saptol/Sadarghat/Uttara/Gulshan/Shamol/Komlapur<br>Railstation/Nandon park/Fantasi kingdom/Savar/Rajendrapur And Mirpur Cantonment Departure And Return</li>
+<li>(ঙ) ব্যবহার স্থান: ...উইলট মাট পার্ক- হাতে ...হতে ...Airport/Saptol/Sadarghat/Uttara/Gulshan/Shamol/Komlapur<br>Railstation/Nandon park/Fantasi kingdom/Savar/Rajendrapur And Mirpur Cantonment Departure And Return</li>
 <li class="one-line">(চ) কর্তব্যের ধারা এবং প্রতিকার (উদাহরণ যখন পেশাদার ফেরত আসবে,বি/এ/ভিডিও সিগন্যাল নিদান, ইত্যাদি) এমটিএনএ-৫/২০০৩ মোতাবেক</li>
 <li class="one-line">(ছ) সরকারি অথবা রেজিমেন্টের ভাড়ায় অথবা ব্যক্তিগত যানবাহন কিনা, উত্তর নিবিষ্ট অনুযায়ী এবং প্রত্যেকটির ভাড়ার শ্রেণী ধনাগ করতে হবে</li>
 <li>(জ) গাড়ি/গাড়িগুলি কিসের বিরুদ্ধে ভাড়া/ভাড়ার জন্য যানবাহন দরকার: <span id="nameMirror">বিএ-11854 Capt Mahir Al Rafid</span></li>
