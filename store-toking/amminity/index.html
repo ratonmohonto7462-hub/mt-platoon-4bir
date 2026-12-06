@@ -33,7 +33,8 @@ input.edit:focus{background:#fffde7!important}
 .khata-row{display:flex;justify-content:flex-start;align-items:flex-end;margin-top:8px;font-size:11px}
 .barcodeBox{text-align:left;margin-left:176px;margin-right:0}.barcodeBox svg{height:45px}.barcodeNum{font-size:11px;font-weight:900;letter-spacing:1px;text-align:center}
 .footnote{font-size:11px;text-align:left;margin-top:10px;line-height:1.45}
-.bottom{margin-top:12px;display:flex;justify-content:space-between}.bottom .c{width:50%;text-align:center;transform:translateX(-35px)}
+.bottom{margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end}.bottom .c{width:50%;text-align:center;transform:translateX(-35px)}
+.bottom-left{text-align:left;font-size:11px}
 .unit-line{margin:6px 0 3px 78px;text-align:left;font-size:11px}
 .prattyan-j{margin:3px 0 0 78px;text-align:left;font-size:11px;white-space:nowrap;overflow:hidden}
 .station-sig-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
@@ -98,7 +99,7 @@ input.edit{background:#fff!important}
 <div class="para-center">দ্বিতীয় কপি সংভূতক ইউনিটকে দিতে হবে</div>
 <div class="khata-row"><div>সংযুক্ত খাতা নং : <input class="edit" id="khataInput" value="O26113000085" style="width:135px;font-weight:700"> | বিকলনীয়।</div><div class="barcodeBox"><svg id="barcode"></svg><div class="barcodeNum" id="barcodeNum">*0 2 6 1 1 3 0 0 0 0 8 5*</div></div></div>
 <div class="footnote">সূত্রপশি, 4 BIR । চিহ্নিত অর্ডার এ্যাসিড। সীলমোহর সহ দেখানোর পর অনুমতিপত্র যান সরবরাহ করিবেন। ( টিকা দেখা যান: পদ নং: নিম্নলিখিত যান সরবরাহ করা ইহাতে/ উপরের সংভূতিপত্র অনুযায়ী আপনার ইউনিট প্রতিনিধি পাওয়া করিবে নিম্নটি লিখুন)</div>
-<div class="bottom"><div style="text-align:left"></div><div class="c"><div class="sigbox" onclick="document.getElementById('sig3').click()"><img id="sig3Img" style="display:none"></div><input type="file" id="sig3" accept="image/*" hidden onchange="loadSig(this,'sig3Img')"><div class="sig-label">স্টেশন পরিবহন অফিসারের স্বাক্ষর</div></div></div>
+<div class="bottom"><div class="bottom-left">স্টেশন :</div><div class="c"><div class="sigbox" onclick="document.getElementById('sig3').click()"><img id="sig3Img" style="display:none"></div><input type="file" id="sig3" accept="image/*" hidden onchange="loadSig(this,'sig3Img')"><div class="sig-label">স্টেশন পরিবহন অফিসারের স্বাক্ষর</div></div></div>
 </div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script>
