@@ -1,79 +1,72 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On Payment</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#eee;color:#000;font-size:12.5px;line-height:1.45}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#ddd;color:#000;font-size:14px;line-height:1.6}
 .topbar{background:#122e18;color:#fff;padding:7px;display:flex;gap:8px;justify-content:center;position:sticky;top:0;z-index:20}
 .topbar button{padding:7px 12px;border:none;border-radius:7px;font-weight:700;cursor:pointer}
-.topbar button:first-child{background:#fff;color:#122e18}
-.page{width:210mm;min-height:297mm;background:#fff;margin:10px auto;padding:9mm 11mm 7mm;position:relative}
-.head{text-align:right}
-.head .onpay{font-size:13px;font-weight:700}
-.head h1{margin:1px 0;font-size:15.5px;font-weight:900;text-align:right}
-.head p{margin:0;font-size:10.5px;text-align:right}
-.logo{text-align:center;font-size:20px;margin:3px 0 0}
-.name-line{text-align:right;font-weight:700;font-size:12.5px;margin:2px 0 4px;padding-right:0}
-.name-line input{font-weight:700;font-size:12.5px;border:1px dashed #0a7a2e;background:#f0fff4;padding:2px 4px;width:230px;text-align:left}
+.page{width:210mm;min-height:297mm;background:#fff;margin:10px auto;padding:12mm 14mm 10mm;position:relative}
+.top-right{position:absolute;top:11mm;right:14mm;font-size:11px}
+.head{text-align:center}
+.head .onpay{font-size:15px;font-weight:700}
+.head h1{margin:2px 0;font-size:17px;font-weight:900}
+.head p{margin:0;font-size:11px}
+.logo{text-align:center;font-size:24px;margin:4px 0}
+.name-line{text-align:center;font-weight:700;font-size:14px;margin:3px 0 8px}
+.name-line input{font-weight:700;font-size:14px;border:1px dashed #0a7a2e;background:#f0fff4;padding:2px 5px;width:235px;text-align:center}
 .cert{font-weight:700;text-align:justify}
-.pay-line{margin:4px 0;text-align:justify}
-.part{text-align:center;font-weight:900;text-decoration:underline;margin:8px 0 5px;font-size:13px}
+.pay-line{margin:5px 0;text-align:justify}
+.part{text-align:center;font-weight:900;text-decoration:underline;margin:12px 0 8px;font-size:14.5px}
 .para{text-align:justify}
-.unit-line{margin-top:5px}
-.list{margin:5px 0;padding:0;list-style:none}
-.list li{margin:2.5px 0;text-align:justify}
-.list li input{border:1px dashed #0a7a2e;background:#f0fff4;padding:1px 4px;font-size:12.5px}
-.main-flex{display:flex;gap:10px;margin-top:4px}
-.left-sign{width:82px;flex-shrink:0;text-align:center;font-weight:700;font-size:12px;padding-top:38px}
-.right-list{flex:1}
-.sigbox{border:1.2px dashed #777;min-height:58px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fafafa;position:relative;overflow:hidden}
-.sigbox img{max-width:100%;max-height:58px;object-fit:contain}
-.sigbox span{font-size:11px;color:#666;text-align:center;padding:4px}
-.sigbox:hover{background:#eef7ff}
-.sig-label{font-size:11.5px;margin-top:2px;text-align:center}
-.sigrow{display:flex;justify-content:space-between;margin:10px 0 4px;gap:10px}
-.sigcol{width:48%}
-.small-para{font-size:11px;text-align:justify;margin-top:7px}
-.khata{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;font-size:12px}
-.khata input{border:1px dashed #0a7a2e;background:#f0fff4;padding:2px 4px;font-size:12.5px;width:130px;font-weight:700}
-.barcodeRow{display:flex;align-items:center;gap:6px;justify-content:center}
-.barcodeRow .star{font-size:22px;font-weight:900;line-height:1}
-.barcodeRow svg{height:48px}
-.barcodeNum{font-size:11px;letter-spacing:1px;text-align:center;margin-top:1px}
-.footnote{font-size:10.5px;text-align:justify;margin-top:8px;line-height:1.4}
-.bottom{margin-top:10px}
-.edit-hint{font-size:11px;color:#0a7a2e}
-@media print{body{background:#fff}.topbar{display:none!important}.page{margin:0;width:auto;min-height:auto;box-shadow:none}.sigbox{border:none;background:#fff}input{border:none!important;background:#fff!important}.edit-hint{display:none}}
+.unit-line{margin-top:8px}
+.list{margin:6px 0;padding:0;list-style:none}
+.list li{margin:4px 0;text-align:justify;padding-left:2px}
+.list li input{border:1px dashed #0a7a2e;background:#f0fff4;padding:1px 4px;font-size:14px}
+/* প্রতিস্বাক্ষর - বামে, (ঘ) বরাবর, লাইন ভাঙবে না */
+.pratis{position:absolute;left:14mm;top:148mm;width:88px;text-align:center;font-weight:700;font-size:13px;z-index:2}
+.sigbox{min-height:62px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden}
+.sigbox img{max-width:100%;max-height:62px;object-fit:contain}
+.sigbox .hint{font-size:11px;color:#888;font-weight:400}
+.sig-label{font-size:11.5px;margin-top:2px;text-align:center;font-weight:400}
+.peshar{margin-top:14px;display:flex;justify-content:space-between}
+.peshar .c{width:50%;text-align:center}
+.small-para{font-size:12.5px;text-align:justify;margin-top:10px;line-height:1.55}
+.khata-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+.khata-left{font-size:13px}
+.khata-left input{border:1px dashed #0a7a2e;background:#f0fff4;padding:2px 4px;font-size:13px;width:135px;font-weight:700}
+.barcodeBox{text-align:right}
+.barcodeBox svg{height:42px}
+.barcodeNum{font-size:11px;letter-spacing:1px;text-align:center}
+.footnote{font-size:11.5px;text-align:justify;margin-top:12px;line-height:1.5}
+.bottom{margin-top:18px;display:flex;justify-content:space-between}
+.bottom .c{width:50%;text-align:center}
+@media print{body{background:#fff}.topbar{display:none!important}.page{margin:0;width:auto;min-height:297mm;box-shadow:none}input{border:none!important;background:#fff!important}.sigbox .hint{display:none!important}.sigbox:empty{border:none}}
 </style></head>
 <body>
 <div class="topbar"><button onclick="location.href='../index.html'">🔙 Back</button><button onclick="window.print()">🖨️ Print</button></div>
 <div class="page">
+<div class="top-right">বি এ এফ জেড - ২১৫০ এর পরিবর্তে</div>
 <div class="head">
 <div class="onpay">অন পেমেন্ট</div>
 <h1>যানবাহনের সংভূতিপত্র এবং আদেশনামা</h1>
 <p>(সংযোজনী ৩ দ্রঃ বিভিন্ন আদেশনামা ২-৯ দ্রষ্টব্য)</p>
 </div>
 <div class="logo">🦅</div>
-<!-- নাম - ডানে, ব্যক্তিগত বরাবর উপর থেকে শুরু, এডিট যাবে -->
 <div class="name-line">বিএ-<input id="nameInput" value="11854 Capt Mahir Al Rafid"></div>
 <div class="cert">প্রত্যায়ন করা যাচ্ছে যে, আমার ব্যক্তিগত ব্যবহারের জন্য সরকারি সোনে কোন ব্যক্তিগত গাড়ী প্রাপ্ত হই নাই।</div>
 <div class="pay-line">প্রতিষ্ঠানটি কর্তৃক হতে নগদ পরিশোধ ......... 1 X Jeep</div>
 
 <div class="part">প্রথম অংশ যানবাহনের চাহিদা</div>
 <div class="para">সাধারণ সেনা পরিবহন কার্যে ব্যবহার হইবে এই উদ্দেশ্যে ৫/২০০৩ সেশন পরিবহন অধিনিয়মের বিধিমতে ৪/১১-তে সম্পূর্ণ পোস্টানোর জন্য আদায় করা হইবে এই সামরিক প্রত্যেকের সাইন, প্রতিষ্ঠান অর্থ বিভাগ যানবাহন বিভাগ যাইতে তৈরির ক্ষেত্রে সরবরাহ ও যান বিধি ১৯৯৯-এ (ক) মোতাবেক এই নথিভুক্ত ও গণি মালিক করতে হবে।</div>
-
 <div class="unit-line">চাহিদা উত্থাপনকারী ইউনিট:- <b>4 Bir</b></div>
 
-<div class="main-flex">
-<!-- প্রতিস্বাক্ষর - বামে -->
-<div class="left-sign">
-<div>প্রতিস্বাক্ষর</div>
-<div class="sigbox" onclick="document.getElementById('sig1').click()"><span id="sig1Txt">+ সাইন অ্যাড<br>ক্লিক করো</span><img id="sig1Img" style="display:none"></div>
+<!-- প্রতিস্বাক্ষর আলাদা, লিস্ট ভাঙবে না -->
+<div class="pratis">প্রতিস্বাক্ষর
+<div class="sigbox" onclick="document.getElementById('sig1').click()"><span class="hint" id="sig1Txt">+ সাইন অ্যাড</span><img id="sig1Img" style="display:none"></div>
 <input type="file" id="sig1" accept="image/*" hidden onchange="loadSig(this,'sig1Img','sig1Txt')">
-<div class="sig-label">সিল + সাইন</div>
 </div>
 
-<div class="right-list">
 <ul class="list">
-<li>(ক) যে তারিখে দরকার: <input id="dateInput" value="05-Dec-2026" style="width:110px"> <span class="edit-hint">✎ এডিট যাবে</span></li>
+<li>(ক) যে তারিখে দরকার: <input id="dateInput" value="05-Dec-2026" style="width:115px"></li>
 <li>(খ) যে সময়ে দরকার: প্রয়োজনমত</li>
 <li>(গ) যে স্থানে দরকার: এম টি পার্ক</li>
 <li>(ঘ) কয়টি, কিনি, ইত্যাদি কিসের মধ্যে সময়সীমা 4 ঘণ্টা</li>
@@ -82,14 +75,12 @@
 <li>(ছ) সরকারি অথবা রেজিমেন্টের ভাড়ায় অথবা ব্যক্তিগত যানবাহন কিনা, উত্তর নিবিষ্ট অনুযায়ী এবং প্রত্যেকটির ভাড়ার শ্রেণী ধনাগ করতে হবে</li>
 <li>(জ) গাড়ি/গাড়িগুলি কিসের বিরুদ্ধে ভাড়া/ভাড়ার জন্য যানবাহন দরকার: <span id="nameMirror">বিএ-11854 Capt Mahir Al Rafid</span></li>
 </ul>
-</div>
-</div>
 
 <div class="para">প্রত্যায়ন করা যাচ্ছে যে, এমটিএনএ ৫/২০০৩ গাড়িটি চাহিদা করা হয়েছে, যে গাড়ি ব্যবহার করা হবে তার কিলোমিটারের হিসাব আছে।</div>
 
-<div class="sigrow">
-<div class="sigcol">পেশাদার :<div class="sigbox" onclick="document.getElementById('sig2').click()"><span id="sig2Txt">+ সাইন অ্যাড<br>ক্লিক করো</span><img id="sig2Img" style="display:none"></div><input type="file" id="sig2" accept="image/*" hidden onchange="loadSig(this,'sig2Img','sig2Txt')"><div class="sig-label">সংযুক্ত অফিসারের স্বাক্ষর</div></div>
-<div class="sigcol" style="text-align:right">তারিখ : <span id="dateMirror">05-Dec-2026</span></div>
+<div class="peshar">
+<div class="c">পেশাদার :<div class="sigbox" onclick="document.getElementById('sig2').click()"><span class="hint" id="sig2Txt">+ সাইন অ্যাড</span><img id="sig2Img" style="display:none"></div><input type="file" id="sig2" accept="image/*" hidden onchange="loadSig(this,'sig2Img','sig2Txt')"><div class="sig-label">সংযুক্ত অফিসারের স্বাক্ষর</div></div>
+<div class="c" style="text-align:right;padding-top:40px">তারিখ : <span id="dateMirror">05-Dec-2026</span></div>
 </div>
 
 <div class="small-para">নম্বর পদ্ধতি, নাম, ইউনিট অথবা যে সকল ব্যক্তি ভ্রমণ করিতেছে যদি পরিবারের জন্য হয় তাহাইলে পরিবারের কর্তার নাম, পদবী, ইউনিট অথবা সংস্থা এবং পরিবারের বিবরণসহ সঠিক বয়ান দিতে হইবে। ভ্রমণের যে অংশে পেশাদার জ্যেষ্ঠ থাকে সেখানে আনসারগণকে অফিস অঞ্চলসহ যুক্ত করিতে হইবে।</div>
@@ -97,24 +88,24 @@
 <div class="part">দ্বিতীয় অংশ - পেশাদার অফিসারের পরিবহন আদেশনামা</div>
 <div class="para">যানবাহন পরিবর্তন ইউনিটের অথবা পরিবহন ইস্যুকারী কিলোমিটার নিয়ন্ত্রণ ইউনিটের সংযুক্ত ইউনিটের দিকে হইবে।</div>
 
-<div class="khata">
-<div>সংযুক্ত খাতা নং : <input id="khataInput" value="O26113000085"> | বিকলনীয়। <span class="edit-hint">✎ এডিট যাবে</span></div>
-<div style="text-align:center"><div class="barcodeRow"><span class="star">*</span><svg id="barcode"></svg><span class="star">*</span></div><div class="barcodeNum" id="barcodeNum">026113000085</div></div>
+<div class="khata-row">
+<div class="khata-left">সংযুক্ত খাতা নং : <input id="khataInput" value="O26113000085"> | বিকলনীয়।</div>
+<div class="barcodeBox"><svg id="barcode"></svg><div class="barcodeNum" id="barcodeNum">026113000085</div></div>
 </div>
 
 <div class="footnote">সূত্রপশি, 4 BIR । চিহ্নিত অর্ডার এ্যাসিড। সীলমোহর সহ দেখানোর পর অনুমতিপত্র যান সরবরাহ করিবেন। ( টিকা দেখা যান: পদ নং: নিম্নলিখিত যান সরবরাহ করা ইহাতে/ উপরের সংভূতিপত্র অনুযায়ী আপনার ইউনিট প্রতিনিধি পাওয়া করিবে নিম্নটি লিখুন)</div>
 
-<div class="bottom sigrow">
-<div class="sigcol">স্টেশন : ঢাকা সেনানিবাস<div class="sigbox" onclick="document.getElementById('sig3').click()"><span id="sig3Txt">+ সাইন অ্যাড<br>ক্লিক করো</span><img id="sig3Img" style="display:none"></div><input type="file" id="sig3" accept="image/*" hidden onchange="loadSig(this,'sig3Img','sig3Txt')"><div class="sig-label">স্টেশন পরিবহন অফিসারের স্বাক্ষর</div></div>
-<div class="sigcol"></div>
+<div class="bottom">
+<div style="text-align:left">স্টেশন :</div>
+<div class="c"> <div class="sigbox" onclick="document.getElementById('sig3').click()"><span class="hint" id="sig3Txt">+ সাইন অ্যাড</span><img id="sig3Img" style="display:none"></div><input type="file" id="sig3" accept="image/*" hidden onchange="loadSig(this,'sig3Img','sig3Txt')"><div class="sig-label">স্টেশন পরিবহন অফিসারের স্বাক্ষর</div></div>
 </div>
 
 </div>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script>
 function loadSig(inp,imgId,txtId){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var im=document.getElementById(imgId);im.src=e.target.result;im.style.display='block';document.getElementById(txtId).style.display='none';};r.readAsDataURL(f);}
-function getDigits(t){t=t.replace(/[^0-9A-Za-z]/g,'');if(t.startsWith('O'))return '0'+t.slice(1);if(t.startsWith('A'))return '0'+t.slice(1);return t;}
-function drawBarcode(d){try{JsBarcode("#barcode",d,{format:"CODE39",lineColor:"#000",background:"#fff",displayValue:false,height:48,width:1.4,margin:0});}catch(e){}}
+function getDigits(t){t=t.replace(/[^0-9A-Za-z]/g,'');if(t.startsWith('O'))return '0'+t.slice(1);return t;}
+function drawBarcode(d){try{JsBarcode("#barcode",d,{format:"CODE128",lineColor:"#000",background:"#fff",displayValue:false,height:42,width:1.8,margin:0});}catch(e){}}
 drawBarcode("026113000085");
 document.getElementById('khataInput').addEventListener('input',function(){var d=getDigits(this.value);document.getElementById('barcodeNum').innerText=d;drawBarcode(d);});
 document.getElementById('dateInput').addEventListener('input',function(){document.getElementById('dateMirror').innerText=this.value;});
