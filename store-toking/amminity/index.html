@@ -1,93 +1,98 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On Payment - Janbahon</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#eee;color:#000}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#eee;color:#000;font-size:13px;line-height:1.5}
 .topbar{background:#122e18;color:#fff;padding:8px;display:flex;gap:8px;justify-content:center;position:sticky;top:0;z-index:20}
 .topbar button{padding:8px 14px;border:none;border-radius:8px;font-weight:700;cursor:pointer}
 .topbar button:first-child{background:#fff;color:#122e18}
 .topbar button:last-child{background:#ffdb70;color:#000}
-.page{width:210mm;min-height:297mm;background:#fff;margin:12px auto;padding:12mm 12mm 8mm;position:relative}
-.onpay{position:absolute;top:8mm;left:12mm;font-size:14px;font-weight:700}
-.head{text-align:center;margin-top:6mm}
-.head h1{margin:0;font-size:26px;font-weight:900;letter-spacing:.5px;text-decoration:underline;text-underline-offset:6px}
-.head p{margin:4px 0 0;font-size:15px}
-.unit{margin-top:8px;font-size:15px}
-.unit b{font-weight:700}
-table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px;line-height:1.35}
-th,td{border:1.5px solid #000;padding:6px 5px;vertical-align:top;text-align:center}
-th{font-weight:700;background:#fff}
-td{text-align:left}
-td.c{text-align:center}
-.note{margin-top:10px;font-size:14px;line-height:1.5;text-align:justify}
-.sigrow{display:flex;justify-content:space-between;margin-top:18px;font-size:13px}
-.sig{text-align:center;line-height:1.6;min-width:38%}
-.sig .line{border-top:1.5px solid #000;margin-top:28px;padding-top:2px}
-.box{border:1.5px solid #000;margin-top:14px;padding:8px;font-size:13px}
-.box h3{text-align:center;margin:0 0 6px;font-size:14px;text-decoration:underline}
-.boxrow{display:flex;justify-content:space-between;gap:10px}
-.khata{margin-top:12px;font-size:13px}
-.barcodeWrap{text-align:left;margin-top:6px}
-.barcodeWrap svg{max-width:280px}
-.barcodeNum{font-size:12px;letter-spacing:2px;margin-top:-2px}
-.footer{margin-top:10px;display:flex;justify-content:space-between;font-size:12px}
-[contenteditable]{outline:none;border-bottom:1px dashed transparent}
-[contenteditable]:focus{border-bottom:1px dashed #999;background:#fffde7}
-@media print{body{background:#fff}.topbar{display:none!important}.page{margin:0;width:auto;min-height:auto;padding:10mm 10mm 6mm;box-shadow:none}}
+.page{width:210mm;min-height:297mm;background:#fff;margin:12px auto;padding:10mm 12mm 8mm;position:relative}
+.top-right{position:absolute;top:10mm;right:12mm;font-size:11px;text-align:right}
+.head{text-align:center}
+.head .onpay{font-size:14px;font-weight:700}
+.head h1{margin:2px 0 0;font-size:16px;font-weight:900}
+.head p{margin:0;font-size:11px}
+.logo{text-align:center;margin:6px 0 2px;font-size:22px}
+.name-line{text-align:center;font-weight:700;margin:4px 0;font-size:13px}
+.cert{font-weight:700;text-align:justify}
+.pay-line{margin:6px 0;text-align:justify}
+.part{ text-align:center;font-weight:900;text-decoration:underline;margin:10px 0 6px;font-size:14px}
+.para{text-align:justify}
+.unit-line{margin-top:6px}
+.list{margin:6px 0 6px 0;padding:0;list-style:none}
+.list li{margin:3px 0;text-align:justify}
+.sigrow{display:flex;justify-content:space-between;margin:14px 0 4px}
+.sig{font-size:12px;min-width:40%}
+.sig .sign{height:28px}
+.sig .line{border-top:1px solid #000;margin-top:2px;padding-top:2px}
+.small-para{font-size:11.5px;text-align:justify;margin-top:8px}
+.khata{display:flex;justify-content:space-between;align-items:flex-start;margin-top:10px;font-size:12px}
+.barcodeWrap{text-align:center}
+.barcodeWrap svg{max-width:240px}
+.barcodeNum{font-size:11px;letter-spacing:1px}
+.footnote{font-size:10.5px;text-align:justify;margin-top:10px;line-height:1.4}
+.bottom{margin-top:16px}
+[contenteditable]{outline:none}
+[contenteditable]:focus{background:#fffde7}
+@media print{body{background:#fff}.topbar{display:none!important}.page{margin:0;width:auto;min-height:auto;box-shadow:none}}
 </style></head>
 <body>
 <div class="topbar"><button onclick="location.href='../index.html'">🔙 Back</button><button onclick="window.print()">🖨️ Print</button><button onclick="location.reload()">↺ Reset</button></div>
 <div class="page">
-<div class="onpay" contenteditable="true">অন পেমেন্ট</div>
+<div class="top-right" contenteditable="true">বি এ এফ জেড - ২১৫০ এর পরিবর্তে</div>
 <div class="head">
+<div class="onpay" contenteditable="true">অন পেমেন্ট</div>
 <h1 contenteditable="true">যানবাহনের সংভূতিপত্র এবং আদেশনামা</h1>
-<p contenteditable="true">বি এ এফ জেড - ২১৫০ এর পরিবর্তে</p>
+<p contenteditable="true">(সংযোজনী ৩ দ্রঃ বিভিন্ন আদেশনামা ২-৯ দ্রষ্টব্য)</p>
 </div>
-<div class="unit">চাহিদা উত্থাপনকারী ইউনিট : <b contenteditable="true">4 Bir</b></div>
-<table>
-<tr>
-<th style="width:15%">চাহিদাকৃত যানবাহনের ধরণ, সংখ্যা ও (প্রয়োজন হইলে) রেজিঃ নং</th>
-<th style="width:18%">যানবাহন ব্যবহারের উদ্দেশ্য</th>
-<th style="width:19%">যানবাহন যে তারিখ ও সময়ে প্রয়োজন এবং যে সময় পর্যন্ত ব্যবহার করা হইবে</th>
-<th style="width:12%">যানবাহনের ব্যবহারের সময়কাল (ঘন্টা)</th>
-<th style="width:18%">যানবাহন কি কাজে লাগানো হইল এবং যে পরিমাণ সময় ব্যবহার করা হইল</th>
-<th style="width:18%">পক্ষে যানবাহন ব্যবহার করা হইল তাহার নাম ও র্যাংক</th>
-</tr>
-<tr>
-<td class="c" contenteditable="true">1 x Jeep</td>
-<td contenteditable="true">অফিসার কর্তৃক ব্যক্তিগত ব্যবহারের জন্য।<br>To attend the Court hearing.</td>
-<td class="c" contenteditable="true">01-Dec-2026<br>0900 hrs to 1600 hrs</td>
-<td class="c" contenteditable="true">৭ ঘন্টা</td>
-<td contenteditable="true"></td>
-<td class="c" contenteditable="true">বিএ-11854<br>Capt Mahir Al Rafid</td>
-</tr>
-<tr><td style="height:28px"></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td style="height:28px"></td><td></td><td></td><td></td><td></td><td></td></tr>
-</table>
-<div class="note" contenteditable="true">প্রত্যায়ন করা যাচ্ছে যে, আমার ব্যক্তিগত ব্যবহারের জন্য সরকারি সোনে কোন ব্যক্তিগত গাড়ী প্রাপ্ত হই নাই।</div>
+<div class="logo">🦅</div>
+<div class="name-line" contenteditable="true">বিএ-11854 Capt Mahir Al Rafid</div>
+<div class="cert" contenteditable="true">প্রত্যায়ন করা যাচ্ছে যে, আমার ব্যক্তিগত ব্যবহারের জন্য সরকারি সোনে কোন ব্যক্তিগত গাড়ী প্রাপ্ত হই নাই।</div>
+<div class="pay-line" contenteditable="true">প্রতিষ্ঠানটি কর্তৃক হতে নগদ পরিশোধ ......... 1 X Jeep</div>
+
+<div class="part" contenteditable="true">প্রথম অংশ যানবাহনের চাহিদা</div>
+<div class="para" contenteditable="true">সাধারণ সেনা পরিবহন কার্যে ব্যবহার হইবে এই উদ্দেশ্যে ৫/২০০৩ সেশন পরিবহন অধিনিয়মের বিধিমতে ৪/১১-তে সম্পূর্ণ পোস্টানোর জন্য আদায় করা হইবে এই সামরিক প্রত্যেকের সাইন, প্রতিষ্ঠান অর্থ বিভাগ যানবাহন বিভাগ যাইতে তৈরির ক্ষেত্রে সরবরাহ ও যান বিধি ১৯৯৯-এ (ক) মোতাবেক এই নথিভুক্ত ও গণি মালিক করতে হবে।</div>
+
+<div class="unit-line">চাহিদা উত্থাপনকারী ইউনিট:- <b contenteditable="true">4 Bir</b></div>
+<ul class="list">
+<li contenteditable="true">(ক) যে তারিখে দরকার: 05-Dec-2026</li>
+<li contenteditable="true">(খ) যে সময়ে দরকার: প্রয়োজনমত</li>
+<li contenteditable="true">(গ) যে স্থানে দরকার: এম টি পার্ক</li>
+<li contenteditable="true">(ঘ) কয়টি, কিনি, ইত্যাদি কিসের মধ্যে সময়সীমা 4 ঘণ্টা</li>
+<li contenteditable="true">(ঙ) ব্যবহার স্থান: ...উইলট মাট পার্ক- হাতে ...হতে ...Airport/Saptol/Sadarghat/Uttara/Gulshan/Shamol/Komlapur Railstation/Nandon park/Fantasi kingdom/Savar/Rajendrapur And Mirpur Cantonment Departure And Return</li>
+<li contenteditable="true">(চ) কর্তব্যের ধারা এবং প্রতিকার (উদাহরণ যখন পেশাদার ফেরত আসবে,বি/এ/ভিডিও সিগন্যাল নিদান, ইত্যাদি) এমটিএনএ-৫/২০০৩ মোতাবেক</li>
+<li contenteditable="true">(ছ) সরকারি অথবা রেজিমেন্টের ভাড়ায় অথবা ব্যক্তিগত যানবাহন কিনা, উত্তর নিবিষ্ট অনুযায়ী এবং প্রত্যেকটির ভাড়ার শ্রেণী ধনাগ করতে হবে</li>
+<li contenteditable="true">(জ) গাড়ি/গাড়িগুলি কিসের বিরুদ্ধে ভাড়া/ভাড়ার জন্য যানবাহন দরকার: বিএ-11854 Capt Mahir Al Rafid</li>
+</ul>
+
+<div class="para" contenteditable="true">প্রত্যায়ন করা যাচ্ছে যে, এমটিএনএ ৫/২০০৩ গাড়িটি চাহিদা করা হয়েছে, যে গাড়ি ব্যবহার করা হবে তার কিলোমিটারের হিসাব আছে।</div>
+
 <div class="sigrow">
-<div class="sig">চাহিদা উত্থাপনকারীর স্বাক্ষর<br><br><div class="line" contenteditable="true">নাম, র্যাংক ও তারিখ</div></div>
-<div class="sig">পদবী : <span contenteditable="true">QM</span><br>কর্মক্ষেত্র : <span contenteditable="true">4 Bir</span><br>ইউনিট : <span contenteditable="true">4 Bir</span></div>
+<div class="sig">পেশাদার :<div class="sign"></div><div class="line" contenteditable="true">সংযুক্ত অফিসারের স্বাক্ষর</div></div>
+<div class="sig" style="text-align:right">তারিখ : <span contenteditable="true">05-Dec-2026</span></div>
 </div>
-<div class="box">
-<h3>যানবাহন প্রদানকারী ইউনিট কর্তৃক পূরণ করিতে হইবে</h3>
-<div class="boxrow">
-<div>যানবাহন প্রদান করা হইল : <span contenteditable="true">________________</span></div>
-<div>তারিখ : <span contenteditable="true">________________</span></div>
-</div>
-<div style="margin-top:8px">মন্তব্য : <span contenteditable="true">______________________________________________</span></div>
-<div class="sigrow" style="margin-top:10px">
-<div class="sig">যানবাহন প্রদানকারী কর্তৃপক্ষের স্বাক্ষর<br><div class="line" contenteditable="true">নাম, র্যাংক ও তারিখ</div></div>
-<div class="sig">যানবাহন প্রদানকারী ইউনিটের সিলমোহর<br><div style="height:40px"></div></div>
-</div>
-</div>
-<div class="khata">সংযুক্তক খাতা নং : <b contenteditable="true" id="khataNo">O26113000085</b> &nbsp; । বিকলনীয়।</div>
+
+<div class="small-para" contenteditable="true">নম্বর পদ্ধতি, নাম, ইউনিট অথবা যে সকল ব্যক্তি ভ্রমণ করিতেছে যদি পরিবারের জন্য হয় তাহাইলে পরিবারের কর্তার নাম, পদবী, ইউনিট অথবা সংস্থা এবং পরিবারের বিবরণসহ সঠিক বয়ান দিতে হইবে। ভ্রমণের যে অংশে পেশাদার জ্যেষ্ঠ থাকে সেখানে আনসারগণকে অফিস অঞ্চলসহ যুক্ত করিতে হইবে।</div>
+
+<div class="part" contenteditable="true">দ্বিতীয় অংশ - পেশাদার অফিসারের পরিবহন আদেশনামা</div>
+<div class="para" contenteditable="true">যানবাহন পরিবর্তন ইউনিটের অথবা পরিবহন ইস্যুকারী কিলোমিটার নিয়ন্ত্রণ ইউনিটের সংযুক্ত ইউনিটের দিকে হইবে।</div>
+
+<div class="khata">
+<div>সংযুক্ত খাতা নং : <b contenteditable="true" id="khataNo">O26113000085</b> | বিকলনীয়।</div>
 <div class="barcodeWrap"><svg id="barcode"></svg><div class="barcodeNum" id="barcodeNum">* 026113000085 *</div></div>
-<div class="footer"><div contenteditable="true">প্রাপ্তি স্বীকার : ______________</div><div contenteditable="true">তারিখ : ______________</div></div>
+</div>
+
+<div class="footnote" contenteditable="true">সূত্রপশি, 4 BIR । চিহ্নিত অর্ডার এ্যাসিড। সীলমোহর সহ দেখানোর পর অনুমতিপত্র যান সরবরাহ করিবেন। ( টিকা দেখা যান: পদ নং: নিম্নলিখিত যান সরবরাহ করা ইহাতে/ উপরের সংভূতিপত্র অনুযায়ী আপনার ইউনিট প্রতিনিধি পাওয়া করিবে নিম্নটি লিখুন)</div>
+
+<div class="bottom sigrow">
+<div class="sig">স্টেশন : <span contenteditable="true">ঢাকা সেনানিবাস</span><div class="sign"></div><div class="line" contenteditable="true">স্টেশন পরিবহন অফিসারের স্বাক্ষর</div></div>
+</div>
+
 </div>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script>
-function drawBarcode(){try{JsBarcode("#barcode","026113000085",{format:"CODE39",lineColor:"#000",background:"#fff",displayValue:false,height:42,width:1.6,margin:0});}catch(e){}}
+function drawBarcode(){try{JsBarcode("#barcode","026113000085",{format:"CODE39",lineColor:"#000",background:"#fff",displayValue:false,height:38,width:1.5,margin:0});}catch(e){}}
 drawBarcode();
-document.getElementById('khataNo').addEventListener('input',function(){let t=this.innerText.replace(/[^0-9A-Za-z]/g,'');let digits=t;if(t.startsWith('O')) digits='0'+t.slice(1);document.getElementById('barcodeNum').innerText='* '+digits+' *';try{JsBarcode("#barcode",digits,{format:"CODE39",lineColor:"#000",background:"#fff",displayValue:false,height:42,width:1.6,margin:0});}catch(e){}});
+document.getElementById('khataNo').addEventListener('input',function(){let t=this.innerText.replace(/[^0-9A-Za-z]/g,'');let digits=t;if(t.startsWith('O')) digits='0'+t.slice(1);document.getElementById('barcodeNum').innerText='* '+digits+' *';try{JsBarcode("#barcode",digits,{format:"CODE39",lineColor:"#000",background:"#fff",displayValue:false,height:38,width:1.5,margin:0});}catch(e){}});
 </script>
 </body></html>
