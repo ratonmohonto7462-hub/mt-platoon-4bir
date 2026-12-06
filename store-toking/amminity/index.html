@@ -4,41 +4,29 @@
 *{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#ddd;color:#000;font-size:14px;line-height:1.6}
 .topbar{background:#122e18;color:#fff;padding:7px;display:flex;gap:8px;justify-content:center;position:sticky;top:0;z-index:20}
 .topbar button{padding:7px 12px;border:none;border-radius:7px;font-weight:700;cursor:pointer}
-.page{width:210mm;min-height:297mm;background:#fff;margin:10px auto;padding:12mm 14mm 10mm}
+.page{width:210mm;min-height:297mm;background:#fff;margin:10px auto;padding:12mm 12mm 10mm}
 .top-right{text-align:right;font-size:11px}
-.head{text-align:center}
-.head .onpay{font-size:15px;font-weight:700}
-.head h1{margin:2px 0;font-size:17px;font-weight:900}
-.head p{margin:0;font-size:11px}
+.head{text-align:center}.head .onpay{font-size:15px;font-weight:700}.head h1{margin:2px 0;font-size:17px;font-weight:900}.head p{margin:0;font-size:11px}
 .logo{text-align:center;font-size:24px;margin:4px 0}
 .name-line{text-align:center;font-weight:700;font-size:14px;margin:3px 0 8px}
-/* এডিট ইনপুট - কোনো বর্ডার / সবুজ দাগ থাকবে না */
-input.edit{border:none!important;background:transparent!important;outline:none!important;font-family:inherit;font-size:inherit;font-weight:inherit;color:#000;padding:0;margin:0;text-align:inherit;width:auto}
+input.edit{border:none!important;background:transparent!important;outline:none!important;font-family:inherit;font-size:inherit;font-weight:inherit;color:#000;padding:0;margin:0;text-align:inherit}
 input.edit:focus{background:#fffde7!important}
-.cert{font-weight:700;text-align:justify}
-.pay-line{margin:5px 0;text-align:justify}
+.cert{font-weight:700;text-align:left}.pay-line{margin:5px 0;text-align:left}
 .part{text-align:center;font-weight:900;text-decoration:underline;margin:12px 0 8px;font-size:14.5px}
-.para{text-align:justify}
+.para{text-align:left}
 .unit-line{margin-top:8px}
-/* প্রতিস্বাক্ষর + লিস্ট - flex, absolute না */
-.flexrow{display:flex;gap:8px;margin-top:6px}
-.pratis{width:88px;flex-shrink:0;text-align:center;font-weight:700;font-size:13px;padding-top:92px}
+.flexrow{display:flex;gap:6px;margin-top:6px}
+.pratis{width:72px;flex-shrink:0;text-align:center;font-weight:700;font-size:13px;padding-top:92px}
 .list{flex:1;margin:0;padding:0;list-style:none}
-.list li{margin:4px 0;text-align:justify}
-.peshar{margin-top:14px;display:flex;justify-content:space-between}
-.peshar .c{width:50%;text-align:center}
-/* সাইন বক্স - একদম খালি, কোনো লেখা / দাগ নাই */
-.sigbox{min-height:62px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.sigbox img{max-width:100%;max-height:62px;object-fit:contain}
+.list li{margin:4px 0;text-align:left;word-spacing:normal}
+.peshar{margin-top:14px;display:flex;justify-content:space-between}.peshar .c{width:50%;text-align:center}
+.sigbox{min-height:62px;display:flex;align-items:center;justify-content:center;cursor:pointer}.sigbox img{max-width:100%;max-height:62px;object-fit:contain}
 .sig-label{font-size:11.5px;margin-top:2px;text-align:center}
-.small-para{font-size:12.5px;text-align:justify;margin-top:10px;line-height:1.55}
+.small-para{font-size:12.5px;text-align:left;margin-top:10px;line-height:1.55}
 .khata-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
-.barcodeBox{text-align:right}
-.barcodeBox svg{height:42px}
-.barcodeNum{font-size:11px;letter-spacing:1px;text-align:center}
-.footnote{font-size:11.5px;text-align:justify;margin-top:12px;line-height:1.5}
-.bottom{margin-top:18px;display:flex;justify-content:space-between}
-.bottom .c{width:50%;text-align:center}
+.barcodeBox{text-align:right}.barcodeBox svg{height:42px}.barcodeNum{font-size:11px;letter-spacing:1px;text-align:center}
+.footnote{font-size:11.5px;text-align:left;margin-top:12px;line-height:1.5}
+.bottom{margin-top:18px;display:flex;justify-content:space-between}.bottom .c{width:50%;text-align:center}
 @media print{body{background:#fff}.topbar{display:none!important}.page{margin:0;width:auto;min-height:297mm}input.edit{background:#fff!important}}
 </style></head>
 <body>
@@ -53,12 +41,8 @@ input.edit:focus{background:#fffde7!important}
 <div class="part">প্রথম অংশ যানবাহনের চাহিদা</div>
 <div class="para">সাধারণ সেনা পরিবহন কার্যে ব্যবহার হইবে এই উদ্দেশ্যে ৫/২০০৩ সেশন পরিবহন অধিনিয়মের বিধিমতে ৪/১১-তে সম্পূর্ণ পোস্টানোর জন্য আদায় করা হইবে এই সামরিক প্রত্যেকের সাইন, প্রতিষ্ঠান অর্থ বিভাগ যানবাহন বিভাগ যাইতে তৈরির ক্ষেত্রে সরবরাহ ও যান বিধি ১৯৯৯-এ (ক) মোতাবেক এই নথিভুক্ত ও গণি মালিক করতে হবে।</div>
 <div class="unit-line">চাহিদা উত্থাপনকারী ইউনিট:- <b>4 Bir</b></div>
-
 <div class="flexrow">
-<div class="pratis">প্রতিস্বাক্ষর
-<div class="sigbox" onclick="document.getElementById('sig1').click()"><img id="sig1Img" style="display:none"></div>
-<input type="file" id="sig1" accept="image/*" hidden onchange="loadSig(this,'sig1Img')">
-</div>
+<div class="pratis">প্রতিস্বাক্ষর<div class="sigbox" onclick="document.getElementById('sig1').click()"><img id="sig1Img" style="display:none"></div><input type="file" id="sig1" accept="image/*" hidden onchange="loadSig(this,'sig1Img')"></div>
 <ul class="list">
 <li>(ক) যে তারিখে দরকার: <input class="edit" id="dateInput" value="05-Dec-2026" style="width:115px"></li>
 <li>(খ) যে সময়ে দরকার: প্রয়োজনমত</li>
@@ -70,19 +54,12 @@ input.edit:focus{background:#fffde7!important}
 <li>(জ) গাড়ি/গাড়িগুলি কিসের বিরুদ্ধে ভাড়া/ভাড়ার জন্য যানবাহন দরকার: <span id="nameMirror">বিএ-11854 Capt Mahir Al Rafid</span></li>
 </ul>
 </div>
-
 <div class="para">প্রত্যায়ন করা যাচ্ছে যে, এমটিএনএ ৫/২০০৩ গাড়িটি চাহিদা করা হয়েছে, যে গাড়ি ব্যবহার করা হবে তার কিলোমিটারের হিসাব আছে।</div>
-<div class="peshar">
-<div class="c">পেশাদার :<div class="sigbox" onclick="document.getElementById('sig2').click()"><img id="sig2Img" style="display:none"></div><input type="file" id="sig2" accept="image/*" hidden onchange="loadSig(this,'sig2Img')"><div class="sig-label">সংযুক্ত অফিসারের স্বাক্ষর</div></div>
-<div class="c" style="text-align:right;padding-top:40px">তারিখ : <span id="dateMirror">05-Dec-2026</span></div>
-</div>
+<div class="peshar"><div class="c">পেশাদার :<div class="sigbox" onclick="document.getElementById('sig2').click()"><img id="sig2Img" style="display:none"></div><input type="file" id="sig2" accept="image/*" hidden onchange="loadSig(this,'sig2Img')"><div class="sig-label">সংযুক্ত অফিসারের স্বাক্ষর</div></div><div class="c" style="text-align:right;padding-top:40px">তারিখ : <span id="dateMirror">05-Dec-2026</span></div></div>
 <div class="small-para">নম্বর পদ্ধতি, নাম, ইউনিট অথবা যে সকল ব্যক্তি ভ্রমণ করিতেছে যদি পরিবারের জন্য হয় তাহাইলে পরিবারের কর্তার নাম, পদবী, ইউনিট অথবা সংস্থা এবং পরিবারের বিবরণসহ সঠিক বয়ান দিতে হইবে। ভ্রমণের যে অংশে পেশাদার জ্যেষ্ঠ থাকে সেখানে আনসারগণকে অফিস অঞ্চলসহ যুক্ত করিতে হইবে।</div>
 <div class="part">দ্বিতীয় অংশ - পেশাদার অফিসারের পরিবহন আদেশনামা</div>
 <div class="para">যানবাহন পরিবর্তন ইউনিটের অথবা পরিবহন ইস্যুকারী কিলোমিটার নিয়ন্ত্রণ ইউনিটের সংযুক্ত ইউনিটের দিকে হইবে।</div>
-<div class="khata-row">
-<div>সংযুক্ত খাতা নং : <input class="edit" id="khataInput" value="O26113000085" style="width:135px;font-weight:700"> | বিকলনীয়।</div>
-<div class="barcodeBox"><svg id="barcode"></svg><div class="barcodeNum" id="barcodeNum">026113000085</div></div>
-</div>
+<div class="khata-row"><div>সংযুক্ত খাতা নং : <input class="edit" id="khataInput" value="O26113000085" style="width:135px;font-weight:700"> | বিকলনীয়।</div><div class="barcodeBox"><svg id="barcode"></svg><div class="barcodeNum" id="barcodeNum">026113000085</div></div></div>
 <div class="footnote">সূত্রপশি, 4 BIR । চিহ্নিত অর্ডার এ্যাসিড। সীলমোহর সহ দেখানোর পর অনুমতিপত্র যান সরবরাহ করিবেন। ( টিকা দেখা যান: পদ নং: নিম্নলিখিত যান সরবরাহ করা ইহাতে/ উপরের সংভূতিপত্র অনুযায়ী আপনার ইউনিট প্রতিনিধি পাওয়া করিবে নিম্নটি লিখুন)</div>
 <div class="bottom"><div style="text-align:left">স্টেশন :</div><div class="c"><div class="sigbox" onclick="document.getElementById('sig3').click()"><img id="sig3Img" style="display:none"></div><input type="file" id="sig3" accept="image/*" hidden onchange="loadSig(this,'sig3Img')"><div class="sig-label">স্টেশন পরিবহন অফিসারের স্বাক্ষর</div></div></div>
 </div>
