@@ -1,42 +1,42 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On Payment</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#ddd;color:#000;font-size:10px;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",Arial,sans-serif;background:#ddd;color:#000;font-size:12px;line-height:1.55}
 .topbar{background:#122e18;color:#fff;padding:7px;display:flex;gap:8px;justify-content:center;position:sticky;top:0;z-index:20}
-.topbar button{padding:7px 12px;border:none;border-radius:7px;font-weight:700;cursor:pointer;font-size:10px}
+.topbar button{padding:7px 12px;border:none;border-radius:7px;font-weight:700;cursor:pointer;font-size:12px}
 .wrap{width:100%;overflow:hidden;padding:10px 0;display:flex;justify-content:center}
 .scale-box{width:210mm;flex-shrink:0;transform-origin:top center}
-.page{width:210mm;min-height:297mm;height:297mm;background:#fff;margin:0;padding:10mm 10mm 8mm;box-shadow:0 0 10px rgba(0,0,0,.25);overflow:hidden;font-size:10px}
-.top-right{text-align:right;font-size:10px}
-.head{text-align:center}.head .onpay{font-size:10px;font-weight:700}.head h1{margin:2px 0;font-size:10px;font-weight:900}.head p{margin:0;font-size:10px}
+.page{width:210mm;min-height:297mm;height:297mm;background:#fff;margin:0;padding:10mm 10mm 8mm;box-shadow:0 0 10px rgba(0,0,0,.25);overflow:hidden;font-size:12px}
+.top-right{text-align:right;font-size:12px}
+.head{text-align:center}.head .onpay{font-size:12px;font-weight:700}.head h1{margin:2px 0;font-size:12px;font-weight:900}.head p{margin:0;font-size:12px}
 .name-block{margin-left:60%;text-align:left}
 .top-sign{width:235px;text-align:left;margin:2px 0 0}
-.name-line{font-weight:700;font-size:10px;margin:0 0 6px;text-align:left;white-space:nowrap}
-input.edit{border:none!important;background:transparent!important;outline:none!important;font-family:inherit;font-size:10px;font-weight:inherit;color:#000;padding:0;margin:0;text-align:inherit;max-width:100%}
+.name-line{font-weight:700;font-size:12px;margin:0 0 6px;text-align:left;white-space:nowrap}
+input.edit{border:none!important;background:transparent!important;outline:none!important;font-family:inherit;font-size:12px;font-weight:inherit;color:#000;padding:0;margin:0;text-align:inherit;max-width:100%}
 input.edit:focus{background:#fffde7!important}
-.cert{font-weight:700;text-align:left;font-size:10px}.pay-line{margin:4px 0;text-align:left;font-size:10px}
-.part{text-align:center;font-weight:900;text-decoration:underline;margin:10px 0 6px;font-size:10px}
-.part2{text-align:center;font-weight:900;text-decoration:none;margin:10px 0 6px;font-size:10px}
-.para{text-align:left;font-size:10px}
-.para-2line{font-size:10px;line-height:1.55;text-align:justify}
+.cert{font-weight:700;text-align:left;font-size:12px}.pay-line{margin:4px 0;text-align:left;font-size:12px}
+.part{text-align:center;font-weight:900;text-decoration:underline;margin:10px 0 6px;font-size:12px}
+.part2{text-align:center;font-weight:900;text-decoration:none;margin:10px 0 6px;font-size:12px}
+.para{text-align:left;font-size:12px}
+.para-2line{font-size:12px;line-height:1.55;text-align:justify}
 .flexrow{display:flex;gap:6px;margin-top:0}
-.pratis{width:72px;flex-shrink:0;text-align:center;font-weight:700;font-size:10px;padding-top:78px}
+.pratis{width:72px;flex-shrink:0;text-align:center;font-weight:700;font-size:12px;padding-top:78px}
 .sigbox{min-height:38px;max-height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none!important;background:transparent!important}
 .sigbox img{max-width:100%;max-height:38px;object-fit:contain}
-.list{flex:1;margin:0;padding:0;list-style:none;min-width:0;font-size:10px}
-.list li{margin:3px 0;text-align:left;word-break:break-word;font-size:10px}
-.list li.one-line{white-space:nowrap;font-size:10px;letter-spacing:0;overflow:hidden}
-.ng-line{font-size:10px;line-height:1.5;white-space:nowrap;overflow:hidden}
-.sig-label{font-size:10px;margin-top:1px;text-align:center}
-.small-para{font-size:10px;text-align:justify;margin-top:8px;line-height:1.5}
-.khata-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;font-size:10px}
-.barcodeBox{text-align:right}.barcodeBox svg{height:40px}.barcodeNum{font-size:10px;letter-spacing:1px;text-align:center}
-.footnote{font-size:10px;text-align:left;margin-top:10px;line-height:1.45}
+.list{flex:1;margin:0;padding:0;list-style:none;min-width:0;font-size:12px}
+.list li{margin:3px 0;text-align:left;word-break:break-word;font-size:12px}
+.list li.one-line{white-space:nowrap;font-size:12px;letter-spacing:0;overflow:hidden}
+.ng-line{font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden}
+.sig-label{font-size:12px;margin-top:1px;text-align:center}
+.small-para{font-size:12px;text-align:justify;margin-top:8px;line-height:1.5}
+.khata-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;font-size:12px}
+.barcodeBox{text-align:right}.barcodeBox svg{height:40px}.barcodeNum{font-size:12px;letter-spacing:1px;text-align:center}
+.footnote{font-size:12px;text-align:left;margin-top:10px;line-height:1.45}
 .bottom{margin-top:12px;display:flex;justify-content:space-between}.bottom .c{width:50%;text-align:center}
-.unit-line{margin:6px 0 3px 78px;text-align:left;font-size:10px}
-.prattyan-j{margin:3px 0 0 78px;text-align:left;font-size:10px;white-space:nowrap;overflow:hidden}
+.unit-line{margin:6px 0 3px 78px;text-align:left;font-size:12px}
+.prattyan-j{margin:3px 0 0 78px;text-align:left;font-size:12px;white-space:nowrap;overflow:hidden}
 .station-sig-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
-.station-left{text-align:left;font-size:10px}
+.station-left{text-align:left;font-size:12px}
 .sig-right{width:45%;text-align:center;margin-right:2%}
 @page{size:A4;margin:0}
 @media print{
