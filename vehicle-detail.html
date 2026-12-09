@@ -6,44 +6,47 @@
 <title>গাড়ির বিস্তারিত</title>
 <style>
 *{box-sizing:border-box;font-family:'Hind Siliguri',Arial,sans-serif}
-body{margin:0;background:#eef2ef;padding-bottom:90px}
-.header{background:#0a4d2e;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.header h2{margin:0;font-size:22px}
-.bell{position:relative;font-size:26px;cursor:pointer}
-.bell span{position:absolute;top:-6px;right:-6px;background:#ff4d4d;color:#fff;font-size:12px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.search{margin:12px;background:#fff;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;box-shadow:0 2px 6px #0001}
+body{margin:0;background:#eef2ef;padding-bottom:120px}
+.header{background:#0a4d2e;color:#fff;padding:16px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.header h2{margin:0;font-size:22px;flex:1;text-align:center}
+.back{font-size:24px;cursor:pointer;width:32px}
+.bell{position:relative;font-size:26px;cursor:pointer;width:38px;text-align:center}
+.bell span{position:absolute;top:-6px;right:0px;background:#ff4d4d;color:#fff;font-size:12px;min-width:20px;height:20px;padding:0 4px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.search{margin:12px;background:#fff;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center;box-shadow:0 2px 6px #0001}
 .search input{border:none;outline:none;width:100%;font-size:16px}
 .tabs{display:flex;gap:8px;padding:0 12px}
-.tab{flex:1;padding:10px;border:none;border-radius:20px;background:#fff;font-size:15px;cursor:pointer;font-weight:bold}
+.tab{flex:1;padding:10px 4px;border:none;border-radius:20px;background:#fff;font-size:15px;cursor:pointer;font-weight:bold;white-space:nowrap}
 .tab.active{background:#0a4d2e;color:#fff}
-.card{background:#fff;margin:12px;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0001}
-.card-top{display:flex;justify-content:space-between;align-items:center}
-.card-top b{font-size:18px}
-.badge{font-size:12px;padding:6px 10px;border-radius:20px;color:#000;font-weight:bold}
+.card{background:#fff;margin:12px;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0001;position:relative;overflow:hidden}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-title{font-size:19px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.badge{font-size:12px;padding:7px 10px;border-radius:20px;font-weight:bold;line-height:1.3;text-align:center;white-space:nowrap;flex-shrink:0;max-width:55%}
 .yellow{background:#ffd83d}
 .green{background:#4ade80;color:#fff}
-.red{background:#ff6b6b;color:#fff}
 .grey{background:#ddd}
-.row{margin:7px 0;font-size:15px;color:#333}
+.row{margin:8px 0;font-size:15px;color:#333;line-height:1.5}
 .row span{color:#555}
-.copy{border:none;background:#e8f5e9;padding:4px 8px;border-radius:6px;cursor:pointer}
-.notif{background:#fff8d6;margin:12px;padding:12px;border-radius:12px;border-left:5px solid #f5b800;display:none}
-.addBtn{position:fixed;bottom:16px;left:12px;right:12px;background:#0a4d2e;color:#fff;border:none;padding:16px;border-radius:12px;font-size:18px;font-weight:bold}
+.prad-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.prad-num{font-size:14.5px;font-weight:bold;word-break:break-all}
+.copy{border:none;background:#e8f5e9;padding:5px 9px;border-radius:6px;cursor:pointer;font-size:13px;white-space:nowrap}
+.notif{background:#fff8d6;margin:12px;padding:12px;border-radius:12px;border-left:5px solid #f5b800;display:none;line-height:1.6}
+.addBtn{position:fixed;bottom:14px;left:12px;right:12px;background:#0a4d2e;color:#fff;border:none;padding:16px;border-radius:12px;font-size:18px;font-weight:bold;z-index:15;box-shadow:0 4px 12px #0003}
 .modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;overflow:auto}
 .modalBox{background:#fff;margin:20px;border-radius:14px;padding:16px}
 .modalBox input,.modalBox select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
 .modalBox button{width:100%;padding:13px;border:none;border-radius:10px;font-size:16px;margin-top:8px;font-weight:bold}
 .save{background:#0a4d2e;color:#fff}
 .close{background:#eee}
-.del{background:#ff4444;color:#fff;border:none;padding:6px 10px;border-radius:8px;float:right}
+.delRow{display:flex;justify-content:flex-end;margin-top:10px}
+.del{background:#fff0f0;color:#ff4444;border:1px solid #ffcccc;padding:6px 12px;border-radius:8px;font-size:13px}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div onclick="history.back()" style="font-size:24px;cursor:pointer">←</div>
+  <div class="back" onclick="history.back()">←</div>
   <h2>গাড়ির বিস্তারিত</h2>
-  <div class="bell" onclick="showNotif()">🔔<span id="bellCount">0</span></div>
+  <div class="bell" onclick="showNotif()">🔔<span id="bellCount">০</span></div>
 </div>
 
 <div class="search">🔍 <input id="searchBox" placeholder="প্রাধিকার নং / গাড়ি / কোথায় দিয়ে খুঁজুন..." oninput="render()"></div>
@@ -67,11 +70,9 @@ body{margin:0;background:#eef2ef;padding-bottom:90px}
     <select id="fGari">
       <option>১ X জীপ</option><option>১ X ট্রাক</option><option>১ X পিকআপ</option><option>১ X বাস</option><option>১ X অ্যাম্বুলেন্স</option><option>১ X মিনিবাস</option>
     </select>
-    <input id="fNum" placeholder="গাড়ির নম্বর - যেমন: 1234 লিখলেই ১২৩৪ হবে">
+    <input id="fNum" placeholder="গাড়ির নম্বর - 1234 লিখলেই ১২৩৪ হবে">
     <input id="fPradhikar" placeholder="প্রাধিকার নং - 23.01.901... লিখুন" inputmode="numeric">
     <input id="fKothay" placeholder="কোথায় সংযুক্ত - Sena Sodor লিখলেও সেনা সদর হবে">
-    <label>চিঠি আসার তারিখ</label>
-    <input type="date" id="fChithi">
     <label>গাড়ি যাওয়ার তারিখ</label>
     <input type="date" id="fJabe">
     <label>ফেরত আসার তারিখ</label>
@@ -83,52 +84,40 @@ body{margin:0;background:#eef2ef;padding-bottom:90px}
 </div>
 
 <script>
-// ---------- English -> Bangla Converter ----------
 const bnDigit = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
-function toBnNum(s){
-  return String(s||'').replace(/[0-9]/g, d=>bnDigit[d]);
-}
+function toBnNum(s){ return String(s||'').replace(/[0-9]/g, d=>bnDigit[d]); }
 const wordMap = {
   'jeep':'জীপ','truck':'ট্রাক','pickup':'পিকআপ','bus':'বাস','ambulance':'অ্যাম্বুলেন্স','minibus':'মিনিবাস',
-  'sena sodor':'সেনা সদর','sena sador':'সেনা সদর','sena sadar':'সেনা সদর','dhaka':'ঢাকা','chattogram':'চট্টগ্রাম','sylhet':'সিলেট','rajshahi':'রাজশাহী','khulna':'খুলনা','barishal':'বরিশাল','rangpur':'রংপুর','mymensingh':'ময়মনসিংহ',
-  'bir':'বীর','4 bir':'৪ বীর','4bir':'৪ বীর'
+  'sena sodor':'সেনা সদর','sena sador':'সেনা সদর','sena sadar':'সেনা সদর','dhaka':'ঢাকা','chattogram':'চট্টগ্রাম','sylhet':'সিলেট','rajshahi':'রাজশাহী','khulna':'খুলনা','barishal':'বরিশাল','rangpur':'রংপুর','mymensingh':'ময়মনসিংহ'
 };
 function toBnText(s){
   if(!s) return '';
   let low = s.toLowerCase().trim();
-  // full phrase match first
   if(wordMap[low]) return wordMap[low];
-  // word by word
   let out = s;
   Object.keys(wordMap).sort((a,b)=>b.length-a.length).forEach(k=>{
-    let re = new RegExp(k,'gi');
-    out = out.replace(re, wordMap[k]);
+    out = out.replace(new RegExp(k,'gi'), wordMap[k]);
   });
   return toBnNum(out);
 }
 function toBnDate(dateStr){
   if(!dateStr) return '';
   let d = new Date(dateStr);
-  let day = toBnNum(d.getDate());
-  let month = toBnNum(d.getMonth()+1);
-  let year = toBnNum(d.getFullYear());
-  return day+'/'+month+'/'+year;
+  return toBnNum(d.getDate())+'/'+toBnNum(d.getMonth()+1)+'/'+toBnNum(d.getFullYear());
 }
-function daysBetween(a,b){
-  return Math.ceil((new Date(b)-new Date(a))/(1000*60*60*24));
-}
+function daysBetween(a,b){ return Math.ceil((new Date(b)-new Date(a))/(1000*60*60*24)); }
 
-// ---------- Data ----------
 let filter='all';
 let data = JSON.parse(localStorage.getItem('vehicleDetail')||'[]');
+// পুরনো ডাটায় চিঠির তারিখ থাকলে অটো বাদ যাবে
+data = data.map(o=>({gari:o.gari,num:o.num,pradhikar:o.pradhikar,kothay:o.kothay,jabe:o.jabe,ferot:o.ferot,driver:o.driver}));
 if(data.length===0){
   data=[
-    {gari:'১ X জীপ',num:'১২৩৪',pradhikar:'23.01.901.100.000.0000.0.00.00',kothay:'সেনা সদর',chithi:new Date().toISOString().slice(0,10),jabe:new Date(Date.now()+15*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+25*86400000).toISOString().slice(0,10),driver:'সিপাহী রহিম'},
-    {gari:'১ X ট্রাক',num:'৫৬৭৮',pradhikar:'23.01.901.100.000.0000.0.00.01',kothay:'সেনা সদর',chithi:new Date(Date.now()-9*86400000).toISOString().slice(0,10),jabe:new Date(Date.now()-9*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+3*86400000).toISOString().slice(0,10),driver:'সিপাহী করিম'}
+    {gari:'১ X জীপ',num:'১২৩৪',pradhikar:'23.01.901.100.000.0000.0.00.00',kothay:'সেনা সদর',jabe:new Date(Date.now()+15*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+25*86400000).toISOString().slice(0,10),driver:'সিপাহী রহিম'},
+    {gari:'১ X ট্রাক',num:'৫৬৭৮',pradhikar:'23.01.901.100.000.0000.0.00.01',kothay:'সেনা সদর',jabe:new Date(Date.now()-9*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+3*86400000).toISOString().slice(0,10),driver:'সিপাহী করিম'}
   ];
   localStorage.setItem('vehicleDetail',JSON.stringify(data));
 }
-
 function getStatus(it){
   let today = new Date(); today.setHours(0,0,0,0);
   let jabe = new Date(it.jabe); let ferot = new Date(it.ferot);
@@ -136,7 +125,6 @@ function getStatus(it){
   if(today >= jabe && today <= ferot) return {key:'choloman',label:'চলমান',diff:daysBetween(today,ferot),text:'আর '+toBnNum(daysBetween(today,ferot))+' দিন বাকি',cls:'green'};
   return {key:'ferot',label:'ফেরত',diff:0,text:'ফেরত আসছে',cls:'grey'};
 }
-
 function render(){
   let q = document.getElementById('searchBox').value.toLowerCase();
   let list = document.getElementById('list');
@@ -144,33 +132,27 @@ function render(){
   let notifs=[];
   data.forEach((it,idx)=>{
     let st = getStatus(it);
-    // notification logic
     if(st.key==='opekkhay' && st.diff<=3) notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে '+it.kothay+' যাবে');
     if(st.key==='choloman' && st.diff<=2) notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে ফেরত আসবে');
     if(st.key==='opekkhay' && st.diff===0) notifs.push(it.gari+' - আজকে '+it.kothay+' যাবে');
-
     if(filter!=='all' && filter!==st.key) return;
     let searchText = (it.gari+it.num+it.pradhikar+it.kothay+it.driver).toLowerCase();
-    // search also matches english typed numbers converted
     if(q && !searchText.includes(q) && !searchText.includes(toBnNum(q))) return;
-
     list.innerHTML += `
     <div class="card">
-      <button class="del" onclick="delItem(${idx})">✕</button>
-      <div class="card-top"><b>🚙 ${it.gari}</b><span class="badge ${st.cls}">${st.label} - ${st.text}</span></div>
-      <div class="row">📋 <span>প্রাধিকার নং:</span> <b>${toBnNum(it.pradhikar)}</b> <button class="copy" onclick="navigator.clipboard.writeText('${it.pradhikar}')">📋 কপি</button></div>
+      <div class="card-top"><div class="card-title">🚙 ${it.gari}</div><span class="badge ${st.cls}">${st.label} - ${st.text}</span></div>
+      <div class="row prad-row">📋 <span>প্রাধিকার নং:</span> <span class="prad-num">${toBnNum(it.pradhikar)}</span> <button class="copy" onclick="navigator.clipboard.writeText('${it.pradhikar}')">📋 কপি</button></div>
       <div class="row">🚗 <span>গাড়ির নম্বর:</span> <b>${toBnNum(it.num)}</b></div>
       <div class="row">📍 <span>কোথায়:</span> <b>${it.kothay}</b></div>
-      <div class="row">✉️ <span>চিঠি আসছে:</span> ${toBnDate(it.chithi)}</div>
       <div class="row">📅 <span>গাড়ি যাবে:</span> ${toBnDate(it.jabe)} &nbsp; | &nbsp; <span>ফেরত:</span> ${toBnDate(it.ferot)}</div>
       <div class="row">👨‍✈️ <span>ড্রাইভার:</span> ${it.driver}</div>
+      <div class="delRow"><button class="del" onclick="delItem(${idx})">🗑️ ডিলিট</button></div>
     </div>`;
   });
   if(list.innerHTML==='') list.innerHTML='<p style="text-align:center;color:#777">কোনো গাড়ি পাওয়া যায়নি</p>';
   document.getElementById('bellCount').innerText = toBnNum(notifs.length);
   window._notifs = notifs;
 }
-
 function showNotif(){
   let box = document.getElementById('notifBox');
   let n = window._notifs||[];
@@ -178,44 +160,29 @@ function showNotif(){
   else { box.style.display='block'; box.innerHTML='🔔 <b>নোটিফিকেশন</b><br>'+n.map(x=>'• '+x).join('<br>'); }
   setTimeout(()=>{box.style.display='none'},6000);
 }
-function setFilter(f,el){
-  filter=f;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active'); render();
-}
+function setFilter(f,el){ filter=f; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render(); }
 function openModal(){ document.getElementById('modal').style.display='block'; }
 function closeModal(){ document.getElementById('modal').style.display='none'; }
 function delItem(i){ if(confirm('এইটা ডিলিট করবো?')){ data.splice(i,1); localStorage.setItem('vehicleDetail',JSON.stringify(data)); render(); } }
-
-// প্রাধিকার নং এ অটো ডট
 document.getElementById('fPradhikar').addEventListener('input',function(){
   let v = this.value.replace(/[^0-9]/g,'');
-  // 23.01.901... ফরম্যাটে ডট বসানো - সিম্পল গ্রুপিং
-  let parts=[];
-  let pattern=[2,2,3,3,3,4,1,2,2];
-  let idx=0;
-  for(let p of pattern){
-    if(v.length<=idx) break;
-    parts.push(v.substr(idx,p)); idx+=p;
-  }
+  let parts=[]; let pattern=[2,2,3,3,3,4,1,2,2]; let idx=0;
+  for(let p of pattern){ if(v.length<=idx) break; parts.push(v.substr(idx,p)); idx+=p; }
   if(v.length>idx) parts.push(v.substr(idx));
   this.value = parts.join('.');
 });
-
 function saveData(){
   let gari = toBnText(document.getElementById('fGari').value);
   let num = toBnText(document.getElementById('fNum').value);
   let pradhikar = document.getElementById('fPradhikar').value;
   let kothay = toBnText(document.getElementById('fKothay').value);
-  let chithi = document.getElementById('fChithi').value;
   let jabe = document.getElementById('fJabe').value;
   let ferot = document.getElementById('fFerot').value;
   let driver = toBnText(document.getElementById('fDriver').value);
   if(!pradhikar || !jabe){ alert('প্রাধিকার নং আর গাড়ি যাওয়ার তারিখ দিতেই হবে'); return; }
-  data.unshift({gari,num,pradhikar,kothay,chithi,jabe,ferot,driver});
+  data.unshift({gari,num,pradhikar,kothay,jabe,ferot,driver});
   localStorage.setItem('vehicleDetail',JSON.stringify(data));
-  closeModal(); render();
-  alert('সেভ হয়ে গেছে!');
+  closeModal(); render(); alert('সেভ হয়ে গেছে!');
 }
 render();
 </script>
