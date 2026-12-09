@@ -53,7 +53,7 @@ document.getElementById('gari').addEventListener('input', function(){
 let currentGari = '';
 function makeQR(){
   const gari = document.getElementById('gari').value.trim();
-  if(!gari) return alert('গাড়ির নাম দাও');
+  if(!gari) return alert('গাড়ির নাম দিন');
   currentGari = gari;
   const link = "https://mtplatoon4bir.xyz/km.html?gari=" + encodeURIComponent(gari);
   document.getElementById('gName').textContent = gari;
@@ -75,7 +75,7 @@ function saveJPG(){
   ctx.font = 'bold 32px Hind Siliguri, sans-serif';
   ctx.fillText(currentGari, 300, 50);
   ctx.font = '20px Hind Siliguri, sans-serif';
-  ctx.fillText('স্ক্যান করে Km আপডেট দাও', 300, 85);
+  ctx.fillText('দয়া করে স্ক্যান করেন এবং কিলোমিটার আপডেট দিন', 300, 85);
   const qr = new Image();
   qr.crossOrigin = 'anonymous';
   qr.onload = function(){
