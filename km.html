@@ -26,18 +26,11 @@ button:disabled{background:#999}
 <div class="card">
 <h2>🚛 ফেরত Km জমা</h2>
 <p class="sub">MT Platoon - 4 BIR</p>
-
-<div class="gari-box">
-<div style="font-size:13px;color:#666">গাড়ি</div>
-<b id="gariName">লোড হচ্ছে...</b>
-</div>
-
+<div class="gari-box"><div style="font-size:13px;color:#666">গাড়ি</div><b id="gariName">লোড হচ্ছে...</b></div>
 <label>ড্রাইভারের নাম</label>
 <input id="driver" placeholder="যেমন: সৈনিক রতন">
-
 <label>ফেরত Km (মিটার দেখে লিখো)</label>
 <input id="km" type="number" inputmode="numeric" placeholder="যেমন: 45210">
-
 <button id="btn" onclick="saveKm()">OK ✅ জমা দাও</button>
 <div id="msg" class="msg"></div>
 </div>
@@ -46,19 +39,18 @@ button:disabled{background:#999}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// ★ তোর mt-platoon-4bir এর Config এখানে বসা ★
+// ★ তোর Amenity এর মতোই - admin-clk ★
 const firebaseConfig = {
   apiKey: "TUMAR_APIKEY_EKHANE",
-  authDomain: "mt-platoon-4bir.firebaseapp.com",
-  projectId: "mt-platoon-4bir",
-  storageBucket: "mt-platoon-4bir.firebasestorage.app",
+  authDomain: "admin-clk.firebaseapp.com",
+  projectId: "admin-clk",
+  storageBucket: "admin-clk.firebasestorage.app",
   messagingSenderId: "TUMAR_SENDER_ID",
   appId: "TUMAR_APP_ID"
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// QR থেকে গাড়ির নাম নেওয়া
 const params = new URLSearchParams(location.search);
 const gari = params.get('gari') || 'অজানা গাড়ি';
 document.getElementById('gariName').textContent = decodeURIComponent(gari);
@@ -73,7 +65,6 @@ window.saveKm = async function(){
   const km = document.getElementById('km').value.trim();
   if(!driver) return show('❌ ড্রাইভারের নাম দাও', false);
   if(!km) return show('❌ Km দাও', false);
-
   const btn = document.getElementById('btn');
   btn.disabled = true; btn.textContent = 'জমা হচ্ছে...';
   try{
@@ -88,9 +79,7 @@ window.saveKm = async function(){
     show('✅ জমা হয়ে গেছে! ধন্যবাদ '+driver, true);
     document.getElementById('driver').value='';
     document.getElementById('km').value='';
-  }catch(e){
-    show('❌ Error: '+e.message, false);
-  }
+  }catch(e){ show('❌ Error: '+e.message, false); }
   btn.disabled = false; btn.textContent = 'OK ✅ জমা দাও';
 }
 </script>
