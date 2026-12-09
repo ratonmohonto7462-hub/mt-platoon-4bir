@@ -34,7 +34,6 @@ button:disabled{background:#999}
 <button id="btn" onclick="saveKm()">✅ জমা দিন</button>
 <div id="msg" class="msg"></div>
 </div>
-
 <script>
 // ★ English -> Bangla ★
 const enToBnMap = {a:'অ',b:'ব',c:'ক',d:'দ',e:'এ',f:'ফ',g:'গ',h:'হ',i:'ই',j:'জ',k:'ক',l:'ল',m:'ম',n:'ন',o:'ও',p:'প',q:'ক',r:'র',s:'স',t:'ত',u:'উ',v:'ভ',w:'ও',x:'ক্স',y:'ই',z:'জ'};
@@ -48,10 +47,9 @@ document.getElementById('driver').addEventListener('input', function(){
   if(/[a-zA-Z]/.test(this.value)){ this.value = enToBn(this.value); }
 });
 </script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "TUMAR_APIKEY_EKHANE",
   authDomain: "admin-clk.firebaseapp.com",
@@ -69,6 +67,10 @@ function show(t, ok){
   const m = document.getElementById('msg');
   m.style.display='block'; m.className='msg '+(ok?'ok':'err'); m.textContent=t;
 }
+function getDateStr(ts){
+  const d = new Date(ts);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
 window.saveKm = async function(){
   const driver = document.getElementById('driver').value.trim();
   const km = document.getElementById('km').value.trim();
@@ -77,16 +79,38 @@ window.saveKm = async function(){
   const btn = document.getElementById('btn');
   btn.disabled = true; btn.textContent = 'জমা হচ্ছে...';
   try{
-    await addDoc(collection(db, "km_entries"), {
-      gari: gari,
-      driver: driver,
-      driver_en: driver,
-      km: Number(km),
-      type: "ফেরত",
-      time: new Date().toLocaleString('bn-BD'),
-      createdAt: Date.now()
-    });
-    show('✅ কিলোমিটার পিওএল এনসিও এর কাছে চলে গেছে! অনেক ধন্যবাদ '+driver, true);
+    const todayStr = getDateStr(Date.now());
+    const now = Date.now();
+    // ★ একই তারিখে একই গাড়ি আগে দিছে কিনা চেক ★
+    const q = query(collection(db, "km_entries"), where("gari", "==", gari), where("dateStr", "==", todayStr));
+    const snap = await getDocs(q);
+    if(!snap.empty){
+      // আগে আছে - তাইলে আগেরটাই আপডেট হবে
+      const oldDoc = snap.docs[0];
+      await updateDoc(doc(db, "km_entries", oldDoc.id), {
+        driver: driver,
+        driver_en: driver,
+        km: Number(km),
+        type: "ফেরত",
+        time: new Date().toLocaleString('bn-BD'),
+        createdAt: now,
+        dateStr: todayStr
+      });
+      show('✅ আপডেট হয়ে গেছে! '+driver+' - '+km+' Km', true);
+    } else {
+      // আগে নাই - নতুন করে জমা হবে
+      await addDoc(collection(db, "km_entries"), {
+        gari: gari,
+        driver: driver,
+        driver_en: driver,
+        km: Number(km),
+        type: "ফেরত",
+        time: new Date().toLocaleString('bn-BD'),
+        createdAt: now,
+        dateStr: todayStr
+      });
+      show('✅ কিলোমিটার পিওএল এনসিও এর কাছে চলে গেছে! অনেক ধন্যবাদ '+driver, true);
+    }
     document.getElementById('driver').value='';
     document.getElementById('km').value='';
   }catch(e){ show('❌ Error: '+e.message, false); }
