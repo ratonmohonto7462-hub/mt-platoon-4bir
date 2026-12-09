@@ -6,54 +6,47 @@
 <title>গাড়ির বিস্তারিত</title>
 <style>
 *{box-sizing:border-box;font-family:'Hind Siliguri',Arial,sans-serif}
-body{margin:0;background:#000 !important;padding-bottom:110px;color:#fff}
-.army-wrap{
-  min-height:100vh;
-  background:#0a0a0a;
-  background-image:radial-gradient(ellipse at 80% 10%, rgba(90,102,64,.35) 0 25%, transparent 26%), radial-gradient(ellipse at 10% 60%, rgba(74,85,51,.25) 0 20%, transparent 21%);
-}
-/* Header - ছবির মতো */
+body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
+.army-wrap{min-height:100vh;background:#0a0a0a}
 .header{background:#000;padding:16px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.header h2{margin:0;font-size:32px;flex:1;text-align:center;color:#fff;font-weight:900}
-.back{font-size:32px;cursor:pointer;color:#a3e635;width:32px}
-.bell{font-size:32px;cursor:pointer;color:#a3e635;position:relative;width:38px;text-align:center}
+.header h2{margin:0;font-size:30px;flex:1;text-align:center;color:#fff;font-weight:900}
+.back{font-size:30px;cursor:pointer;color:#a3e635;width:32px}
+.bell{font-size:30px;cursor:pointer;color:#a3e635;position:relative;width:38px;text-align:center}
 .bell span{position:absolute;top:-4px;right:0;background:#ff4d4d;color:#fff;font-size:12px;min-width:20px;height:20px;padding:0 4px;border-radius:20px;display:flex;align-items:center;justify-content:center}
-/* Month Box */
-.monthBox{margin:12px;background:#3a4a22;border:1px solid #a3e635;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.monthLeft{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}
-.monthLeft input[type=month]{background:#fff;border:none;border-radius:8px;padding:6px;font-size:13px;width:135px}
-.printBtn{background:#fff;color:#000;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap}
-/* 3 ta Box - মোট / সক্রিয় / রক্ষণাবেক্ষণ */
+/* মাস বক্স - ঠিক করা */
+.monthBox{margin:12px;background:#3a4a22;border:1px solid #a3e635;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.monthLeft{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;color:#fff;white-space:nowrap}
+.monthLeft input[type=month]{background:#fff;border:none;border-radius:8px;padding:8px;font-size:14px;max-width:150px}
+.printBtn{background:#fff;color:#000;border:none;padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap}
+/* Stats - মোট গাড়ি বাদ, শুধু ২টা */
 .stats{display:flex;gap:10px;padding:0 12px}
-.stat{flex:1;background:#3a4a22;border:1px solid #a3e635;border-bottom:3px solid #a3e635;border-radius:14px;padding:14px 6px;text-align:center}
+.stat{flex:1;background:#3a4a22;border:1px solid #a3e635;border-radius:14px;padding:14px 6px;text-align:center}
 .stat .icon{font-size:26px}
-.stat .lbl{font-size:15px;color:#a3e635;font-weight:700;margin-top:4px}
-.stat .num{font-size:38px;font-weight:900;line-height:1;color:#fff}
-/* Search */
-.search{margin:12px;background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center}
+.stat .lbl{font-size:16px;color:#fff;font-weight:900;margin-top:4px}
+.stat .num{font-size:36px;font-weight:900;line-height:1.2;color:#fff}
+.search{margin:12px;background:#1a1a1a;border:1px solid #444;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center}
 .search input{border:none;outline:none;width:100%;font-size:16px;background:transparent;color:#fff}
-.search input::placeholder{color:#999}
+.search input::placeholder{color:#bbb}
 .tabs{display:flex;gap:8px;padding:0 12px}
-.tab{flex:1;padding:10px 4px;border:1px solid #333;border-radius:20px;background:#1a1a1a;color:#fff;font-size:14px;cursor:pointer;font-weight:bold;white-space:nowrap}
+.tab{flex:1;padding:11px 4px;border:1px solid #444;border-radius:20px;background:#1a1a1a;color:#fff;font-size:14px;cursor:pointer;font-weight:bold;white-space:nowrap}
 .tab.active{background:#a3e635;color:#000;border-color:#a3e635}
 .listTitle{padding:16px 12px 4px;color:#a3e635;font-size:19px;font-weight:900;border-bottom:1px solid #a3e635;margin:0 12px}
-/* Card - ছবির মতো */
-.card{background:#3a4a22;background-image:linear-gradient(135deg, rgba(0,0,0,.15), transparent);margin:12px;border:1px solid #a3e635;border-left:4px solid #a3e635;border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.card{background:#2e3d1a;margin:12px;border:1px solid #a3e635;border-left:4px solid #a3e635;border-radius:16px;padding:16px}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.card-title{font-size:24px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px}
-.badge{font-size:12px;padding:7px 10px;border-radius:20px;font-weight:bold;white-space:nowrap}
-.yellow{background:#ffd83d;color:#000}
-.green{background:#a3e635;color:#000}
-.grey{background:#ddd;color:#000}
-.orange{background:#ff9f1c;color:#000}
-.row{margin:9px 0;font-size:15px;color:#e5e5e5;line-height:1.5}
-.row span{color:#b8d68a}
-.prad-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.prad-num{font-size:14.5px;font-weight:bold;word-break:break-all;color:#fff}
-.copy{border:none;background:#fff;padding:5px 9px;border-radius:6px;cursor:pointer;font-size:13px;white-space:nowrap;font-weight:bold}
-.motDin{background:#a3e635;color:#000;padding:7px 10px;border-radius:8px;font-weight:900;display:inline-block}
-.notif{background:#fff8d6;color:#000;margin:12px;padding:12px;border-radius:12px;display:none;line-height:1.6}
-.addBtn{position:fixed;bottom:78px;left:12px;right:12px;background:#000;color:#a3e635;border:1px solid #a3e635;padding:16px;border-radius:12px;font-size:20px;font-weight:900;z-index:15}
+.card-title{font-size:24px;font-weight:900;color:#fff}
+.badge{font-size:13px;padding:8px 12px;border-radius:20px;font-weight:900;white-space:nowrap;color:#000}
+.yellow{background:#ffd83d}
+.green{background:#a3e635}
+.orange{background:#ff9f1c}
+.grey{background:#ddd}
+.row{margin:10px 0;font-size:16px;color:#fff;line-height:1.6;font-weight:600}
+.row span{color:#fff}
+.prad-num{font-size:17px;font-weight:900;word-break:break-all;color:#fff;display:block;margin-top:4px}
+.copy{border:none;background:#fff;color:#000;padding:7px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:900;margin-top:6px}
+.motDin{background:#ffd83d !important;color:#000 !important;padding:8px 12px;border-radius:8px;font-weight:900;display:inline-block;font-size:16px}
+.motDin *{color:#000 !important}
+.notif{background:#fff8d6;color:#000;margin:12px;padding:12px;border-radius:12px;display:none;line-height:1.6;font-weight:600}
+.addBtn{display:block;margin:18px 12px 0;width:calc(100% - 24px);background:#000;color:#a3e635;border:1px solid #a3e635;padding:16px;border-radius:12px;font-size:20px;font-weight:900;cursor:pointer}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #222;display:flex;z-index:20}
 .bottomNav div{flex:1;text-align:center;padding:10px 0;font-size:14px;color:#999}
 .bottomNav div.active{color:#a3e635}
@@ -65,58 +58,46 @@ body{margin:0;background:#000 !important;padding-bottom:110px;color:#fff}
 .save{background:#a3e635;color:#000}
 .close{background:#333;color:#fff}
 .delRow{display:flex;justify-content:flex-end;margin-top:10px}
-.del{background:#000;color:#ff6b6b;border:1px solid #ff6b6b;padding:6px 12px;border-radius:8px;font-size:13px}
+.del{background:#000;color:#ff6b6b;border:1px solid #ff6b6b;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:900}
 .printHead{display:none;text-align:center;margin-bottom:12px;color:#000}
 @media print{
   body{background:#fff !important;color:#000;padding-bottom:0}
   .header,.search,.tabs,.addBtn,.bottomNav,.monthBox,.delRow,.copy,.bell,.notif,.modal,.stats{display:none!important}
   .printHead{display:block!important}
-  .card{background:#fff !important;color:#000;border:1px solid #000;break-inside:avoid}
-  .card-title,.row,.prad-num{color:#000 !important}
-  .listTitle{color:#000 !important}
+  .card{background:#fff !important;color:#000;border:1px solid #000}
+  .card-title,.row,.prad-num,.row span{color:#000 !important}
 }
 </style>
 </head>
 <body>
 <div class="army-wrap">
-
 <div class="printHead"><h2>গাড়ির বিস্তারিত - মাসের রিপোর্ট</h2><p id="printMonth"></p></div>
-
-<div class="header">
-  <div class="back" onclick="history.back()">‹</div>
-  <h2>গাড়ির বিস্তারিত</h2>
-  <div class="bell" onclick="showNotif()">🔔<span id="bellCount">০</span></div>
-</div>
+<div class="header"><div class="back" onclick="history.back()">‹</div><h2>গাড়ির বিস্তারিত</h2><div class="bell" onclick="showNotif()">🔔<span id="bellCount">০</span></div></div>
 
 <div class="monthBox">
-  <div class="monthLeft">📅 <span id="monthLabel">এপ্রিল ২০২৬</span></div>
+  <div class="monthLeft">📅 <span id="monthLabel">ডিসেম্বর ২০২৬</span></div>
   <div style="display:flex;gap:6px;align-items:center">
     <input type="month" id="monthFilter" onchange="render()">
     <button class="printBtn" onclick="doPrint()">🖨️ Print</button>
   </div>
 </div>
 
+<!-- মোট গাড়ি বাদ, শুধু এই ২টা -->
 <div class="stats">
-  <div class="stat"><div class="icon">🚚</div><div class="lbl">মোট গাড়ি</div><div class="num" id="statTotal">০</div></div>
-  <div class="stat"><div class="icon">✅</div><div class="lbl">সক্রিয়</div><div class="num" id="statActive">০</div></div>
-  <div class="stat"><div class="icon">🔧</div><div class="lbl">রক্ষণাবেক্ষণ</div><div class="num" id="statMaint">০</div></div>
+  <div class="stat"><div class="icon">✅</div><div class="lbl">সক্রিয়</div><div class="num" id="statActive">০ টি</div></div>
+  <div class="stat"><div class="icon">🔧</div><div class="lbl">রক্ষণাবেক্ষণ</div><div class="num" id="statMaint">০ টি</div></div>
 </div>
 
 <div class="search">🔍 <input id="searchBox" placeholder="প্রাধিকার নং / গাড়ি / ব্যবহারকারী দিয়ে খুঁজুন..." oninput="render()"></div>
-
 <div id="notifBox" class="notif"></div>
-
 <div class="tabs">
   <button class="tab active" onclick="setFilter('all',this)">সব</button>
   <button class="tab" onclick="setFilter('opekkhay',this)">অপেক্ষায়</button>
   <button class="tab" onclick="setFilter('choloman',this)">চলমান</button>
   <button class="tab" onclick="setFilter('ferot',this)">ফেরত</button>
 </div>
-
 <div class="listTitle">যানবাহনের তালিকা</div>
-
 <div id="list"></div>
-
 <button class="addBtn" onclick="openModal()">+ নতুন যানবাহন যোগ করুন</button>
 
 <div class="bottomNav">
@@ -126,140 +107,72 @@ body{margin:0;background:#000 !important;padding-bottom:110px;color:#fff}
   <div><span class="ic">👤</span>প্রোফাইল</div>
 </div>
 
-<div class="modal" id="modal">
-  <div class="modalBox">
-    <h3>নতুন সংযুক্তি</h3>
-    <select id="fGari">
-      <option>১ X মোটরসাইকেল</option><option>১ X জীপ</option><option>১ X মাইক্রো</option><option>১ X পিকআপ</option><option>১ X ৩ টন</option><option>১ X নন এসি বাস</option><option>১ X এসি বাস</option>
-    </select>
-    <input id="fNum" placeholder="গাড়ির নম্বর - 1234 লিখলেই ১২৩৪ হবে">
-    <input id="fPradhikar" placeholder="প্রাধিকার নং - নিজে ডট দিয়ে লিখুন" inputmode="text">
-    <input id="fKothay" placeholder="গাড়ি ব্যবহারকারী - Sena Sodor লিখলেও সেনা সদর হবে">
-    <label>গাড়ি যাওয়ার তারিখ</label>
-    <input type="date" id="fJabe">
-    <label>ফেরত আসার তারিখ</label>
-    <input type="date" id="fFerot">
-    <input id="fDriver" placeholder="ড্রাইভারের নাম">
-    <button class="save" onclick="saveData()">সেভ করুন</button>
-    <button class="close" onclick="closeModal()">বন্ধ করুন</button>
-  </div>
-</div>
-
+<div class="modal" id="modal"><div class="modalBox">
+  <h3>নতুন সংযুক্তি</h3>
+  <select id="fGari"><option>১ X মোটরসাইকেল</option><option>১ X জীপ</option><option>১ X মাইক্রো</option><option>১ X পিকআপ</option><option>১ X ৩ টন</option><option>১ X নন এসি বাস</option><option>১ X এসি বাস</option></select>
+  <input id="fNum" placeholder="গাড়ির নম্বর">
+  <input id="fPradhikar" placeholder="প্রাধিকার নং - নিজে ডট দিয়ে লিখুন">
+  <input id="fKothay" placeholder="গাড়ি ব্যবহারকারী">
+  <label>গাড়ি যাওয়ার তারিখ</label><input type="date" id="fJabe">
+  <label>ফেরত আসার তারিখ</label><input type="date" id="fFerot">
+  <input id="fDriver" placeholder="ড্রাইভারের নাম">
+  <button class="save" onclick="saveData()">সেভ করুন</button>
+  <button class="close" onclick="closeModal()">বন্ধ করুন</button>
+</div></div>
 </div>
 
 <script>
-const bnDigit = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
-function toBnNum(s){ return String(s||'').replace(/[0-9]/g, d=>bnDigit[d]); }
-const wordMap = {
-  'motorcycle':'মোটরসাইকেল','jeep':'জীপ','micro':'মাইক্রো','pickup':'পিকআপ','3 ton':'৩ টন','non ac bus':'নন এসি বাস','ac bus':'এসি বাস','bus':'বাস',
-  'sena sodor':'সেনা সদর','sena sador':'সেনা সদর','sena sadar':'সেনা সদর','dhaka':'ঢাকা'
-};
-function toBnText(s){
-  if(!s) return '';
-  let low = s.toLowerCase().trim();
-  if(wordMap[low]) return wordMap[low];
-  let out = s;
-  Object.keys(wordMap).sort((a,b)=>b.length-a.length).forEach(k=>{ out = out.replace(new RegExp(k,'gi'), wordMap[k]); });
-  return toBnNum(out);
-}
-function toBnDate(dStr){
-  if(!dStr) return '';
-  let d = new Date(dStr);
-  return toBnNum(d.getDate())+'/'+toBnNum(d.getMonth()+1)+'/'+toBnNum(d.getFullYear());
-}
-function daysBetween(a,b){ return Math.ceil((new Date(b)-new Date(a))/(1000*60*60*24)); }
+const bnDigit={'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+function toBnNum(s){return String(s||'').replace(/[0-9]/g,d=>bnDigit[d]);}
+const wordMap={'motorcycle':'মোটরসাইকেল','jeep':'জীপ','micro':'মাইক্রো','pickup':'পিকআপ','3 ton':'৩ টন','non ac bus':'নন এসি বাস','ac bus':'এসি বাস','bus':'বাস','sena sodor':'সেনা সদর','sena sador':'সেনা সদর'};
+function toBnText(s){if(!s)return '';let low=s.toLowerCase().trim();if(wordMap[low])return wordMap[low];let out=s;Object.keys(wordMap).sort((a,b)=>b.length-a.length).forEach(k=>{out=out.replace(new RegExp(k,'gi'),wordMap[k]);});return toBnNum(out);}
+function toBnDate(dStr){if(!dStr)return '';let d=new Date(dStr);return toBnNum(d.getDate())+'/'+toBnNum(d.getMonth()+1)+'/'+toBnNum(d.getFullYear());}
+function daysBetween(a,b){return Math.ceil((new Date(b)-new Date(a))/(1000*60*60*24));}
 const bnMonth=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-
 let filter='all';
-let data = JSON.parse(localStorage.getItem('vehicleDetail')||'[]');
-data = data.map(o=>({gari:o.gari,num:o.num,pradhikar:o.pradhikar,kothay:o.kothay,jabe:o.jabe,ferot:o.ferot,driver:o.driver}));
-if(data.length===0){
-  data=[
-    {gari:'১ X ৩ টন',num:'০১',pradhikar:'23.01.901.100.000.0000.0.00.00',kothay:'সেনা সদর',jabe:new Date().toISOString().slice(0,10),ferot:new Date(Date.now()+5*86400000).toISOString().slice(0,10),driver:'সিপাহী রহিম'},
-    {gari:'১ X জীপ',num:'০৭',pradhikar:'23.01.901.100.000.0000.0.00.01',kothay:'সেনা সদর',jabe:new Date().toISOString().slice(0,10),ferot:new Date(Date.now()+3*86400000).toISOString().slice(0,10),driver:'সিপাহী করিম'},
-    {gari:'১ X ৩ টন',num:'১২',pradhikar:'23.01.901.100.000.0000.0.00.02',kothay:'সেনা সদর',jabe:new Date(Date.now()-2*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+10*86400000).toISOString().slice(0,10),driver:'সিপাহী জামাল'}
-  ];
-  localStorage.setItem('vehicleDetail',JSON.stringify(data));
-}
-let now = new Date();
-document.getElementById('monthFilter').value = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-
-function getStatus(it){
-  let today = new Date(); today.setHours(0,0,0,0);
-  let jabe = new Date(it.jabe); let ferot = new Date(it.ferot);
-  if(today < jabe) return {key:'opekkhay',label:'অপেক্ষায়',diff:daysBetween(today,jabe),text:'আর '+toBnNum(daysBetween(today,jabe))+' দিন পরে যাবে',cls:'yellow'};
-  if(today >= jabe && today <= ferot) return {key:'choloman',label:'চলমান / সক্রিয়',diff:daysBetween(today,ferot),text:'আর '+toBnNum(daysBetween(today,ferot))+' দিন বাকি',cls:'green'};
-  return {key:'ferot',label:'ফেরত / রক্ষণাবেক্ষণ',diff:0,text:'ফেরত আসছে',cls:'orange'};
-}
+let data=JSON.parse(localStorage.getItem('vehicleDetail')||'[]');
+data=data.map(o=>({gari:o.gari,num:o.num,pradhikar:o.pradhikar,kothay:o.kothay,jabe:o.jabe,ferot:o.ferot,driver:o.driver}));
+if(data.length===0){data=[{gari:'১ X পিকআপ',num:'-',pradhikar:'23.01.901.100.20.05.89.786.23/07',kothay:'সেনা সদর',jabe:new Date().toISOString().slice(0,10),ferot:new Date(Date.now()+15*86400000).toISOString().slice(0,10),driver:'সৈনিক রতন'}];localStorage.setItem('vehicleDetail',JSON.stringify(data));}
+let now=new Date();document.getElementById('monthFilter').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+function getStatus(it){let today=new Date();today.setHours(0,0,0,0);let jabe=new Date(it.jabe);let ferot=new Date(it.ferot);if(today<jabe)return{key:'opekkhay',label:'অপেক্ষায়',diff:daysBetween(today,jabe),text:'আর '+toBnNum(daysBetween(today,jabe))+' দিন পরে যাবে',cls:'yellow'};if(today>=jabe&&today<=ferot)return{key:'choloman',label:'চলমান',diff:daysBetween(today,ferot),text:'আর '+toBnNum(daysBetween(today,ferot))+' দিন বাকি',cls:'green'};return{key:'ferot',label:'ফেরত',diff:0,text:'ফেরত আসছে',cls:'orange'};}
 function render(){
-  let q = document.getElementById('searchBox').value.toLowerCase();
-  let monthVal = document.getElementById('monthFilter').value;
-  let list = document.getElementById('list');
-  list.innerHTML='';
-  let notifs=[];
-  let monthCount=0, active=0, maint=0;
-  if(monthVal){
-    let y=monthVal.split('-')[0], m=parseInt(monthVal.split('-')[1])-1;
-    document.getElementById('monthLabel').innerText = bnMonth[m]+' '+toBnNum(y);
-    document.getElementById('printMonth').innerText = bnMonth[m]+' '+toBnNum(y);
-  }
+  let q=document.getElementById('searchBox').value.toLowerCase();
+  let monthVal=document.getElementById('monthFilter').value;
+  let list=document.getElementById('list');list.innerHTML='';
+  let notifs=[];let active=0,maint=0;
+  if(monthVal){let y=monthVal.split('-')[0],m=parseInt(monthVal.split('-')[1])-1;document.getElementById('monthLabel').innerText=bnMonth[m]+' '+toBnNum(y);document.getElementById('printMonth').innerText=bnMonth[m]+' '+toBnNum(y);}
   data.forEach((it,idx)=>{
-    let st = getStatus(it);
-    if(st.key==='opekkhay' && st.diff<=3) notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে '+it.kothay+' যাবে');
-    if(st.key==='choloman' && st.diff<=2) notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে ফেরত আসবে');
-    if(monthVal && it.jabe && !it.jabe.startsWith(monthVal)) return;
-    monthCount++;
-    if(st.key==='choloman' || st.key==='opekkhay') active++;
-    else maint++;
-    if(filter!=='all' && filter!==st.key) return;
-    let searchText = (it.gari+it.num+it.pradhikar+it.kothay+it.driver).toLowerCase();
-    if(q && !searchText.includes(q) && !searchText.includes(toBnNum(q))) return;
-    let motDin = daysBetween(it.jabe, it.ferot)+1;
-    list.innerHTML += `
-    <div class="card">
-      <div class="card-top"><div class="card-title">🚚 ${it.gari}</div><span class="badge ${st.cls}">${st.label}</span></div>
-      <div class="row prad-row">📋 <span>প্রাধিকার নং:</span> <span class="prad-num">${toBnNum(it.pradhikar)}</span> <button class="copy" onclick="navigator.clipboard.writeText('${it.pradhikar}')">📋 কপি</button></div>
-      <div class="row">🚗 <span>গাড়ির নম্বর:</span> <b style="color:#fff">${toBnNum(it.num)}</b></div>
-      <div class="row">👤 <span>গাড়ি ব্যবহারকারী:</span> <b style="color:#fff">${it.kothay}</b></div>
-      <div class="row">📅 <span>গাড়ি যাবে:</span> ${toBnDate(it.jabe)}</div>
-      <div class="row">🔄 <span>ফেরত:</span> ${toBnDate(it.ferot)}</div>
-      <div class="row"><span class="motDin">⏱️ মোট দিন: ${toBnNum(motDin)} দিন</span> &nbsp; <span style="color:#fff">${st.text}</span></div>
-      <div class="row">👨‍✈️ <span>ড্রাইভার:</span> ${it.driver}</div>
-      <div class="delRow"><button class="del" onclick="delItem(${idx})">🗑️ ডিলিট</button></div>
-    </div>`;
+    let st=getStatus(it);
+    if(st.key==='opekkhay'&&st.diff<=3)notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে '+it.kothay+' যাবে');
+    if(st.key==='choloman'&&st.diff<=2)notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে ফেরত আসবে');
+    if(monthVal&&it.jabe&&!it.jabe.startsWith(monthVal))return;
+    if(st.key==='choloman'||st.key==='opekkhay')active++;else maint++;
+    if(filter!=='all'&&filter!==st.key)return;
+    let searchText=(it.gari+it.num+it.pradhikar+it.kothay+it.driver).toLowerCase();
+    if(q&&!searchText.includes(q)&&!searchText.includes(toBnNum(q)))return;
+    let motDin=daysBetween(it.jabe,it.ferot)+1;
+    list.innerHTML+=`<div class="card"><div class="card-top"><div class="card-title">🚚 ${it.gari}</div><span class="badge ${st.cls}">${st.label}</span></div>
+    <div class="row">📋 <span>প্রাধিকার নং:</span><span class="prad-num">${toBnNum(it.pradhikar)}</span><button class="copy" onclick="navigator.clipboard.writeText('${it.pradhikar}')">📋 কপি</button></div>
+    <div class="row">🚗 <span>গাড়ির নম্বর:</span> ${toBnNum(it.num)}</div>
+    <div class="row">👤 <span>গাড়ি ব্যবহারকারী:</span> ${it.kothay}</div>
+    <div class="row">📅 <span>গাড়ি যাবে:</span> ${toBnDate(it.jabe)}</div>
+    <div class="row">🔄 <span>ফেরত:</span> ${toBnDate(it.ferot)}</div>
+    <div class="row"><span class="motDin">⏱️ মোট দিন: ${toBnNum(motDin)} দিন</span> &nbsp; ${st.text}</div>
+    <div class="row">👨‍✈️ <span>ড্রাইভার:</span> ${it.driver}</div>
+    <div class="delRow"><button class="del" onclick="delItem(${idx})">🗑️ ডিলিট</button></div></div>`;
   });
-  document.getElementById('statTotal').innerText = toBnNum(monthCount)+' টি';
-  document.getElementById('statActive').innerText = toBnNum(active)+' টি';
-  document.getElementById('statMaint').innerText = toBnNum(maint)+' টি';
-  if(list.innerHTML==='') list.innerHTML='<p style="text-align:center;color:#999;padding:12px">এই মাসে কোনো গাড়ি পাওয়া যায়নি</p>';
-  document.getElementById('bellCount').innerText = toBnNum(notifs.length);
-  window._notifs = notifs;
+  document.getElementById('statActive').innerText=toBnNum(active)+' টি';
+  document.getElementById('statMaint').innerText=toBnNum(maint)+' টি';
+  if(list.innerHTML==='')list.innerHTML='<p style="text-align:center;color:#bbb;padding:12px">এই মাসে কোনো গাড়ি পাওয়া যায়নি</p>';
+  document.getElementById('bellCount').innerText=toBnNum(notifs.length);window._notifs=notifs;
 }
-function doPrint(){ window.print(); }
-function showNotif(){
-  let box = document.getElementById('notifBox');
-  let n = window._notifs||[];
-  if(n.length===0){ box.style.display='block'; box.innerHTML='🔔 কোনো নতুন নোটিফিকেশন নেই'; }
-  else { box.style.display='block'; box.innerHTML='🔔 <b>নোটিফিকেশন</b><br>'+n.map(x=>'• '+x).join('<br>'); }
-  setTimeout(()=>{box.style.display='none'},6000);
-}
-function setFilter(f,el){ filter=f; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); render(); }
-function openModal(){ document.getElementById('modal').style.display='block'; }
-function closeModal(){ document.getElementById('modal').style.display='none'; }
-function delItem(i){ if(confirm('এইটা ডিলিট করবো?')){ data.splice(i,1); localStorage.setItem('vehicleDetail',JSON.stringify(data)); render(); } }
-function saveData(){
-  let gari = toBnText(document.getElementById('fGari').value);
-  let num = toBnText(document.getElementById('fNum').value);
-  let pradhikar = document.getElementById('fPradhikar').value.trim();
-  let kothay = toBnText(document.getElementById('fKothay').value);
-  let jabe = document.getElementById('fJabe').value;
-  let ferot = document.getElementById('fFerot').value;
-  let driver = toBnText(document.getElementById('fDriver').value);
-  if(!pradhikar || !jabe){ alert('প্রাধিকার নং আর গাড়ি যাওয়ার তারিখ দিতেই হবে'); return; }
-  data.unshift({gari,num,pradhikar,kothay,jabe,ferot,driver});
-  localStorage.setItem('vehicleDetail',JSON.stringify(data));
-  closeModal(); render(); alert('সেভ হয়ে গেছে!');
-}
+function doPrint(){window.print();}
+function showNotif(){let box=document.getElementById('notifBox');let n=window._notifs||[];if(n.length===0){box.style.display='block';box.innerHTML='🔔 কোনো নতুন নোটিফিকেশন নেই';}else{box.style.display='block';box.innerHTML='🔔 <b>নোটিফিকেশন</b><br>'+n.map(x=>'• '+x).join('<br>');}setTimeout(()=>{box.style.display='none'},6000);}
+function setFilter(f,el){filter=f;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
+function openModal(){document.getElementById('modal').style.display='block';}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function delItem(i){if(confirm('এইটা ডিলিট করবো?')){data.splice(i,1);localStorage.setItem('vehicleDetail',JSON.stringify(data));render();}}
+function saveData(){let gari=toBnText(document.getElementById('fGari').value);let num=toBnText(document.getElementById('fNum').value);let pradhikar=document.getElementById('fPradhikar').value.trim();let kothay=toBnText(document.getElementById('fKothay').value);let jabe=document.getElementById('fJabe').value;let ferot=document.getElementById('fFerot').value;let driver=toBnText(document.getElementById('fDriver').value);if(!pradhikar||!jabe){alert('প্রাধিকার নং আর গাড়ি যাওয়ার তারিখ দিতেই হবে');return;}data.unshift({gari,num,pradhikar,kothay,jabe,ferot,driver});localStorage.setItem('vehicleDetail',JSON.stringify(data));closeModal();render();alert('সেভ হয়ে গেছে!');}
 render();
 </script>
 </body>
