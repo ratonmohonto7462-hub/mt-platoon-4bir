@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box;font-family:'Hind Siliguri',Arial,sans-serif}
 body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
-.army-wrap{min-height:100vh;background:#0a0a0a}
+.army-wrap{min-height:100vh;background:#0a0a0a;padding-top:2px}
 .header{background:#000;padding:16px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .header h2{margin:0;font-size:22px;flex:1;text-align:center;color:#fff;font-weight:900;line-height:1.3}
 .back{font-size:30px;cursor:pointer;color:#a3e635;width:32px}
@@ -33,7 +33,7 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .orange{background:#ff9f1c}
 .grey{background:#ddd}
 .row{margin:10px 0;font-size:16px;color:#fff;line-height:1.6;font-weight:600}
-.row span{color:#fff}
+.row span{color:#fff;white-space:nowrap}
 .prad-num{font-size:17px;font-weight:900;word-break:break-all;color:#fff;display:block;margin-top:4px}
 .copy{border:none;background:#fff;color:#000;padding:7px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:900;margin-top:6px}
 .motDin{background:#ffd83d !important;color:#000 !important;padding:8px 12px;border-radius:8px;font-weight:900;display:inline-block;font-size:16px}
@@ -52,8 +52,6 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .close{background:#333;color:#fff}
 .delRow{display:flex;justify-content:flex-end;margin-top:10px}
 .del{background:#000;color:#ff6b6b;border:1px solid #ff6b6b;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:900}
-
-/* --- PRINT ONLY - A4 PORTRAIT, এক লাইনে ফিট --- */
 @page{size:A4 portrait;margin:6mm}
 .printHead{display:none}
 #printTable{display:none}
@@ -74,7 +72,6 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 </head>
 <body>
 <div class="army-wrap">
-<!-- প্রিন্ট হেডার -->
 <div class="printHead"><h2>সংযুক্ত যানবাহনের নামীয় তালিকা</h2><p>এমটি প্লাটুন ৪ বীর</p><p id="printCount"></p></div>
 <div id="printTable"></div>
 
@@ -151,7 +148,7 @@ function render(){
     list.innerHTML+=`<div class="card"><div class="card-top"><div class="card-title">🚚 ${it.gari}</div><span class="badge ${st.cls}">${st.label}</span></div>
     <div class="row">📋 <span>প্রাধিকার নং:</span><span class="prad-num">${toBnNum(it.pradhikar)}</span><button class="copy" onclick="navigator.clipboard.writeText('${it.pradhikar}')">📋 কপি</button></div>
     <div class="row">🚗 <span>গাড়ির নম্বর:</span> ${toBnNum(it.num)}</div>
-    <div class="row">👤 <span>ব্যবহারকারী<br>ইউনিট:</span> ${it.kothay}</div>
+    <div class="row">👤 <span>ব্যবহারকারী ইউনিট:</span> ${it.kothay}</div>
     <div class="row">📅 <span>গমন:</span> ${toBnDate(it.jabe)}</div>
     <div class="row">🔄 <span>ফেরত:</span> ${toBnDate(it.ferot)}</div>
     <div class="row"><span class="motDin">⏱️ মোট দিন: ${toBnNum(motDin)} দিন</span></div>
