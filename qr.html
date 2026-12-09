@@ -9,7 +9,9 @@
 body{margin:0;background:#f1f5f9;padding:16px}
 .card{max-width:480px;margin:20px auto;background:#fff;border-radius:18px;padding:20px}
 h2{text-align:center;margin:0}
-input{width:100%;padding:13px;border:2px solid #ddd;border-radius:12px;font-size:17px;margin:8px 0;outline:none}
+input,select{width:100%;padding:13px;border:2px solid #ddd;border-radius:12px;font-size:17px;margin:8px 0;outline:none;background:#fff}
+select:focus,input:focus{border-color:#16a34a}
+label{font-weight:700;font-size:14px}
 button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;margin-top:6px}
 .btn-row{display:flex;gap:8px;margin-top:8px}
 .btn-row button{flex:1}
@@ -24,7 +26,22 @@ button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-rad
 <div class="card">
 <h2>MAKE QR CODE</h2>
 <p style="text-align:center;color:#666;font-size:13px"></p>
-<input id="gari" placeholder="গাড়ির প্রকার + বিএ নং">
+
+<label>গাড়ির প্রকার</label>
+<select id="prokar">
+  <option value="">-- গাড়ির প্রকার বাছো --</option>
+  <option value="মোটরসাইকেল">মোটরসাইকেল</option>
+  <option value="জীপ">জীপ</option>
+  <option value="পিকআপ">পিকআপ</option>
+  <option value="মাইক্রো">মাইক্রো</option>
+  <option value="৩ টন">৩ টন</option>
+  <option value="নন এসি বাস">নন এসি বাস</option>
+  <option value="এসি বাস">এসি বাস</option>
+</select>
+
+<label>বিএ নং (শুধু নম্বর)</label>
+<input id="gari" placeholder="যেমন: ৩১৩৩৩২" inputmode="numeric">
+
 <button onclick="makeQR()">DONE ✅</button>
 <div class="print-box" id="box">
 <h2 id="gName" style="font-size:24px"></h2>
@@ -47,13 +64,14 @@ function enToBn(s){
   });
   return s.split('').map(c=>enToBnMap[c]||c).join('');
 }
-document.getElementById('gari').addEventListener('input', function(){
-  if(/[a-zA-Z]/.test(this.value)){ this.value = enToBn(this.value); }
-});
+// বিএ নং এ English লিখলেও Bangla হবে না, নম্বরই থাকবে - তাই enToBn লাগবে না, তবে চাইলে রাখা আছে
 let currentGari = '';
 function makeQR(){
-  const gari = document.getElementById('gari').value.trim();
-  if(!gari) return alert('গাড়ির নাম দিন');
+  const prokar = document.getElementById('prokar').value;
+  const baNo = document.getElementById('gari').value.trim();
+  if(!prokar) return alert('গাড়ির প্রকার বাছো');
+  if(!baNo) return alert('বিএ নং দাও');
+  const gari = prokar + ' ' + baNo;
   currentGari = gari;
   const link = "https://mtplatoon4bir.xyz/km.html?gari=" + encodeURIComponent(gari);
   document.getElementById('gName').textContent = gari;
@@ -89,7 +107,6 @@ function saveJPG(){
     a.click();
   };
   qr.onerror = function(){
-    // যদি QR লোড না হয়, তাইলে সরাসরি QR টাই ডাউনলোড হবে
     const a = document.createElement('a');
     a.download = currentGari + '-QR.jpg';
     a.href = img.src;
