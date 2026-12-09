@@ -24,8 +24,6 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
 .km{font-size:22px;font-weight:900;color:#16a34a;white-space:nowrap}
 .del{border:none;background:#fee2e2;color:#dc2626;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700}
 .empty{text-align:center;color:#aaa;padding:30px}
-
-/* ★ প্রিন্ট - দৈনিক কিলোমিটার আপডেট ★ */
 #printArea{display:none}
 @media print{
   body{margin:0 !important;padding:0 !important;background:#fff !important}
@@ -63,8 +61,6 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
 <div id="dateLabel" style="max-width:520px;margin:0 auto 8px;color:#a3e635;font-weight:900"></div>
 <div class="list" id="list"><p class="empty">Loading...</p></div>
 </div>
-
-<!-- ★ প্রিন্ট এর পেজ ★ -->
 <div id="printArea">
   <h2>দৈনিক কিলোমিটার আপডেট</h2>
   <h3>এমটি প্লাটুন ৪ বীর</h3>
@@ -79,7 +75,6 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
     <div>এমটি জেসিও<br><br><br>_____________</div>
   </div>
 </div>
-
 <script>
 const enToBnMap = {a:'অ',b:'ব',c:'ক',d:'দ',e:'এ',f:'ফ',g:'গ',h:'হ',i:'ই',j:'জ',k:'ক',l:'ল',m:'ম',n:'ন',o:'ও',p:'প',q:'ক',r:'র',s:'স',t:'ত',u:'উ',v:'ভ',w:'ও',x:'ক্স',y:'ই',z:'জ'};
 function enToBn(s){
@@ -95,8 +90,16 @@ function getDateStr(ts){
   const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
   return `${y}-${m}-${day}`;
 }
+// ★ পুরান ডাবল ডাটা থাকলে ১টা করে দেখাবে - একই তারিখ + একই গাড়ি = শেষেরটা ★
+function dedupe(data){
+  const map = {};
+  data.forEach(x => {
+    const key = (x.dateStr || getDateStr(x.createdAt)) + '|' + (x.gari||'');
+    if(!map[key] || x.createdAt > map[key].createdAt) map[key] = x;
+  });
+  return Object.values(map).sort((a,b)=>b.createdAt - a.createdAt);
+}
 </script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, query, orderBy, getDocs, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -111,7 +114,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 let allData = [];
-let currentFilterDate = '';
+let currentFilterDate = getDateStr(Date.now()); // ★ শুরুতে আজকের তারিখই থাকবে ★
 window.loadKm = async function(){
   const list = document.getElementById('list');
   list.innerHTML = '<p class="empty">Loading...</p>';
@@ -119,10 +122,8 @@ window.loadKm = async function(){
   const snap = await getDocs(q);
   allData = [];
   snap.forEach(d => allData.push({id: d.id, ...d.data()}));
-  if(!currentFilterDate){
-    const today = getDateStr(Date.now());
-    document.getElementById('dateFilter').value = today;
-  }
+  allData = dedupe(allData); // ★ ডাবল থাকলে ১টা করো ★
+  document.getElementById('dateFilter').value = currentFilterDate;
   applyDateFilter();
 }
 function renderKm(data){
@@ -140,7 +141,7 @@ function renderKm(data){
 function applyDateFilter(){
   let data = [...allData];
   if(currentFilterDate){
-    data = data.filter(x => getDateStr(x.createdAt) === currentFilterDate);
+    data = data.filter(x => (x.dateStr || getDateStr(x.createdAt)) === currentFilterDate);
     document.getElementById('dateLabel').textContent = '📅 Date: ' + currentFilterDate;
   } else {
     document.getElementById('dateLabel').textContent = '📅 All Date';
@@ -165,7 +166,7 @@ window.filterKm = function(){
     const full = (x.gari+' '+x.driver).toLowerCase();
     const fullEn = bnToEn(x.gari+' '+x.driver);
     const okSearch = full.includes(s) || full.includes(sBn) || fullEn.includes(s);
-    const okDate = !currentFilterDate || getDateStr(x.createdAt) === currentFilterDate;
+    const okDate = !currentFilterDate || (x.dateStr || getDateStr(x.createdAt)) === currentFilterDate;
     return okSearch && okDate;
   });
   renderKm(f);
@@ -177,7 +178,7 @@ window.delKm = async function(id){
 }
 window.doPrint = function(){
   let data = [...allData];
-  if(currentFilterDate) data = data.filter(x => getDateStr(x.createdAt) === currentFilterDate);
+  if(currentFilterDate) data = data.filter(x => (x.dateStr || getDateStr(x.createdAt)) === currentFilterDate);
   if(!data.length) return alert('No KM');
   document.getElementById('printDate').textContent = currentFilterDate || 'All Date';
   document.getElementById('printBody').innerHTML = data.map((x,i)=>`
@@ -186,7 +187,7 @@ window.doPrint = function(){
   window.print();
 }
 const q2 = query(collection(db, "km_entries"), orderBy("createdAt", "desc"));
-onSnapshot(q2, (snap)=>{ allData=[]; snap.forEach(d=>allData.push({id:d.id,...d.data()})); applyDateFilter(); });
+onSnapshot(q2, (snap)=>{ allData=[]; snap.forEach(d=>allData.push({id:d.id,...d.data()})); allData = dedupe(allData); applyDateFilter(); });
 loadKm();
 </script>
 </body>
