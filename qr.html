@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barcode Making- MT Platoon</title>
+<title>QR বানাও - MT Platoon</title>
 <style>
 *{box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
 body{margin:0;background:#f1f5f9;padding:16px}
@@ -11,23 +11,30 @@ body{margin:0;background:#f1f5f9;padding:16px}
 h2{text-align:center;margin:0}
 input{width:100%;padding:13px;border:2px solid #ddd;border-radius:12px;font-size:17px;margin:8px 0;outline:none}
 button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;margin-top:6px}
-.print-box{border:2px dashed #111;border-radius:16px;padding:18px;text-align:center;margin-top:16px;display:none}
+.btn-row{display:flex;gap:8px;margin-top:8px}
+.btn-row button{flex:1}
+.btn-print{background:#111}
+.btn-save{background:#16a34a}
+.print-box{border:2px dashed #111;border-radius:16px;padding:18px;text-align:center;margin-top:16px;display:none;background:#fff}
 .print-box img{width:220px;height:220px}
 @media print{ body *{visibility:hidden} .print-box, .print-box *{visibility:visible} .print-box{position:absolute;top:0;left:0;right:0;border:none} button{display:none} }
 </style>
 </head>
 <body>
 <div class="card">
-<h2>Barcode Making</h2>
-<p style="text-align:center;color:#666;font-size:13px"></p>
-<input id="gari" placeholder="গাড়ির প্রকার + বিএ নং>
-<button onclick="makeQR()">Barcode Making</button>
+<h2>📷 গাড়ির QR বানাও</h2>
+<p style="text-align:center;color:#666;font-size:13px">English লিখলেও Bangla হয়ে যাবে</p>
+<input id="gari" placeholder="গাড়ির নাম + নম্বর - যেমন: pickup 1234">
+<button onclick="makeQR()">QR বানাও</button>
 <div class="print-box" id="box">
 <h2 id="gName" style="font-size:24px"></h2>
-<img id="qrImg">
-<p style="font-size:13px">দয়া করে স্ক্যান করুন</p>
+<img id="qrImg" crossorigin="anonymous">
+<p style="font-size:13px">📷 স্ক্যান করে Km আপডেট দাও</p>
 <p style="font-size:11px;color:#888">MT Platoon - 4 BIR</p>
-<button onclick="window.print()">🖨️</button>
+<div class="btn-row">
+  <button class="btn-print" onclick="window.print()">🖨️ প্রিন্ট</button>
+  <button class="btn-save" onclick="saveJPG()">💾 JPG Save</button>
+</div>
 </div>
 </div>
 <script>
@@ -43,13 +50,52 @@ function enToBn(s){
 document.getElementById('gari').addEventListener('input', function(){
   if(/[a-zA-Z]/.test(this.value)){ this.value = enToBn(this.value); }
 });
+let currentGari = '';
 function makeQR(){
   const gari = document.getElementById('gari').value.trim();
-  if(!gari) return alert('গাড়ির নাম');
+  if(!gari) return alert('গাড়ির নাম দাও');
+  currentGari = gari;
   const link = "https://mtplatoon4bir.xyz/km.html?gari=" + encodeURIComponent(gari);
   document.getElementById('gName').textContent = gari;
-  document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(link);
+  document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=" + encodeURIComponent(link);
   document.getElementById('box').style.display = 'block';
+}
+// ★ JPG Save - গাড়ির নাম সহ QR JPG হবে ★
+function saveJPG(){
+  const img = document.getElementById('qrImg');
+  if(!img.src) return alert('আগে QR বানাও');
+  const canvas = document.createElement('canvas');
+  canvas.width = 600;
+  canvas.height = 700;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,600,700);
+  ctx.fillStyle = '#000';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 32px Hind Siliguri, sans-serif';
+  ctx.fillText(currentGari, 300, 50);
+  ctx.font = '20px Hind Siliguri, sans-serif';
+  ctx.fillText('স্ক্যান করে Km আপডেট দাও', 300, 85);
+  const qr = new Image();
+  qr.crossOrigin = 'anonymous';
+  qr.onload = function(){
+    ctx.drawImage(qr, 50, 110, 500, 500);
+    ctx.font = '18px Hind Siliguri, sans-serif';
+    ctx.fillStyle = '#666';
+    ctx.fillText('MT Platoon - 4 BIR', 300, 650);
+    const a = document.createElement('a');
+    a.download = currentGari + '-QR.jpg';
+    a.href = canvas.toDataURL('image/jpeg', 0.95);
+    a.click();
+  };
+  qr.onerror = function(){
+    // যদি QR লোড না হয়, তাইলে সরাসরি QR টাই ডাউনলোড হবে
+    const a = document.createElement('a');
+    a.download = currentGari + '-QR.jpg';
+    a.href = img.src;
+    a.click();
+  };
+  qr.src = img.src;
 }
 </script>
 </body>
