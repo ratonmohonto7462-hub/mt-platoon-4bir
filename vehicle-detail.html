@@ -13,17 +13,10 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .back{font-size:30px;cursor:pointer;color:#a3e635;width:32px}
 .bell{font-size:30px;cursor:pointer;color:#a3e635;position:relative;width:38px;text-align:center}
 .bell span{position:absolute;top:-4px;right:0;background:#ff4d4d;color:#fff;font-size:12px;min-width:20px;height:20px;padding:0 4px;border-radius:20px;display:flex;align-items:center;justify-content:center}
-/* মাস বক্স - ঠিক করা */
 .monthBox{margin:12px;background:#3a4a22;border:1px solid #a3e635;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .monthLeft{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;color:#fff;white-space:nowrap}
 .monthLeft input[type=month]{background:#fff;border:none;border-radius:8px;padding:8px;font-size:14px;max-width:150px}
 .printBtn{background:#fff;color:#000;border:none;padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap}
-/* Stats - মোট গাড়ি বাদ, শুধু ২টা */
-.stats{display:flex;gap:10px;padding:0 12px}
-.stat{flex:1;background:#3a4a22;border:1px solid #a3e635;border-radius:14px;padding:14px 6px;text-align:center}
-.stat .icon{font-size:26px}
-.stat .lbl{font-size:16px;color:#fff;font-weight:900;margin-top:4px}
-.stat .num{font-size:36px;font-weight:900;line-height:1.2;color:#fff}
 .search{margin:12px;background:#1a1a1a;border:1px solid #444;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center}
 .search input{border:none;outline:none;width:100%;font-size:16px;background:transparent;color:#fff}
 .search input::placeholder{color:#bbb}
@@ -43,8 +36,10 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .row span{color:#fff}
 .prad-num{font-size:17px;font-weight:900;word-break:break-all;color:#fff;display:block;margin-top:4px}
 .copy{border:none;background:#fff;color:#000;padding:7px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:900;margin-top:6px}
+/* মোট দিন - হলুদ */
 .motDin{background:#ffd83d !important;color:#000 !important;padding:8px 12px;border-radius:8px;font-weight:900;display:inline-block;font-size:16px}
-.motDin *{color:#000 !important}
+/* মোট দিনের নিচের লাইন - লাল */
+.redBox{background:#ff3b30 !important;color:#fff !important;padding:8px 12px;border-radius:8px;font-weight:900;display:inline-block;font-size:16px;margin-top:6px}
 .notif{background:#fff8d6;color:#000;margin:12px;padding:12px;border-radius:12px;display:none;line-height:1.6;font-weight:600}
 .addBtn{display:block;margin:18px 12px 0;width:calc(100% - 24px);background:#000;color:#a3e635;border:1px solid #a3e635;padding:16px;border-radius:12px;font-size:20px;font-weight:900;cursor:pointer}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #222;display:flex;z-index:20}
@@ -62,7 +57,7 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .printHead{display:none;text-align:center;margin-bottom:12px;color:#000}
 @media print{
   body{background:#fff !important;color:#000;padding-bottom:0}
-  .header,.search,.tabs,.addBtn,.bottomNav,.monthBox,.delRow,.copy,.bell,.notif,.modal,.stats{display:none!important}
+  .header,.search,.tabs,.addBtn,.bottomNav,.monthBox,.delRow,.copy,.bell,.notif,.modal{display:none!important}
   .printHead{display:block!important}
   .card{background:#fff !important;color:#000;border:1px solid #000}
   .card-title,.row,.prad-num,.row span{color:#000 !important}
@@ -82,11 +77,7 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
   </div>
 </div>
 
-<!-- মোট গাড়ি বাদ, শুধু এই ২টা -->
-<div class="stats">
-  <div class="stat"><div class="icon">✅</div><div class="lbl">সক্রিয়</div><div class="num" id="statActive">০ টি</div></div>
-  <div class="stat"><div class="icon">🔧</div><div class="lbl">রক্ষণাবেক্ষণ</div><div class="num" id="statMaint">০ টি</div></div>
-</div>
+<!-- সক্রিয় / রক্ষণাবেক্ষণ বাদ দেওয়া হইছে -->
 
 <div class="search">🔍 <input id="searchBox" placeholder="প্রাধিকার নং / গাড়ি / ব্যবহারকারী দিয়ে খুঁজুন..." oninput="render()"></div>
 <div id="notifBox" class="notif"></div>
@@ -124,7 +115,7 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 <script>
 const bnDigit={'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
 function toBnNum(s){return String(s||'').replace(/[0-9]/g,d=>bnDigit[d]);}
-const wordMap={'motorcycle':'মোটরসাইকেল','jeep':'জীপ','micro':'মাইক্রো','pickup':'পিকআপ','3 ton':'৩ টন','non ac bus':'নন এসি বাস','ac bus':'এসি বাস','bus':'বাস','sena sodor':'সেনা সদর','sena sador':'সেনা সদর'};
+const wordMap={'motorcycle':'মোটরসাইকেল','jeep':'জীপ','micro':'মাইক্রো','pickup':'পিকআপ','3 ton':'৩ টন','non ac bus':'নন এসি বাস','ac bus':'এসি বাস','bus':'বাস','sena sodor':'সেনা সদর'};
 function toBnText(s){if(!s)return '';let low=s.toLowerCase().trim();if(wordMap[low])return wordMap[low];let out=s;Object.keys(wordMap).sort((a,b)=>b.length-a.length).forEach(k=>{out=out.replace(new RegExp(k,'gi'),wordMap[k]);});return toBnNum(out);}
 function toBnDate(dStr){if(!dStr)return '';let d=new Date(dStr);return toBnNum(d.getDate())+'/'+toBnNum(d.getMonth()+1)+'/'+toBnNum(d.getFullYear());}
 function daysBetween(a,b){return Math.ceil((new Date(b)-new Date(a))/(1000*60*60*24));}
@@ -139,14 +130,13 @@ function render(){
   let q=document.getElementById('searchBox').value.toLowerCase();
   let monthVal=document.getElementById('monthFilter').value;
   let list=document.getElementById('list');list.innerHTML='';
-  let notifs=[];let active=0,maint=0;
+  let notifs=[];
   if(monthVal){let y=monthVal.split('-')[0],m=parseInt(monthVal.split('-')[1])-1;document.getElementById('monthLabel').innerText=bnMonth[m]+' '+toBnNum(y);document.getElementById('printMonth').innerText=bnMonth[m]+' '+toBnNum(y);}
   data.forEach((it,idx)=>{
     let st=getStatus(it);
     if(st.key==='opekkhay'&&st.diff<=3)notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে '+it.kothay+' যাবে');
     if(st.key==='choloman'&&st.diff<=2)notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে ফেরত আসবে');
     if(monthVal&&it.jabe&&!it.jabe.startsWith(monthVal))return;
-    if(st.key==='choloman'||st.key==='opekkhay')active++;else maint++;
     if(filter!=='all'&&filter!==st.key)return;
     let searchText=(it.gari+it.num+it.pradhikar+it.kothay+it.driver).toLowerCase();
     if(q&&!searchText.includes(q)&&!searchText.includes(toBnNum(q)))return;
@@ -157,12 +147,11 @@ function render(){
     <div class="row">👤 <span>গাড়ি ব্যবহারকারী:</span> ${it.kothay}</div>
     <div class="row">📅 <span>গাড়ি যাবে:</span> ${toBnDate(it.jabe)}</div>
     <div class="row">🔄 <span>ফেরত:</span> ${toBnDate(it.ferot)}</div>
-    <div class="row"><span class="motDin">⏱️ মোট দিন: ${toBnNum(motDin)} দিন</span> &nbsp; ${st.text}</div>
+    <div class="row"><span class="motDin">⏱️ মোট দিন: ${toBnNum(motDin)} দিন</span></div>
+    <div class="row"><span class="redBox">🔴 ${st.text}</span></div>
     <div class="row">👨‍✈️ <span>ড্রাইভার:</span> ${it.driver}</div>
     <div class="delRow"><button class="del" onclick="delItem(${idx})">🗑️ ডিলিট</button></div></div>`;
   });
-  document.getElementById('statActive').innerText=toBnNum(active)+' টি';
-  document.getElementById('statMaint').innerText=toBnNum(maint)+' টি';
   if(list.innerHTML==='')list.innerHTML='<p style="text-align:center;color:#bbb;padding:12px">এই মাসে কোনো গাড়ি পাওয়া যায়নি</p>';
   document.getElementById('bellCount').innerText=toBnNum(notifs.length);window._notifs=notifs;
 }
