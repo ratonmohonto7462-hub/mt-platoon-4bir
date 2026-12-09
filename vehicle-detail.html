@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>গাড়ির বিস্তারিত</title>
+<title>সংযুক্ত যানবাহনের নামীয় তালিকা</title>
 <style>
 *{box-sizing:border-box;font-family:'Hind Siliguri',Arial,sans-serif}
 body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .army-wrap{min-height:100vh;background:#0a0a0a}
 .header{background:#000;padding:16px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.header h2{margin:0;font-size:30px;flex:1;text-align:center;color:#fff;font-weight:900}
+.header h2{margin:0;font-size:22px;flex:1;text-align:center;color:#fff;font-weight:900;line-height:1.3}
 .back{font-size:30px;cursor:pointer;color:#a3e635;width:32px}
 .bell{font-size:30px;cursor:pointer;color:#a3e635;position:relative;width:38px;text-align:center}
 .bell span{position:absolute;top:-4px;right:0;background:#ff4d4d;color:#fff;font-size:12px;min-width:20px;height:20px;padding:0 4px;border-radius:20px;display:flex;align-items:center;justify-content:center}
@@ -61,8 +61,8 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
   body{background:#fff !important;color:#000 !important;padding-bottom:0}
   .header,.search,.tabs,.addBtn,.bottomNav,.monthBox,.delRow,.copy,.bell,.notif,.modal,#list,.listTitle{display:none!important}
   .printHead{display:block!important;text-align:center;margin-bottom:6px}
-  .printHead h2{font-size:17px;margin:0;color:#000}
-  .printHead p{margin:2px 0;font-size:11px;color:#000}
+  .printHead h2{font-size:20px;margin:0;color:#000}
+  .printHead p{margin:2px 0;font-size:13px;color:#000;font-weight:700}
   #printTable{display:block!important;width:100%}
   #printTable table{width:100%;border-collapse:collapse;font-size:9px;color:#000;table-layout:auto}
   #printTable th{border:1px solid #000;background:#eee;padding:4px 2px;text-align:center;font-weight:900;white-space:nowrap;font-size:9px}
@@ -74,10 +74,11 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 </head>
 <body>
 <div class="army-wrap">
-<div class="printHead"><h2>গাড়ির বিস্তারিত - মাসের রিপোর্ট</h2><p id="printMonth"></p><p id="printCount"></p></div>
+<!-- প্রিন্ট হেডার -->
+<div class="printHead"><h2>সংযুক্ত যানবাহনের নামীয় তালিকা</h2><p>এমটি প্লাটুন ৪ বীর</p><p id="printCount"></p></div>
 <div id="printTable"></div>
 
-<div class="header"><div class="back" onclick="history.back()">‹</div><h2>গাড়ির বিস্তারিত</h2><div class="bell" onclick="showNotif()">🔔<span id="bellCount">০</span></div></div>
+<div class="header"><div class="back" onclick="history.back()">‹</div><h2>সংযুক্ত যানবাহনের<br>নামীয় তালিকা</h2><div class="bell" onclick="showNotif()">🔔<span id="bellCount">০</span></div></div>
 <div class="monthBox">
   <div class="monthLeft">📅 <span id="monthLabel">ডিসেম্বর ২০২৬</span></div>
   <div style="display:flex;gap:6px;align-items:center">
@@ -85,7 +86,7 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
     <button class="printBtn" onclick="doPrint()">🖨️ Print</button>
   </div>
 </div>
-<div class="search">🔍 <input id="searchBox" placeholder="প্রাধিকার নং / গাড়ি / ব্যবহারকারী দিয়ে খুঁজুন..." oninput="render()"></div>
+<div class="search">🔍 <input id="searchBox" placeholder="প্রাধিকার নং / গাড়ি / ব্যবহারকারী ইউনিট দিয়ে খুঁজুন..." oninput="render()"></div>
 <div id="notifBox" class="notif"></div>
 <div class="tabs">
   <button class="tab active" onclick="setFilter('all',this)">সব</button>
@@ -107,8 +108,8 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
   <select id="fGari"><option>১ X মোটরসাইকেল</option><option>১ X জীপ</option><option>১ X মাইক্রো</option><option>১ X পিকআপ</option><option>১ X ৩ টন</option><option>১ X নন এসি বাস</option><option>১ X এসি বাস</option></select>
   <input id="fNum" placeholder="গাড়ির নম্বর">
   <input id="fPradhikar" placeholder="প্রাধিকার নং - নিজে ডট দিয়ে লিখুন">
-  <input id="fKothay" placeholder="গাড়ি ব্যবহারকারী">
-  <label>গাড়ি যাওয়ার তারিখ</label><input type="date" id="fJabe">
+  <input id="fKothay" placeholder="ব্যবহারকারী ইউনিট">
+  <label>গমন তারিখ</label><input type="date" id="fJabe">
   <label>ফেরত আসার তারিখ</label><input type="date" id="fFerot">
   <input id="fDriver" placeholder="ড্রাইভারের নাম">
   <button class="save" onclick="saveData()">সেভ করুন</button>
@@ -135,7 +136,7 @@ function render(){
   let monthVal=document.getElementById('monthFilter').value;
   let list=document.getElementById('list');list.innerHTML='';
   let notifs=[];let printRows='';let printCount=0;
-  if(monthVal){let y=monthVal.split('-')[0],m=parseInt(monthVal.split('-')[1])-1;document.getElementById('monthLabel').innerText=bnMonth[m]+' '+toBnNum(y);document.getElementById('printMonth').innerText=bnMonth[m]+' '+toBnNum(y);}
+  if(monthVal){let y=monthVal.split('-')[0],m=parseInt(monthVal.split('-')[1])-1;document.getElementById('monthLabel').innerText=bnMonth[m]+' '+toBnNum(y);}
   data.forEach((it,idx)=>{
     let st=getStatus(it);
     if(st.key==='opekkhay'&&st.diff<=3)notifs.push(it.gari+' - আর '+toBnNum(st.diff)+' দিন পরে '+it.kothay+' যাবে');
@@ -146,12 +147,12 @@ function render(){
     if(q&&!searchText.includes(q)&&!searchText.includes(toBnNum(q)))return;
     let motDin=daysBetween(it.jabe,it.ferot)+1;
     printCount++;
-    printRows+=`<tr><td>${toBnNum(printCount)}</td><td class="left">${it.gari} - ${toBnNum(it.num)}</td><td class="left">${toBnNum(it.pradhikar)}</td><td class="left">${it.kothay}</td><td>${toBnDate(it.jabe)}</td><td>${toBnDate(it.ferot)}</td><td>${toBnNum(motDin)} দিন - ${st.text}</td><td class="left">${it.driver}</td><td>${st.label}</td></tr>`;
+    printRows+=`<tr><td>${toBnNum(printCount)}</td><td class="left">${it.gari} - ${toBnNum(it.num)}</td><td class="left">${toBnNum(it.pradhikar)}</td><td class="left">${it.kothay}</td><td>${toBnDate(it.jabe)}</td><td>${toBnDate(it.ferot)}</td><td>${toBnNum(motDin)} দিন</td><td class="left">${it.driver}</td><td>${st.label}</td></tr>`;
     list.innerHTML+=`<div class="card"><div class="card-top"><div class="card-title">🚚 ${it.gari}</div><span class="badge ${st.cls}">${st.label}</span></div>
     <div class="row">📋 <span>প্রাধিকার নং:</span><span class="prad-num">${toBnNum(it.pradhikar)}</span><button class="copy" onclick="navigator.clipboard.writeText('${it.pradhikar}')">📋 কপি</button></div>
     <div class="row">🚗 <span>গাড়ির নম্বর:</span> ${toBnNum(it.num)}</div>
-    <div class="row">👤 <span>গাড়ি ব্যবহারকারী:</span> ${it.kothay}</div>
-    <div class="row">📅 <span>গাড়ি যাবে:</span> ${toBnDate(it.jabe)}</div>
+    <div class="row">👤 <span>ব্যবহারকারী<br>ইউনিট:</span> ${it.kothay}</div>
+    <div class="row">📅 <span>গমন:</span> ${toBnDate(it.jabe)}</div>
     <div class="row">🔄 <span>ফেরত:</span> ${toBnDate(it.ferot)}</div>
     <div class="row"><span class="motDin">⏱️ মোট দিন: ${toBnNum(motDin)} দিন</span></div>
     <div class="row"><span class="redBox">🔴 ${st.text}</span></div>
@@ -159,7 +160,7 @@ function render(){
     <div class="delRow"><button class="del" onclick="delItem(${idx})">🗑️ ডিলিট</button></div></div>`;
   });
   document.getElementById('printCount').innerText='মোট: '+toBnNum(printCount)+' টি গাড়ি';
-  document.getElementById('printTable').innerHTML=`<table><thead><tr><th>ক্র</th><th>গাড়ি</th><th>প্রাধিকার নং</th><th>ব্যবহারকারী</th><th>গাড়ি যাবে</th><th>ফেরত</th><th>মোট দিন</th><th>ড্রাইভার</th><th>অবস্থা</th></tr></thead><tbody>${printRows||'<tr><td colspan="9">কোনো গাড়ি পাওয়া যায়নি</td></tr>'}</tbody></table><div class="printSign"><span>প্রস্তুতকারী: ___________</span><span>তারিখ: ___________</span><span>স্বাক্ষর: ___________</span></div>`;
+  document.getElementById('printTable').innerHTML=`<table><thead><tr><th>ক্র</th><th>গাড়ি</th><th>প্রাধিকার নং</th><th>ব্যবহারকারী<br>ইউনিট</th><th>গমন</th><th>ফেরত</th><th>মোট দিন</th><th>ড্রাইভার</th><th>অবস্থা</th></tr></thead><tbody>${printRows||'<tr><td colspan="9">কোনো গাড়ি পাওয়া যায়নি</td></tr>'}</tbody></table><div class="printSign"><span>প্রস্তুতকারী: ___________</span><span>তারিখ: ___________</span><span>স্বাক্ষর: ___________</span></div>`;
   if(list.innerHTML==='')list.innerHTML='<p style="text-align:center;color:#bbb;padding:12px">এই মাসে কোনো গাড়ি পাওয়া যায়নি</p>';
   document.getElementById('bellCount').innerText=toBnNum(notifs.length);window._notifs=notifs;
 }
@@ -169,7 +170,7 @@ function setFilter(f,el){filter=f;document.querySelectorAll('.tab').forEach(t=>t
 function openModal(){document.getElementById('modal').style.display='block';}
 function closeModal(){document.getElementById('modal').style.display='none';}
 function delItem(i){if(confirm('এইটা ডিলিট করবো?')){data.splice(i,1);localStorage.setItem('vehicleDetail',JSON.stringify(data));render();}}
-function saveData(){let gari=toBnText(document.getElementById('fGari').value);let num=toBnText(document.getElementById('fNum').value);let pradhikar=document.getElementById('fPradhikar').value.trim();let kothay=toBnText(document.getElementById('fKothay').value);let jabe=document.getElementById('fJabe').value;let ferot=document.getElementById('fFerot').value;let driver=toBnText(document.getElementById('fDriver').value);if(!pradhikar||!jabe){alert('প্রাধিকার নং আর গাড়ি যাওয়ার তারিখ দিতেই হবে');return;}data.unshift({gari,num,pradhikar,kothay,jabe,ferot,driver});localStorage.setItem('vehicleDetail',JSON.stringify(data));closeModal();render();alert('সেভ হয়ে গেছে!');}
+function saveData(){let gari=toBnText(document.getElementById('fGari').value);let num=toBnText(document.getElementById('fNum').value);let pradhikar=document.getElementById('fPradhikar').value.trim();let kothay=toBnText(document.getElementById('fKothay').value);let jabe=document.getElementById('fJabe').value;let ferot=document.getElementById('fFerot').value;let driver=toBnText(document.getElementById('fDriver').value);if(!pradhikar||!jabe){alert('প্রাধিকার নং আর গমন তারিখ দিতেই হবে');return;}data.unshift({gari,num,pradhikar,kothay,jabe,ferot,driver});localStorage.setItem('vehicleDetail',JSON.stringify(data));closeModal();render();alert('সেভ হয়ে গেছে!');}
 render();
 </script>
 </body>
