@@ -24,52 +24,59 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
 .km{font-size:22px;font-weight:900;color:#16a34a;white-space:nowrap}
 .del{border:none;background:#fee2e2;color:#dc2626;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700}
 .empty{text-align:center;color:#aaa;padding:30px}
-.date-head{max-width:520px;margin:14px auto 6px;background:#1e293b;padding:10px 12px;border-radius:10px;font-weight:900}
 
-/* ★ প্রিন্ট - সংযুক্তর মতো ★ */
+/* ★ প্রিন্ট - দৈনিক কিলোমিটার আপডেট ★ */
 #printArea{display:none}
 @media print{
+  body{margin:0 !important;padding:0 !important;background:#fff !important}
   body *{visibility:hidden}
   #printArea, #printArea *{visibility:visible}
-  #printArea{display:block;position:absolute;top:0;left:0;right:0;background:#fff;color:#000;padding:20px}
+  #printArea{display:block !important;position:absolute;top:0;left:0;right:0;width:100% !important;background:#fff;color:#000;padding:12px}
   .no-print{display:none !important}
 }
-#printArea{color:#000;background:#fff}
-#printArea h2,#printArea h3{text-align:center;margin:4px 0}
-#printArea table{width:100%;border-collapse:collapse;margin-top:14px}
-#printArea th,#printArea td{border:1px solid #000;padding:8px;font-size:14px;text-align:center}
-#printArea .sig{margin-top:50px;display:flex;justify-content:space-between}
+#printArea{color:#000;background:#fff;width:100%}
+#printArea h2{text-align:center;margin:2px 0;font-size:22px}
+#printArea h3{text-align:center;margin:2px 0;font-size:17px;font-weight:700}
+#printArea .p-date{text-align:center;margin:8px 0;font-size:15px}
+#printArea table{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+#printArea th,#printArea td{border:1px solid #000;padding:7px 4px;font-size:13px;text-align:center;word-break:break-word;overflow-wrap:break-word;white-space:normal;vertical-align:middle}
+#printArea th:nth-child(1){width:7%}
+#printArea th:nth-child(2){width:22%}
+#printArea th:nth-child(3){width:16%}
+#printArea th:nth-child(4){width:13%}
+#printArea th:nth-child(5){width:22%}
+#printArea th:nth-child(6){width:20%}
+#printArea .sig{margin-top:55px;display:flex;justify-content:space-between;font-size:14px;text-align:center}
+#printArea .sig div{flex:1}
 </style>
 </head>
 <body>
 <div class="no-print">
 <div class="top"><h2>🚛 KM Update List</h2><button onclick="loadKm()">🔄 Refresh</button></div>
-
 <div class="filters">
   <input type="date" id="dateFilter">
   <button onclick="filterByDate()">তারিখ দেখো</button>
   <button onclick="showAll()" style="background:#e2e8f0;color:#111">সব দেখো</button>
   <button onclick="doPrint()" style="background:#16a34a">🖨️ প্রিন্ট</button>
 </div>
-
 <div class="search"><input id="search" oninput="filterKm()" placeholder="🔍 English / Bangla দিয়ে খুঁজো..."></div>
 <div id="dateLabel" style="max-width:520px;margin:0 auto 8px;color:#a3e635;font-weight:900"></div>
 <div class="list" id="list"><p class="empty">লোড হচ্ছে...</p></div>
 </div>
 
-<!-- ★ প্রিন্ট এর পেজ - সংযুক্তর মতো ★ -->
+<!-- ★ প্রিন্ট এর পেজ ★ -->
 <div id="printArea">
-  <h3>এমটি প্লাটুন - ৪ বীর</h3>
-  <h2>ফেরত Km সংযুক্ত</h2>
-  <p style="text-align:center">তারিখ: <b id="printDate"></b></p>
+  <h2>দৈনিক কিলোমিটার আপডেট</h2>
+  <h3>এমটি প্লাটুন ৪ বীর</h3>
+  <p class="p-date">তারিখ: <b id="printDate"></b></p>
   <table>
-    <thead><tr><th>ক্রমিক</th><th>গাড়ির নাম</th><th>ড্রাইভারের নাম</th><th>ফেরত Km</th><th>সময়</th></tr></thead>
+    <thead><tr><th>ক্রমিক</th><th>গাড়ির প্রকার বা নং</th><th>চালক</th><th>বর্তমান KM</th><th>তারিখ ও সময়</th><th>মন্তব্য</th></tr></thead>
     <tbody id="printBody"></tbody>
   </table>
   <div class="sig">
-    <div>প্রস্তুতকারী<br><br>_____________</div>
-    <div>এমটি হাবিলদার<br><br>_____________</div>
-    <div>অফিসার ইনচার্জ<br><br>_____________</div>
+    <div>প্রস্তুতকারী<br><br><br>_____________</div>
+    <div>এমটি হাবিলদার<br><br><br>_____________</div>
+    <div>অফিসার ইনচার্জ<br><br><br>_____________</div>
   </div>
 </div>
 
@@ -105,7 +112,6 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 let allData = [];
 let currentFilterDate = '';
-
 window.loadKm = async function(){
   const list = document.getElementById('list');
   list.innerHTML = '<p class="empty">লোড হচ্ছে...</p>';
@@ -113,7 +119,6 @@ window.loadKm = async function(){
   const snap = await getDocs(q);
   allData = [];
   snap.forEach(d => allData.push({id: d.id, ...d.data()}));
-  // আজকের তারিখ অটো বসা
   if(!currentFilterDate){
     const today = getDateStr(Date.now());
     document.getElementById('dateFilter').value = today;
@@ -176,7 +181,7 @@ window.doPrint = function(){
   if(!data.length) return alert('প্রিন্ট করার মতো Km নাই');
   document.getElementById('printDate').textContent = currentFilterDate || 'সব তারিখ';
   document.getElementById('printBody').innerHTML = data.map((x,i)=>`
-    <tr><td>${i+1}</td><td>${x.gari||''}</td><td>${x.driver||''}</td><td>${x.km} Km</td><td>${x.time||''}</td></tr>
+    <tr><td>${i+1}</td><td>${x.gari||''}</td><td>${x.driver||''}</td><td>${x.km} Km</td><td>${x.time||''}</td><td></td></tr>
   `).join('');
   window.print();
 }
