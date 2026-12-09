@@ -25,13 +25,25 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
 </head>
 <body>
 <div class="top"><h2>🚛 ফেরত Km লিস্ট</h2><button onclick="loadKm()">🔄 রিফ্রেশ</button></div>
-<div class="search"><input id="search" oninput="filterKm()" placeholder="🔍 গাড়ি বা ড্রাইভারের নাম দিয়ে খুঁজো..."></div>
+<div class="search"><input id="search" oninput="filterKm()" placeholder="🔍 English / Bangla যেকোনোটা দিয়ে খুঁজো..."></div>
 <div class="list" id="list"><p class="empty">লোড হচ্ছে...</p></div>
+
+<script>
+// ★ English -> Bangla + Bangla -> English Search এর জন্য ★
+const enToBnMap = {a:'অ',b:'ব',c:'ক',d:'দ',e:'এ',f:'ফ',g:'গ',h:'হ',i:'ই',j:'জ',k:'ক',l:'ল',m:'ম',n:'ন',o:'ও',p:'প',q:'ক',r:'র',s:'স',t:'ত',u:'উ',v:'ভ',w:'ও',x:'ক্স',y:'ই',z:'জ'};
+function enToBn(s){
+  s=String(s||'').toLowerCase();
+  const two={kh:'খ',ch:'চ',th:'থ',dh:'ধ',ph:'ফ',bh:'ভ',sh:'শ',ng:'ং'};
+  Object.keys(two).forEach(k=>{ s=s.split(k).join(two[k]); });
+  return s.split('').map(c=>enToBnMap[c]||c).join('');
+}
+const bnMap={'অ':'a','আ':'a','ই':'i','ঈ':'i','উ':'u','ঊ':'u','ঋ':'ri','এ':'e','ঐ':'oi','ও':'o','ঔ':'ou','ক':'k','খ':'kh','গ':'g','ঘ':'gh','ঙ':'ng','চ':'ch','ছ':'ch','জ':'j','ঝ':'jh','ঞ':'n','ট':'t','ঠ':'th','ড':'d','ঢ':'dh','ণ':'n','ত':'t','থ':'th','দ':'d','ধ':'dh','ন':'n','প':'p','ফ':'f','ব':'b','ভ':'bh','ম':'m','য':'y','র':'r','ল':'l','শ':'sh','ষ':'sh','স':'s','হ':'h','ড়':'r','ঢ়':'rh','য়':'y'};
+function bnToEn(s){ return String(s||'').split('').map(c=>bnMap[c]||c).join('').toLowerCase(); }
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, query, orderBy, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// ★ একই admin-clk - Amenity এরটা কপি করে বসা ★
+import { getFirestore, collection, query, orderBy, getDocs, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "TUMAR_APIKEY_EKHANE",
   authDomain: "admin-clk.firebaseapp.com",
@@ -67,8 +79,15 @@ function renderKm(data){
   `).join('');
 }
 window.filterKm = function(){
-  const s = document.getElementById('search').value.toLowerCase();
-  const f = allData.filter(x => (x.gari+' '+x.driver).toLowerCase().includes(s));
+  const raw = document.getElementById('search').value.trim();
+  const s = raw.toLowerCase();
+  const sBn = enToBn(s);
+  const sEn = bnToEn(raw);
+  const f = allData.filter(x => {
+    const full = (x.gari+' '+x.driver).toLowerCase();
+    const fullEn = bnToEn(x.gari+' '+x.driver);
+    return full.includes(s) || full.includes(sBn) || fullEn.includes(s) || full.includes(sEn);
+  });
   renderKm(f);
 }
 window.delKm = async function(id){
@@ -76,6 +95,8 @@ window.delKm = async function(id){
   await deleteDoc(doc(db, "km_entries", id));
   loadKm();
 }
+const q2 = query(collection(db, "km_entries"), orderBy("createdAt", "desc"));
+onSnapshot(q2, (snap)=>{ allData=[]; snap.forEach(d=>allData.push({id:d.id,...d.data()})); renderKm(allData); });
 loadKm();
 </script>
 </body>
