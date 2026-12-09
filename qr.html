@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR বানাও - MT Platoon</title>
+<style>
+*{box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{margin:0;background:#f1f5f9;padding:16px}
+.card{max-width:480px;margin:20px auto;background:#fff;border-radius:18px;padding:20px}
+h2{text-align:center;margin:0}
+input{width:100%;padding:13px;border:2px solid #ddd;border-radius:12px;font-size:17px;margin:8px 0}
+button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;margin-top:6px}
+.print-box{border:2px dashed #111;border-radius:16px;padding:18px;text-align:center;margin-top:16px;display:none}
+.print-box img{width:220px;height:220px}
+@media print{ body *{visibility:hidden} .print-box, .print-box *{visibility:visible} .print-box{position:absolute;top:0;left:0;right:0;border:none} button{display:none} }
+</style>
+</head>
+<body>
+<div class="card">
+<h2>📷 গাড়ির QR বানাও</h2>
+<p style="text-align:center;color:#666;font-size:13px">এইটা শুধু তোর জন্য</p>
+<input id="gari" placeholder="গাড়ির নাম + নম্বর - যেমন: ১ X পিকআপ - 1234">
+<button onclick="makeQR()">QR বানাও</button>
+
+<div class="print-box" id="box">
+<h2 id="gName" style="font-size:24px"></h2>
+<img id="qrImg">
+<p style="font-size:13px">📷 স্ক্যান করে ফেরত Km দাও</p>
+<p style="font-size:11px;color:#888">MT Platoon - 4 BIR</p>
+<button onclick="window.print()">🖨️ প্রিন্ট করো</button>
+</div>
+</div>
+
+<script>
+function makeQR(){
+  const gari = document.getElementById('gari').value.trim();
+  if(!gari) return alert('গাড়ির নাম দাও');
+  // তোর ডোমেইন এখানে
+  const link = "https://mtplatoon4bir.xyz/km.html?gari=" + encodeURIComponent(gari);
+  document.getElementById('gName').textContent = gari;
+  document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(link);
+  document.getElementById('box').style.display = 'block';
+}
+</script>
+</body>
+</html>
