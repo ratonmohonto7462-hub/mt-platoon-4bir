@@ -11,8 +11,8 @@ body{margin:0;background:#0f172a;color:#fff;padding:16px}
 h2{margin:0 0 4px;text-align:center}
 .sub{text-align:center;color:#666;font-size:13px;margin-bottom:16px}
 label{font-weight:700;font-size:14px}
-input{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:18px;margin:6px 0 14px;outline:none}
-input:focus{border-color:#16a34a}
+input,select{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:18px;margin:6px 0 14px;outline:none;background:#fff}
+input:focus,select:focus{border-color:#16a34a}
 button{width:100%;padding:16px;background:#16a34a;color:#fff;border:none;border-radius:14px;font-size:19px;font-weight:900;cursor:pointer}
 button:disabled{background:#999}
 .msg{margin-top:12px;padding:12px;border-radius:10px;display:none;text-align:center;font-weight:700}
@@ -27,8 +27,19 @@ button:disabled{background:#999}
 <h2>⚔️কিলোমিটার লিখুন⚔️</h2>
 <p class="sub">পিওএল এনসিও - এমটি প্লাটুন</p>
 <div class="gari-box"><div style="font-size:13px;color:#666">গাড়ির প্রকার ও বিএ নং</div><b id="gariName">কিলোমিটার আপডেট হচ্ছে...</b></div>
-<label>চালকের পদবী ও নাম</label>
-<input id="driver" placeholder="যেমন: সৈনিক রতন">
+
+<label>চালকের পদবী</label>
+<select id="podobi">
+  <option value="">-- পদবী --</option>
+  <option value="সৈনিক">সৈনিক</option>
+  <option value="ল্যান্স কর্পোরাল">ল্যান্স কর্পোরাল</option>
+  <option value="কর্পোরাল">কর্পোরাল</option>
+  <option value="সার্জেন্ট">সার্জেন্ট</option>
+</select>
+
+<label>চালকের নাম (English লিখলেও Bangla হবে)</label>
+<input id="driver" placeholder="যেমন: রতন">
+
 <label>বর্তমান কিলোমিটার লিখুন</label>
 <input id="km" type="number" inputmode="numeric" placeholder="দয়া করে চেক করবেন">
 <button id="btn" onclick="saveKm()">✅ জমা দিন</button>
@@ -72,23 +83,26 @@ function getDateStr(ts){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
 window.saveKm = async function(){
-  const driver = document.getElementById('driver').value.trim();
+  const podobi = document.getElementById('podobi').value.trim();
+  const nameOnly = document.getElementById('driver').value.trim();
   const km = document.getElementById('km').value.trim();
-  if(!driver) return show('❌ ড্রাইভারের নাম দাও', false);
+  if(!podobi) return show('❌ পদবী বাছো', false);
+  if(!nameOnly) return show('❌ চালকের নাম দাও', false);
   if(!km) return show('❌ Km দাও', false);
+  // ★ পদবী + নাম মিলে একসাথে হবে ★
+  const driver = podobi + ' ' + nameOnly;
   const btn = document.getElementById('btn');
   btn.disabled = true; btn.textContent = 'জমা হচ্ছে...';
   try{
     const todayStr = getDateStr(Date.now());
     const now = Date.now();
-    // ★ একই তারিখে একই গাড়ি আগে দিছে কিনা চেক ★
     const q = query(collection(db, "km_entries"), where("gari", "==", gari), where("dateStr", "==", todayStr));
     const snap = await getDocs(q);
     if(!snap.empty){
-      // আগে আছে - তাইলে আগেরটাই আপডেট হবে
       const oldDoc = snap.docs[0];
       await updateDoc(doc(db, "km_entries", oldDoc.id), {
         driver: driver,
+        podobi: podobi,
         driver_en: driver,
         km: Number(km),
         type: "ফেরত",
@@ -98,10 +112,10 @@ window.saveKm = async function(){
       });
       show('✅ আপডেট হয়ে গেছে! '+driver+' - '+km+' Km', true);
     } else {
-      // আগে নাই - নতুন করে জমা হবে
       await addDoc(collection(db, "km_entries"), {
         gari: gari,
         driver: driver,
+        podobi: podobi,
         driver_en: driver,
         km: Number(km),
         type: "ফেরত",
@@ -111,6 +125,7 @@ window.saveKm = async function(){
       });
       show('✅ কিলোমিটার পিওএল এনসিও এর কাছে চলে গেছে! অনেক ধন্যবাদ '+driver, true);
     }
+    document.getElementById('podobi').value='';
     document.getElementById('driver').value='';
     document.getElementById('km').value='';
   }catch(e){ show('❌ Error: '+e.message, false); }
