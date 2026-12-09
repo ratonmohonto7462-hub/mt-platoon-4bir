@@ -27,19 +27,31 @@ button:disabled{background:#999}
 <h2>🚛 ফেরত Km জমা</h2>
 <p class="sub">MT Platoon - 4 BIR</p>
 <div class="gari-box"><div style="font-size:13px;color:#666">গাড়ি</div><b id="gariName">লোড হচ্ছে...</b></div>
-<label>ড্রাইভারের নাম</label>
-<input id="driver" placeholder="যেমন: সৈনিক রতন">
+<label>ড্রাইভারের নাম (English লিখলেও Bangla হবে)</label>
+<input id="driver" placeholder="যেমন: ratan / রতন">
 <label>ফেরত Km (মিটার দেখে লিখো)</label>
 <input id="km" type="number" inputmode="numeric" placeholder="যেমন: 45210">
 <button id="btn" onclick="saveKm()">OK ✅ জমা দাও</button>
 <div id="msg" class="msg"></div>
 </div>
 
+<script>
+// ★ English -> Bangla ★
+const enToBnMap = {a:'অ',b:'ব',c:'ক',d:'দ',e:'এ',f:'ফ',g:'গ',h:'হ',i:'ই',j:'জ',k:'ক',l:'ল',m:'ম',n:'ন',o:'ও',p:'প',q:'ক',r:'র',s:'স',t:'ত',u:'উ',v:'ভ',w:'ও',x:'ক্স',y:'ই',z:'জ'};
+function enToBn(s){
+  s=String(s||'').toLowerCase();
+  const two={kh:'খ',ch:'চ',th:'থ',dh:'ধ',ph:'ফ',bh:'ভ',sh:'শ',ng:'ং'};
+  Object.keys(two).forEach(k=>{ s=s.split(k).join(two[k]); });
+  return s.split('').map(c=>enToBnMap[c]||c).join('');
+}
+document.getElementById('driver').addEventListener('input', function(){
+  if(/[a-zA-Z]/.test(this.value)){ this.value = enToBn(this.value); }
+});
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// ★ তোর Amenity এর মতোই - admin-clk ★
 const firebaseConfig = {
   apiKey: "TUMAR_APIKEY_EKHANE",
   authDomain: "admin-clk.firebaseapp.com",
@@ -50,16 +62,13 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 const params = new URLSearchParams(location.search);
 const gari = params.get('gari') || 'অজানা গাড়ি';
 document.getElementById('gariName').textContent = decodeURIComponent(gari);
-
 function show(t, ok){
   const m = document.getElementById('msg');
   m.style.display='block'; m.className='msg '+(ok?'ok':'err'); m.textContent=t;
 }
-
 window.saveKm = async function(){
   const driver = document.getElementById('driver').value.trim();
   const km = document.getElementById('km').value.trim();
@@ -71,6 +80,7 @@ window.saveKm = async function(){
     await addDoc(collection(db, "km_entries"), {
       gari: gari,
       driver: driver,
+      driver_en: driver,
       km: Number(km),
       type: "ফেরত",
       time: new Date().toLocaleString('bn-BD'),
