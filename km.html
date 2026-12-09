@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফেরত Km - MT Platoon</title>
+<style>
+*{box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{margin:0;background:#0f172a;color:#fff;padding:16px}
+.card{max-width:420px;margin:20px auto;background:#fff;color:#111;border-radius:20px;padding:22px}
+h2{margin:0 0 4px;text-align:center}
+.sub{text-align:center;color:#666;font-size:13px;margin-bottom:16px}
+label{font-weight:700;font-size:14px}
+input{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:18px;margin:6px 0 14px;outline:none}
+input:focus{border-color:#16a34a}
+button{width:100%;padding:16px;background:#16a34a;color:#fff;border:none;border-radius:14px;font-size:19px;font-weight:900;cursor:pointer}
+button:disabled{background:#999}
+.msg{margin-top:12px;padding:12px;border-radius:10px;display:none;text-align:center;font-weight:700}
+.ok{background:#dcfce7;color:#166534}
+.err{background:#fee2e2;color:#991b1b}
+.gari-box{background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px;text-align:center;margin-bottom:14px}
+.gari-box b{font-size:22px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>🚛 ফেরত Km জমা</h2>
+<p class="sub">MT Platoon - 4 BIR</p>
+
+<div class="gari-box">
+<div style="font-size:13px;color:#666">গাড়ি</div>
+<b id="gariName">লোড হচ্ছে...</b>
+</div>
+
+<label>ড্রাইভারের নাম</label>
+<input id="driver" placeholder="যেমন: সৈনিক রতন">
+
+<label>ফেরত Km (মিটার দেখে লিখো)</label>
+<input id="km" type="number" inputmode="numeric" placeholder="যেমন: 45210">
+
+<button id="btn" onclick="saveKm()">OK ✅ জমা দাও</button>
+<div id="msg" class="msg"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ★ তোর mt-platoon-4bir এর Config এখানে বসা ★
+const firebaseConfig = {
+  apiKey: "TUMAR_APIKEY_EKHANE",
+  authDomain: "mt-platoon-4bir.firebaseapp.com",
+  projectId: "mt-platoon-4bir",
+  storageBucket: "mt-platoon-4bir.firebasestorage.app",
+  messagingSenderId: "TUMAR_SENDER_ID",
+  appId: "TUMAR_APP_ID"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// QR থেকে গাড়ির নাম নেওয়া
+const params = new URLSearchParams(location.search);
+const gari = params.get('gari') || 'অজানা গাড়ি';
+document.getElementById('gariName').textContent = decodeURIComponent(gari);
+
+function show(t, ok){
+  const m = document.getElementById('msg');
+  m.style.display='block'; m.className='msg '+(ok?'ok':'err'); m.textContent=t;
+}
+
+window.saveKm = async function(){
+  const driver = document.getElementById('driver').value.trim();
+  const km = document.getElementById('km').value.trim();
+  if(!driver) return show('❌ ড্রাইভারের নাম দাও', false);
+  if(!km) return show('❌ Km দাও', false);
+
+  const btn = document.getElementById('btn');
+  btn.disabled = true; btn.textContent = 'জমা হচ্ছে...';
+  try{
+    await addDoc(collection(db, "km_entries"), {
+      gari: gari,
+      driver: driver,
+      km: Number(km),
+      type: "ফেরত",
+      time: new Date().toLocaleString('bn-BD'),
+      createdAt: Date.now()
+    });
+    show('✅ জমা হয়ে গেছে! ধন্যবাদ '+driver, true);
+    document.getElementById('driver').value='';
+    document.getElementById('km').value='';
+  }catch(e){
+    show('❌ Error: '+e.message, false);
+  }
+  btn.disabled = false; btn.textContent = 'OK ✅ জমা দাও';
+}
+</script>
+</body>
+</html>
