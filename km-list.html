@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>কিলোমিটার আবডেট - MT CLK</title>
+<title>KM Update List - MT Platoon</title>
 <style>
 *{box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
 body{margin:0;background:#0f172a;color:#fff;padding:14px}
-.top{max-width:500px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.top{max-width:520px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
 .top h2{margin:0;font-size:20px}
 .top button{background:#a3e635;border:none;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
-.search{max-width:500px;margin:12px auto}
+.filters{max-width:520px;margin:12px auto;background:#fff;color:#111;border-radius:14px;padding:12px;display:flex;gap:8px;flex-wrap:wrap}
+.filters input,.filters select{flex:1;padding:11px;border:2px solid #ddd;border-radius:10px;font-size:15px;outline:none;min-width:140px}
+.filters button{padding:11px 14px;border:none;border-radius:10px;font-weight:900;cursor:pointer;background:#111;color:#fff}
+.search{max-width:520px;margin:0 auto 10px}
 .search input{width:100%;padding:13px;border-radius:12px;border:none;font-size:16px;outline:none}
-.list{max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.list{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .card{background:#fff;color:#111;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
 .icon{width:48px;height:48px;background:#dcfce7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
 .info{flex:1}
@@ -21,15 +24,56 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
 .km{font-size:22px;font-weight:900;color:#16a34a;white-space:nowrap}
 .del{border:none;background:#fee2e2;color:#dc2626;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700}
 .empty{text-align:center;color:#aaa;padding:30px}
+.date-head{max-width:520px;margin:14px auto 6px;background:#1e293b;padding:10px 12px;border-radius:10px;font-weight:900}
+
+/* ★ প্রিন্ট - সংযুক্তর মতো ★ */
+#printArea{display:none}
+@media print{
+  body *{visibility:hidden}
+  #printArea, #printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;top:0;left:0;right:0;background:#fff;color:#000;padding:20px}
+  .no-print{display:none !important}
+}
+#printArea{color:#000;background:#fff}
+#printArea h2,#printArea h3{text-align:center;margin:4px 0}
+#printArea table{width:100%;border-collapse:collapse;margin-top:14px}
+#printArea th,#printArea td{border:1px solid #000;padding:8px;font-size:14px;text-align:center}
+#printArea .sig{margin-top:50px;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
+<div class="no-print">
 <div class="top"><h2>🚛 KM Update List</h2><button onclick="loadKm()">🔄 Refresh</button></div>
-<div class="search"><input id="search" oninput="filterKm()" placeholder="🔍"></div>
-<div class="list" id="list"><p class="empty">Please Wait.......</p></div>
+
+<div class="filters">
+  <input type="date" id="dateFilter">
+  <button onclick="filterByDate()">তারিখ দেখো</button>
+  <button onclick="showAll()" style="background:#e2e8f0;color:#111">সব দেখো</button>
+  <button onclick="doPrint()" style="background:#16a34a">🖨️ প্রিন্ট</button>
+</div>
+
+<div class="search"><input id="search" oninput="filterKm()" placeholder="🔍 English / Bangla দিয়ে খুঁজো..."></div>
+<div id="dateLabel" style="max-width:520px;margin:0 auto 8px;color:#a3e635;font-weight:900"></div>
+<div class="list" id="list"><p class="empty">লোড হচ্ছে...</p></div>
+</div>
+
+<!-- ★ প্রিন্ট এর পেজ - সংযুক্তর মতো ★ -->
+<div id="printArea">
+  <h3>এমটি প্লাটুন - ৪ বীর</h3>
+  <h2>ফেরত Km সংযুক্ত</h2>
+  <p style="text-align:center">তারিখ: <b id="printDate"></b></p>
+  <table>
+    <thead><tr><th>ক্রমিক</th><th>গাড়ির নাম</th><th>ড্রাইভারের নাম</th><th>ফেরত Km</th><th>সময়</th></tr></thead>
+    <tbody id="printBody"></tbody>
+  </table>
+  <div class="sig">
+    <div>প্রস্তুতকারী<br><br>_____________</div>
+    <div>এমটি হাবিলদার<br><br>_____________</div>
+    <div>অফিসার ইনচার্জ<br><br>_____________</div>
+  </div>
+</div>
 
 <script>
-// ★ English -> Bangla + Bangla -> English Search এর জন্য ★
 const enToBnMap = {a:'অ',b:'ব',c:'ক',d:'দ',e:'এ',f:'ফ',g:'গ',h:'হ',i:'ই',j:'জ',k:'ক',l:'ল',m:'ম',n:'ন',o:'ও',p:'প',q:'ক',r:'র',s:'স',t:'ত',u:'উ',v:'ভ',w:'ও',x:'ক্স',y:'ই',z:'জ'};
 function enToBn(s){
   s=String(s||'').toLowerCase();
@@ -39,6 +83,11 @@ function enToBn(s){
 }
 const bnMap={'অ':'a','আ':'a','ই':'i','ঈ':'i','উ':'u','ঊ':'u','ঋ':'ri','এ':'e','ঐ':'oi','ও':'o','ঔ':'ou','ক':'k','খ':'kh','গ':'g','ঘ':'gh','ঙ':'ng','চ':'ch','ছ':'ch','জ':'j','ঝ':'jh','ঞ':'n','ট':'t','ঠ':'th','ড':'d','ঢ':'dh','ণ':'n','ত':'t','থ':'th','দ':'d','ধ':'dh','ন':'n','প':'p','ফ':'f','ব':'b','ভ':'bh','ম':'m','য':'y','র':'r','ল':'l','শ':'sh','ষ':'sh','স':'s','হ':'h','ড়':'r','ঢ়':'rh','য়':'y'};
 function bnToEn(s){ return String(s||'').split('').map(c=>bnMap[c]||c).join('').toLowerCase(); }
+function getDateStr(ts){
+  const d = new Date(ts);
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
 </script>
 
 <script type="module">
@@ -55,38 +104,64 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 let allData = [];
+let currentFilterDate = '';
+
 window.loadKm = async function(){
   const list = document.getElementById('list');
   list.innerHTML = '<p class="empty">লোড হচ্ছে...</p>';
-  try{
-    const q = query(collection(db, "km_entries"), orderBy("createdAt", "desc"));
-    const snap = await getDocs(q);
-    allData = [];
-    snap.forEach(d => allData.push({id: d.id, ...d.data()}));
-    renderKm(allData);
-  }catch(e){ list.innerHTML = '<p class="empty">❌ Error: '+e.message+'</p>'; }
+  const q = query(collection(db, "km_entries"), orderBy("createdAt", "desc"));
+  const snap = await getDocs(q);
+  allData = [];
+  snap.forEach(d => allData.push({id: d.id, ...d.data()}));
+  // আজকের তারিখ অটো বসা
+  if(!currentFilterDate){
+    const today = getDateStr(Date.now());
+    document.getElementById('dateFilter').value = today;
+  }
+  applyDateFilter();
 }
 function renderKm(data){
   const list = document.getElementById('list');
-  if(data.length === 0){ list.innerHTML = '<p class="empty">এখনো কোনো Km জমা হয় নাই</p>'; return; }
+  if(data.length === 0){ list.innerHTML = '<p class="empty">এই তারিখে কোনো Km জমা হয় নাই</p>'; return; }
   list.innerHTML = data.map(x => `
     <div class="card">
       <div class="icon">🚛</div>
-      <div class="info"><b>${x.gari || 'অজানা গাড়ি'}</b><p>👨‍✈️ ${x.driver || ''} • ${x.time || ''}</p></div>
+      <div class="info"><b>${x.gari || ''}</b><p>👨‍✈️ ${x.driver || ''} • ${x.time || ''}</p></div>
       <div class="km">${x.km} Km</div>
       <button class="del" onclick="delKm('${x.id}')">✕</button>
     </div>
   `).join('');
 }
+function applyDateFilter(){
+  let data = [...allData];
+  if(currentFilterDate){
+    data = data.filter(x => getDateStr(x.createdAt) === currentFilterDate);
+    document.getElementById('dateLabel').textContent = '📅 তারিখ: ' + currentFilterDate;
+  } else {
+    document.getElementById('dateLabel').textContent = '📅 সব তারিখ দেখতেছো';
+  }
+  renderKm(data);
+}
+window.filterByDate = function(){
+  currentFilterDate = document.getElementById('dateFilter').value;
+  applyDateFilter();
+}
+window.showAll = function(){
+  currentFilterDate = '';
+  document.getElementById('dateFilter').value = '';
+  applyDateFilter();
+}
 window.filterKm = function(){
   const raw = document.getElementById('search').value.trim();
+  if(!raw){ applyDateFilter(); return; }
   const s = raw.toLowerCase();
   const sBn = enToBn(s);
-  const sEn = bnToEn(raw);
   const f = allData.filter(x => {
     const full = (x.gari+' '+x.driver).toLowerCase();
     const fullEn = bnToEn(x.gari+' '+x.driver);
-    return full.includes(s) || full.includes(sBn) || fullEn.includes(s) || full.includes(sEn);
+    const okSearch = full.includes(s) || full.includes(sBn) || fullEn.includes(s);
+    const okDate = !currentFilterDate || getDateStr(x.createdAt) === currentFilterDate;
+    return okSearch && okDate;
   });
   renderKm(f);
 }
@@ -95,8 +170,18 @@ window.delKm = async function(id){
   await deleteDoc(doc(db, "km_entries", id));
   loadKm();
 }
+window.doPrint = function(){
+  let data = [...allData];
+  if(currentFilterDate) data = data.filter(x => getDateStr(x.createdAt) === currentFilterDate);
+  if(!data.length) return alert('প্রিন্ট করার মতো Km নাই');
+  document.getElementById('printDate').textContent = currentFilterDate || 'সব তারিখ';
+  document.getElementById('printBody').innerHTML = data.map((x,i)=>`
+    <tr><td>${i+1}</td><td>${x.gari||''}</td><td>${x.driver||''}</td><td>${x.km} Km</td><td>${x.time||''}</td></tr>
+  `).join('');
+  window.print();
+}
 const q2 = query(collection(db, "km_entries"), orderBy("createdAt", "desc"));
-onSnapshot(q2, (snap)=>{ allData=[]; snap.forEach(d=>allData.push({id:d.id,...d.data()})); renderKm(allData); });
+onSnapshot(q2, (snap)=>{ allData=[]; snap.forEach(d=>allData.push({id:d.id,...d.data()})); applyDateFilter(); });
 loadKm();
 </script>
 </body>
