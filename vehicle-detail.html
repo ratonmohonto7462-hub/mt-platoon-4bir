@@ -68,10 +68,16 @@ body{margin:0;background:#eef2ef;padding-bottom:120px}
   <div class="modalBox">
     <h3>নতুন সংযুক্তি</h3>
     <select id="fGari">
-      <option>১ X জীপ</option><option>১ X ট্রাক</option><option>১ X পিকআপ</option><option>১ X বাস</option><option>১ X অ্যাম্বুলেন্স</option><option>১ X মিনিবাস</option>
+      <option>১ X মোটরসাইকেল</option>
+      <option>১ X জীপ</option>
+      <option>১ X মাইক্রো</option>
+      <option>১ X পিকআপ</option>
+      <option>১ X ৩ টন</option>
+      <option>১ X নন এসি বাস</option>
+      <option>১ X এসি বাস</option>
     </select>
     <input id="fNum" placeholder="গাড়ির নম্বর - 1234 লিখলেই ১২৩৪ হবে">
-    <input id="fPradhikar" placeholder="প্রাধিকার নং - 23.01.901... লিখুন" inputmode="numeric">
+    <input id="fPradhikar" placeholder="প্রাধিকার নং - নিজে ডট দিয়ে লিখুন, যেমন: 23.01.901..." inputmode="text">
     <input id="fKothay" placeholder="কোথায় সংযুক্ত - Sena Sodor লিখলেও সেনা সদর হবে">
     <label>গাড়ি যাওয়ার তারিখ</label>
     <input type="date" id="fJabe">
@@ -87,7 +93,7 @@ body{margin:0;background:#eef2ef;padding-bottom:120px}
 const bnDigit = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
 function toBnNum(s){ return String(s||'').replace(/[0-9]/g, d=>bnDigit[d]); }
 const wordMap = {
-  'jeep':'জীপ','truck':'ট্রাক','pickup':'পিকআপ','bus':'বাস','ambulance':'অ্যাম্বুলেন্স','minibus':'মিনিবাস',
+  'motorcycle':'মোটরসাইকেল','motorbike':'মোটরসাইকেল','jeep':'জীপ','micro':'মাইক্রো','pickup':'পিকআপ','3 ton':'৩ টন','3ton':'৩ টন','non ac bus':'নন এসি বাস','non-ac bus':'নন এসি বাস','ac bus':'এসি বাস','bus':'বাস',
   'sena sodor':'সেনা সদর','sena sador':'সেনা সদর','sena sadar':'সেনা সদর','dhaka':'ঢাকা','chattogram':'চট্টগ্রাম','sylhet':'সিলেট','rajshahi':'রাজশাহী','khulna':'খুলনা','barishal':'বরিশাল','rangpur':'রংপুর','mymensingh':'ময়মনসিংহ'
 };
 function toBnText(s){
@@ -109,12 +115,11 @@ function daysBetween(a,b){ return Math.ceil((new Date(b)-new Date(a))/(1000*60*6
 
 let filter='all';
 let data = JSON.parse(localStorage.getItem('vehicleDetail')||'[]');
-// পুরনো ডাটায় চিঠির তারিখ থাকলে অটো বাদ যাবে
 data = data.map(o=>({gari:o.gari,num:o.num,pradhikar:o.pradhikar,kothay:o.kothay,jabe:o.jabe,ferot:o.ferot,driver:o.driver}));
 if(data.length===0){
   data=[
     {gari:'১ X জীপ',num:'১২৩৪',pradhikar:'23.01.901.100.000.0000.0.00.00',kothay:'সেনা সদর',jabe:new Date(Date.now()+15*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+25*86400000).toISOString().slice(0,10),driver:'সিপাহী রহিম'},
-    {gari:'১ X ট্রাক',num:'৫৬৭৮',pradhikar:'23.01.901.100.000.0000.0.00.01',kothay:'সেনা সদর',jabe:new Date(Date.now()-9*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+3*86400000).toISOString().slice(0,10),driver:'সিপাহী করিম'}
+    {gari:'১ X ৩ টন',num:'৫৬৭৮',pradhikar:'23.01.901.100.000.0000.0.00.01',kothay:'সেনা সদর',jabe:new Date(Date.now()-9*86400000).toISOString().slice(0,10),ferot:new Date(Date.now()+3*86400000).toISOString().slice(0,10),driver:'সিপাহী করিম'}
   ];
   localStorage.setItem('vehicleDetail',JSON.stringify(data));
 }
@@ -164,17 +169,11 @@ function setFilter(f,el){ filter=f; document.querySelectorAll('.tab').forEach(t=
 function openModal(){ document.getElementById('modal').style.display='block'; }
 function closeModal(){ document.getElementById('modal').style.display='none'; }
 function delItem(i){ if(confirm('এইটা ডিলিট করবো?')){ data.splice(i,1); localStorage.setItem('vehicleDetail',JSON.stringify(data)); render(); } }
-document.getElementById('fPradhikar').addEventListener('input',function(){
-  let v = this.value.replace(/[^0-9]/g,'');
-  let parts=[]; let pattern=[2,2,3,3,3,4,1,2,2]; let idx=0;
-  for(let p of pattern){ if(v.length<=idx) break; parts.push(v.substr(idx,p)); idx+=p; }
-  if(v.length>idx) parts.push(v.substr(idx));
-  this.value = parts.join('.');
-});
+// প্রাধিকার নং - অটো ডট সিস্টেম বাদ, ইউজার নিজে ডট লিখবে, তাই এখানে কোনো auto-format নাই
 function saveData(){
   let gari = toBnText(document.getElementById('fGari').value);
   let num = toBnText(document.getElementById('fNum').value);
-  let pradhikar = document.getElementById('fPradhikar').value;
+  let pradhikar = document.getElementById('fPradhikar').value.trim();
   let kothay = toBnText(document.getElementById('fKothay').value);
   let jabe = document.getElementById('fJabe').value;
   let ferot = document.getElementById('fFerot').value;
