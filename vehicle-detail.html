@@ -36,9 +36,7 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .row span{color:#fff}
 .prad-num{font-size:17px;font-weight:900;word-break:break-all;color:#fff;display:block;margin-top:4px}
 .copy{border:none;background:#fff;color:#000;padding:7px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:900;margin-top:6px}
-/* মোট দিন - হলুদ */
 .motDin{background:#ffd83d !important;color:#000 !important;padding:8px 12px;border-radius:8px;font-weight:900;display:inline-block;font-size:16px}
-/* মোট দিনের নিচের লাইন - লাল */
 .redBox{background:#ff3b30 !important;color:#fff !important;padding:8px 12px;border-radius:8px;font-weight:900;display:inline-block;font-size:16px;margin-top:6px}
 .notif{background:#fff8d6;color:#000;margin:12px;padding:12px;border-radius:12px;display:none;line-height:1.6;font-weight:600}
 .addBtn{display:block;margin:18px 12px 0;width:calc(100% - 24px);background:#000;color:#a3e635;border:1px solid #a3e635;padding:16px;border-radius:12px;font-size:20px;font-weight:900;cursor:pointer}
@@ -54,21 +52,32 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 .close{background:#333;color:#fff}
 .delRow{display:flex;justify-content:flex-end;margin-top:10px}
 .del{background:#000;color:#ff6b6b;border:1px solid #ff6b6b;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:900}
-.printHead{display:none;text-align:center;margin-bottom:12px;color:#000}
+
+/* --- PRINT ONLY - A4 PORTRAIT, এক লাইনে ফিট --- */
+@page{size:A4 portrait;margin:6mm}
+.printHead{display:none}
+#printTable{display:none}
 @media print{
-  body{background:#fff !important;color:#000;padding-bottom:0}
-  .header,.search,.tabs,.addBtn,.bottomNav,.monthBox,.delRow,.copy,.bell,.notif,.modal{display:none!important}
-  .printHead{display:block!important}
-  .card{background:#fff !important;color:#000;border:1px solid #000}
-  .card-title,.row,.prad-num,.row span{color:#000 !important}
+  body{background:#fff !important;color:#000 !important;padding-bottom:0}
+  .header,.search,.tabs,.addBtn,.bottomNav,.monthBox,.delRow,.copy,.bell,.notif,.modal,#list,.listTitle{display:none!important}
+  .printHead{display:block!important;text-align:center;margin-bottom:6px}
+  .printHead h2{font-size:17px;margin:0;color:#000}
+  .printHead p{margin:2px 0;font-size:11px;color:#000}
+  #printTable{display:block!important;width:100%}
+  #printTable table{width:100%;border-collapse:collapse;font-size:9px;color:#000;table-layout:auto}
+  #printTable th{border:1px solid #000;background:#eee;padding:4px 2px;text-align:center;font-weight:900;white-space:nowrap;font-size:9px}
+  #printTable td{border:1px solid #000;padding:4px 2px;text-align:center;vertical-align:middle;white-space:nowrap;font-size:9px}
+  #printTable td.left{text-align:left}
+  .printSign{margin-top:20px;display:flex;justify-content:space-between;font-size:10px;color:#000;white-space:nowrap}
 }
 </style>
 </head>
 <body>
 <div class="army-wrap">
-<div class="printHead"><h2>গাড়ির বিস্তারিত - মাসের রিপোর্ট</h2><p id="printMonth"></p></div>
-<div class="header"><div class="back" onclick="history.back()">‹</div><h2>গাড়ির বিস্তারিত</h2><div class="bell" onclick="showNotif()">🔔<span id="bellCount">০</span></div></div>
+<div class="printHead"><h2>গাড়ির বিস্তারিত - মাসের রিপোর্ট</h2><p id="printMonth"></p><p id="printCount"></p></div>
+<div id="printTable"></div>
 
+<div class="header"><div class="back" onclick="history.back()">‹</div><h2>গাড়ির বিস্তারিত</h2><div class="bell" onclick="showNotif()">🔔<span id="bellCount">০</span></div></div>
 <div class="monthBox">
   <div class="monthLeft">📅 <span id="monthLabel">ডিসেম্বর ২০২৬</span></div>
   <div style="display:flex;gap:6px;align-items:center">
@@ -76,9 +85,6 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
     <button class="printBtn" onclick="doPrint()">🖨️ Print</button>
   </div>
 </div>
-
-<!-- সক্রিয় / রক্ষণাবেক্ষণ বাদ দেওয়া হইছে -->
-
 <div class="search">🔍 <input id="searchBox" placeholder="প্রাধিকার নং / গাড়ি / ব্যবহারকারী দিয়ে খুঁজুন..." oninput="render()"></div>
 <div id="notifBox" class="notif"></div>
 <div class="tabs">
@@ -90,14 +96,12 @@ body{margin:0;background:#000 !important;padding-bottom:170px;color:#fff}
 <div class="listTitle">যানবাহনের তালিকা</div>
 <div id="list"></div>
 <button class="addBtn" onclick="openModal()">+ নতুন যানবাহন যোগ করুন</button>
-
 <div class="bottomNav">
   <div class="active"><span class="ic">🏠</span>হোম</div>
   <div><span class="ic">🚗</span>গাড়ি</div>
   <div><span class="ic">🗺️</span>মানচিত্র</div>
   <div><span class="ic">👤</span>প্রোফাইল</div>
 </div>
-
 <div class="modal" id="modal"><div class="modalBox">
   <h3>নতুন সংযুক্তি</h3>
   <select id="fGari"><option>১ X মোটরসাইকেল</option><option>১ X জীপ</option><option>১ X মাইক্রো</option><option>১ X পিকআপ</option><option>১ X ৩ টন</option><option>১ X নন এসি বাস</option><option>১ X এসি বাস</option></select>
@@ -130,7 +134,7 @@ function render(){
   let q=document.getElementById('searchBox').value.toLowerCase();
   let monthVal=document.getElementById('monthFilter').value;
   let list=document.getElementById('list');list.innerHTML='';
-  let notifs=[];
+  let notifs=[];let printRows='';let printCount=0;
   if(monthVal){let y=monthVal.split('-')[0],m=parseInt(monthVal.split('-')[1])-1;document.getElementById('monthLabel').innerText=bnMonth[m]+' '+toBnNum(y);document.getElementById('printMonth').innerText=bnMonth[m]+' '+toBnNum(y);}
   data.forEach((it,idx)=>{
     let st=getStatus(it);
@@ -141,6 +145,8 @@ function render(){
     let searchText=(it.gari+it.num+it.pradhikar+it.kothay+it.driver).toLowerCase();
     if(q&&!searchText.includes(q)&&!searchText.includes(toBnNum(q)))return;
     let motDin=daysBetween(it.jabe,it.ferot)+1;
+    printCount++;
+    printRows+=`<tr><td>${toBnNum(printCount)}</td><td class="left">${it.gari} - ${toBnNum(it.num)}</td><td class="left">${toBnNum(it.pradhikar)}</td><td class="left">${it.kothay}</td><td>${toBnDate(it.jabe)}</td><td>${toBnDate(it.ferot)}</td><td>${toBnNum(motDin)} দিন - ${st.text}</td><td class="left">${it.driver}</td><td>${st.label}</td></tr>`;
     list.innerHTML+=`<div class="card"><div class="card-top"><div class="card-title">🚚 ${it.gari}</div><span class="badge ${st.cls}">${st.label}</span></div>
     <div class="row">📋 <span>প্রাধিকার নং:</span><span class="prad-num">${toBnNum(it.pradhikar)}</span><button class="copy" onclick="navigator.clipboard.writeText('${it.pradhikar}')">📋 কপি</button></div>
     <div class="row">🚗 <span>গাড়ির নম্বর:</span> ${toBnNum(it.num)}</div>
@@ -152,6 +158,8 @@ function render(){
     <div class="row">👨‍✈️ <span>ড্রাইভার:</span> ${it.driver}</div>
     <div class="delRow"><button class="del" onclick="delItem(${idx})">🗑️ ডিলিট</button></div></div>`;
   });
+  document.getElementById('printCount').innerText='মোট: '+toBnNum(printCount)+' টি গাড়ি';
+  document.getElementById('printTable').innerHTML=`<table><thead><tr><th>ক্র</th><th>গাড়ি</th><th>প্রাধিকার নং</th><th>ব্যবহারকারী</th><th>গাড়ি যাবে</th><th>ফেরত</th><th>মোট দিন</th><th>ড্রাইভার</th><th>অবস্থা</th></tr></thead><tbody>${printRows||'<tr><td colspan="9">কোনো গাড়ি পাওয়া যায়নি</td></tr>'}</tbody></table><div class="printSign"><span>প্রস্তুতকারী: ___________</span><span>তারিখ: ___________</span><span>স্বাক্ষর: ___________</span></div>`;
   if(list.innerHTML==='')list.innerHTML='<p style="text-align:center;color:#bbb;padding:12px">এই মাসে কোনো গাড়ি পাওয়া যায়নি</p>';
   document.getElementById('bellCount').innerText=toBnNum(notifs.length);window._notifs=notifs;
 }
