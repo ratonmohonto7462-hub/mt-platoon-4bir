@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Km লিস্ট - MT CLK</title>
+<style>
+*{box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{margin:0;background:#0f172a;color:#fff;padding:14px}
+.top{max-width:500px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.top h2{margin:0;font-size:20px}
+.top button{background:#a3e635;border:none;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.search{max-width:500px;margin:12px auto}
+.search input{width:100%;padding:13px;border-radius:12px;border:none;font-size:16px;outline:none}
+.list{max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;color:#111;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+.icon{width:48px;height:48px;background:#dcfce7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.info{flex:1}
+.info b{font-size:17px}
+.info p{margin:2px 0;color:#666;font-size:13px}
+.km{font-size:22px;font-weight:900;color:#16a34a;white-space:nowrap}
+.del{border:none;background:#fee2e2;color:#dc2626;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700}
+.empty{text-align:center;color:#aaa;padding:30px}
+</style>
+</head>
+<body>
+<div class="top"><h2>🚛 ফেরত Km লিস্ট</h2><button onclick="loadKm()">🔄 রিফ্রেশ</button></div>
+<div class="search"><input id="search" oninput="filterKm()" placeholder="🔍 গাড়ি বা ড্রাইভারের নাম দিয়ে খুঁজো..."></div>
+<div class="list" id="list"><p class="empty">লোড হচ্ছে...</p></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, query, orderBy, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ★ একই admin-clk - Amenity এরটা কপি করে বসা ★
+const firebaseConfig = {
+  apiKey: "TUMAR_APIKEY_EKHANE",
+  authDomain: "admin-clk.firebaseapp.com",
+  projectId: "admin-clk",
+  storageBucket: "admin-clk.firebasestorage.app",
+  messagingSenderId: "TUMAR_SENDER_ID",
+  appId: "TUMAR_APP_ID"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+let allData = [];
+window.loadKm = async function(){
+  const list = document.getElementById('list');
+  list.innerHTML = '<p class="empty">লোড হচ্ছে...</p>';
+  try{
+    const q = query(collection(db, "km_entries"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    allData = [];
+    snap.forEach(d => allData.push({id: d.id, ...d.data()}));
+    renderKm(allData);
+  }catch(e){ list.innerHTML = '<p class="empty">❌ Error: '+e.message+'</p>'; }
+}
+function renderKm(data){
+  const list = document.getElementById('list');
+  if(data.length === 0){ list.innerHTML = '<p class="empty">এখনো কোনো Km জমা হয় নাই</p>'; return; }
+  list.innerHTML = data.map(x => `
+    <div class="card">
+      <div class="icon">🚛</div>
+      <div class="info"><b>${x.gari || 'অজানা গাড়ি'}</b><p>👨‍✈️ ${x.driver || ''} • ${x.time || ''}</p></div>
+      <div class="km">${x.km} Km</div>
+      <button class="del" onclick="delKm('${x.id}')">✕</button>
+    </div>
+  `).join('');
+}
+window.filterKm = function(){
+  const s = document.getElementById('search').value.toLowerCase();
+  const f = allData.filter(x => (x.gari+' '+x.driver).toLowerCase().includes(s));
+  renderKm(f);
+}
+window.delKm = async function(id){
+  if(!confirm('এই Km টা মুছে দিবো?')) return;
+  await deleteDoc(doc(db, "km_entries", id));
+  loadKm();
+}
+loadKm();
+</script>
+</body>
+</html>
