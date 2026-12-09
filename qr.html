@@ -25,23 +25,19 @@ button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-rad
 <body>
 <div class="card">
 <h2>MAKE QR CODE</h2>
-<p style="text-align:center;color:#666;font-size:13px"></p>
-
 <label>গাড়ির প্রকার</label>
 <select id="prokar">
-  <option value="">-- গাড়ির প্রকার বাছো --</option>
+  <option value="">গাড়ির প্রকার</option>
   <option value="মোটরসাইকেল">মোটরসাইকেল</option>
   <option value="জীপ">জীপ</option>
   <option value="পিকআপ">পিকআপ</option>
   <option value="মাইক্রো">মাইক্রো</option>
   <option value="৩ টন">৩ টন</option>
-  <option value="নন এসি বাস">নন এসি বাস</option>
   <option value="এসি বাস">এসি বাস</option>
+  <option value="নন এসি বাস">নন এসি বাস</option>
 </select>
-
-<label>বিএ নং (শুধু নম্বর)</label>
-<input id="gari" placeholder="যেমন: ৩১৩৩৩২" inputmode="numeric">
-
+<label>বিএ নং (English লিখলেও Bangla হবে)</label>
+<input id="gari" placeholder="">
 <button onclick="makeQR()">DONE ✅</button>
 <div class="print-box" id="box">
 <h2 id="gName" style="font-size:24px"></h2>
@@ -64,7 +60,16 @@ function enToBn(s){
   });
   return s.split('').map(c=>enToBnMap[c]||c).join('');
 }
-// বিএ নং এ English লিখলেও Bangla হবে না, নম্বরই থাকবে - তাই enToBn লাগবে না, তবে চাইলে রাখা আছে
+// ★ English -> Bangla - সংখ্যা + অক্ষর ২টাই ★
+document.getElementById('gari').addEventListener('input', function(){
+  const enBnDigit = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+  let v = this.value;
+  v = v.split('').map(c => enBnDigit[c] || c).join('');
+  if(/[a-zA-Z]/.test(v)){
+    v = enToBn(v);
+  }
+  this.value = v;
+});
 let currentGari = '';
 function makeQR(){
   const prokar = document.getElementById('prokar').value;
@@ -78,39 +83,30 @@ function makeQR(){
   document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=" + encodeURIComponent(link);
   document.getElementById('box').style.display = 'block';
 }
-// ★ JPG Save - গাড়ির নাম সহ QR JPG হবে ★
 function saveJPG(){
   const img = document.getElementById('qrImg');
   if(!img.src) return alert('আগে QR বানাও');
   const canvas = document.createElement('canvas');
-  canvas.width = 600;
-  canvas.height = 700;
+  canvas.width = 600; canvas.height = 700;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0,0,600,700);
-  ctx.fillStyle = '#000';
-  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,600,700);
+  ctx.fillStyle = '#000'; ctx.textAlign = 'center';
   ctx.font = 'bold 32px Hind Siliguri, sans-serif';
   ctx.fillText(currentGari, 300, 50);
   ctx.font = '20px Hind Siliguri, sans-serif';
   ctx.fillText('দয়া করে স্ক্যান করেন এবং কিলোমিটার আপডেট দিন', 300, 85);
-  const qr = new Image();
-  qr.crossOrigin = 'anonymous';
+  const qr = new Image(); qr.crossOrigin = 'anonymous';
   qr.onload = function(){
     ctx.drawImage(qr, 50, 110, 500, 500);
-    ctx.font = '18px Hind Siliguri, sans-serif';
-    ctx.fillStyle = '#666';
+    ctx.font = '18px Hind Siliguri, sans-serif'; ctx.fillStyle = '#666';
     ctx.fillText('MT Platoon - 4 BIR', 300, 650);
     const a = document.createElement('a');
     a.download = currentGari + '-QR.jpg';
-    a.href = canvas.toDataURL('image/jpeg', 0.95);
-    a.click();
+    a.href = canvas.toDataURL('image/jpeg', 0.95); a.click();
   };
   qr.onerror = function(){
     const a = document.createElement('a');
-    a.download = currentGari + '-QR.jpg';
-    a.href = img.src;
-    a.click();
+    a.download = currentGari + '-QR.jpg'; a.href = img.src; a.click();
   };
   qr.src = img.src;
 }
