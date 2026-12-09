@@ -55,13 +55,13 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
 <div class="top"><h2>🚛 KM Update List</h2><button onclick="loadKm()">🔄 Refresh</button></div>
 <div class="filters">
   <input type="date" id="dateFilter">
-  <button onclick="filterByDate()">তারিখ দেখো</button>
-  <button onclick="showAll()" style="background:#e2e8f0;color:#111">সব দেখো</button>
-  <button onclick="doPrint()" style="background:#16a34a">🖨️ প্রিন্ট</button>
+  <button onclick="filterByDate()">Select Date</button>
+  <button onclick="showAll()" style="background:#e2e8f0;color:#111">All Date</button>
+  <button onclick="doPrint()" style="background:#16a34a">🖨️</button>
 </div>
-<div class="search"><input id="search" oninput="filterKm()" placeholder="🔍 English / Bangla দিয়ে খুঁজো..."></div>
+<div class="search"><input id="search" oninput="filterKm()" placeholder="🔍 Search"></div>
 <div id="dateLabel" style="max-width:520px;margin:0 auto 8px;color:#a3e635;font-weight:900"></div>
-<div class="list" id="list"><p class="empty">লোড হচ্ছে...</p></div>
+<div class="list" id="list"><p class="empty">Loading...</p></div>
 </div>
 
 <!-- ★ প্রিন্ট এর পেজ ★ -->
@@ -74,9 +74,9 @@ body{margin:0;background:#0f172a;color:#fff;padding:14px}
     <tbody id="printBody"></tbody>
   </table>
   <div class="sig">
-    <div>প্রস্তুতকারী<br><br><br>_____________</div>
-    <div>এমটি হাবিলদার<br><br><br>_____________</div>
-    <div>অফিসার ইনচার্জ<br><br><br>_____________</div>
+    <div>পিওএল এনসিও<br><br><br>_____________</div>
+    <div>এমটি এনসিও<br><br><br>_____________</div>
+    <div>এমটি জেসিও<br><br><br>_____________</div>
   </div>
 </div>
 
@@ -114,7 +114,7 @@ let allData = [];
 let currentFilterDate = '';
 window.loadKm = async function(){
   const list = document.getElementById('list');
-  list.innerHTML = '<p class="empty">লোড হচ্ছে...</p>';
+  list.innerHTML = '<p class="empty">Loading...</p>';
   const q = query(collection(db, "km_entries"), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
   allData = [];
@@ -127,7 +127,7 @@ window.loadKm = async function(){
 }
 function renderKm(data){
   const list = document.getElementById('list');
-  if(data.length === 0){ list.innerHTML = '<p class="empty">এই তারিখে কোনো Km জমা হয় নাই</p>'; return; }
+  if(data.length === 0){ list.innerHTML = '<p class="empty">No KM Please Update</p>'; return; }
   list.innerHTML = data.map(x => `
     <div class="card">
       <div class="icon">🚛</div>
@@ -141,9 +141,9 @@ function applyDateFilter(){
   let data = [...allData];
   if(currentFilterDate){
     data = data.filter(x => getDateStr(x.createdAt) === currentFilterDate);
-    document.getElementById('dateLabel').textContent = '📅 তারিখ: ' + currentFilterDate;
+    document.getElementById('dateLabel').textContent = '📅 Date: ' + currentFilterDate;
   } else {
-    document.getElementById('dateLabel').textContent = '📅 সব তারিখ দেখতেছো';
+    document.getElementById('dateLabel').textContent = '📅 All Date';
   }
   renderKm(data);
 }
@@ -171,15 +171,15 @@ window.filterKm = function(){
   renderKm(f);
 }
 window.delKm = async function(id){
-  if(!confirm('এই Km টা মুছে দিবো?')) return;
+  if(!confirm('Delete')) return;
   await deleteDoc(doc(db, "km_entries", id));
   loadKm();
 }
 window.doPrint = function(){
   let data = [...allData];
   if(currentFilterDate) data = data.filter(x => getDateStr(x.createdAt) === currentFilterDate);
-  if(!data.length) return alert('প্রিন্ট করার মতো Km নাই');
-  document.getElementById('printDate').textContent = currentFilterDate || 'সব তারিখ';
+  if(!data.length) return alert('No KM');
+  document.getElementById('printDate').textContent = currentFilterDate || 'All Date';
   document.getElementById('printBody').innerHTML = data.map((x,i)=>`
     <tr><td>${i+1}</td><td>${x.gari||''}</td><td>${x.driver||''}</td><td>${x.km} Km</td><td>${x.time||''}</td><td></td></tr>
   `).join('');
