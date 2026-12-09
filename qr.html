@@ -9,7 +9,7 @@
 body{margin:0;background:#f1f5f9;padding:16px}
 .card{max-width:480px;margin:20px auto;background:#fff;border-radius:18px;padding:20px}
 h2{text-align:center;margin:0}
-input{width:100%;padding:13px;border:2px solid #ddd;border-radius:12px;font-size:17px;margin:8px 0}
+input{width:100%;padding:13px;border:2px solid #ddd;border-radius:12px;font-size:17px;margin:8px 0;outline:none}
 button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;margin-top:6px}
 .print-box{border:2px dashed #111;border-radius:16px;padding:18px;text-align:center;margin-top:16px;display:none}
 .print-box img{width:220px;height:220px}
@@ -19,10 +19,9 @@ button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-rad
 <body>
 <div class="card">
 <h2>📷 গাড়ির QR বানাও</h2>
-<p style="text-align:center;color:#666;font-size:13px">এইটা শুধু তোর জন্য</p>
-<input id="gari" placeholder="গাড়ির নাম + নম্বর - যেমন: ১ X পিকআপ - 1234">
+<p style="text-align:center;color:#666;font-size:13px">English লিখলেও Bangla হয়ে যাবে</p>
+<input id="gari" placeholder="গাড়ির নাম + নম্বর - যেমন: pickup 1234">
 <button onclick="makeQR()">QR বানাও</button>
-
 <div class="print-box" id="box">
 <h2 id="gName" style="font-size:24px"></h2>
 <img id="qrImg">
@@ -31,12 +30,22 @@ button{width:100%;padding:14px;background:#111;color:#fff;border:none;border-rad
 <button onclick="window.print()">🖨️ প্রিন্ট করো</button>
 </div>
 </div>
-
 <script>
+const enToBnMap = {a:'অ',b:'ব',c:'ক',d:'দ',e:'এ',f:'ফ',g:'গ',h:'হ',i:'ই',j:'জ',k:'ক',l:'ল',m:'ম',n:'ন',o:'ও',p:'প',q:'ক',r:'র',s:'স',t:'ত',u:'উ',v:'ভ',w:'ও',x:'ক্স',y:'ই',z:'জ'};
+function enToBn(s){
+  s=String(s||'').toLowerCase();
+  ['kh','ch','th','dh','ph','bh','sh','ng'].forEach(k=>{
+    let rep = {kh:'খ',ch:'চ',th:'থ',dh:'ধ',ph:'ফ',bh:'ভ',sh:'শ',ng:'ং'}[k];
+    s=s.split(k).join(rep);
+  });
+  return s.split('').map(c=>enToBnMap[c]||c).join('');
+}
+document.getElementById('gari').addEventListener('input', function(){
+  if(/[a-zA-Z]/.test(this.value)){ this.value = enToBn(this.value); }
+});
 function makeQR(){
   const gari = document.getElementById('gari').value.trim();
   if(!gari) return alert('গাড়ির নাম দাও');
-  // তোর ডোমেইন এখানে
   const link = "https://mtplatoon4bir.xyz/km.html?gari=" + encodeURIComponent(gari);
   document.getElementById('gName').textContent = gari;
   document.getElementById('qrImg').src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(link);
