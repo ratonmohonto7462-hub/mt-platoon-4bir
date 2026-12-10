@@ -96,7 +96,20 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, doc, setDoc, onSnapshot, getDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyBGiXYT6hsfbe5UzjqZEB7cfs7Oz8uKxYc", authDomain: "admin-clk.firebaseapp.com", projectId: "admin-clk", storageBucket: "admin-clk.firebasestorage.app", messagingSenderId: "515452290143", appId: "1:515452290143:web:42c55faae53fe3eb5907ea", measurementId: "G-JEJT3BD49W" };
 let cloudDoc=null, isCloud=false, lastUpdated=0, ledgerDoc=null;
-let kmFirstLoad=true;
+function kmTimeVal(d){
+  try{
+    if(d.createdAt && d.createdAt.toMillis) return d.createdAt.toMillis();
+    if(d.createdAt && d.createdAt.seconds) return d.createdAt.seconds*1000;
+    if(typeof d.createdAt==='number') return d.createdAt;
+    if(d.ts) return Number(d.ts)||0;
+    if(d.time){
+      let s=String(d.time);
+      let m=s.match(/(\d+):(\d+):(\d+)\s*(AM|PM)?/i);
+      if(m){ let h=parseInt(m[1],10); if(/PM/i.test(m[4]||'') && h<12) h+=12; if(/AM/i.test(m[4]||'') && h===12) h=0; return h*3600+parseInt(m[2],10)*60+parseInt(m[3],10); }
+    }
+  }catch(e){}
+  return 0;
+}
 try{
   const app=initializeApp(firebaseConfig);
   const db=getFirestore(app);
@@ -126,13 +139,14 @@ try{
     }
   });
   onSnapshot(collection(db,"km_entries"),(snap)=>{
-    if(kmFirstLoad){ kmFirstLoad=false; return; }
-    snap.docChanges().forEach(ch=>{
-      if(ch.type==="added" || ch.type==="modified"){
-        let data=ch.doc.data();
-        if(window._onKmEntry) window._onKmEntry(data);
-      }
-    });
+    let all=snap.docs.map(x=>x.data());
+    all.sort((a,b)=>kmTimeVal(a)-kmTimeVal(b));
+    let tries=0;
+    let timer=setInterval(()=>{
+      tries++;
+      if(window._onKmBatch){ clearInterval(timer); window._onKmBatch(all); }
+      if(tries>30) clearInterval(timer);
+    },200);
   });
 }catch(e){ document.getElementById('syncStatus').textContent="● Local Mode"; }
 window._cloudSave=async()=>{
@@ -223,35 +237,44 @@ function getKhorochFor(v,month){
   lst.forEach((e,i)=>{ let out; if(i===0){ let prev=entries.filter(x=>x.vid===v.id&&x.month<month).sort((a,b)=>b.inKm-a.inKm)[0]; out=prev?prev.inKm:v.start; } else out=lst[i-1].inKm; let km=e.inKm-out; if(km<0) km=0; f+=km/v.kpl; });
   return f;
 }
-window._onKmEntry=function(data){
+function applyOneKm(data){
+  if(!data || !data.gari || data.km==null) return false;
+  if(!vehicles || vehicles.length===0) return false;
+  let baFromGari=baNum(String(data.gari));
+  if(!baFromGari || baFromGari===999999) return false;
+  let v=vehicles.find(x=>baNum(x.ba)===baFromGari);
+  if(!v) return false;
+  let ds=String(data.dateStr||'');
+  let month='', dateStr='';
+  if(ds && ds.includes('-')){
+    let p=ds.split('-'); month=p[0]+'-'+p[1]; dateStr=parseInt(p[2],10)+'/'+parseInt(p[1],10)+'/'+p[0];
+  }else{
+    let d=new Date();
+    month=d.toISOString().slice(0,7); dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+  }
+  let newInKm=Number(data.km);
+  if(!newInKm) return false;
+  let sameDay=entries.find(e=>e.vid===v.id && e.month===month && e.dateStr===dateStr);
+  if(sameDay){
+    if(Number(sameDay.inKm)===newInKm) return false;
+    sameDay.inKm=newInKm;
+    return true;
+  }else{
+    entries.push({vid:v.id, month:month, dateStr:dateStr, inKm:newInKm, comment:'-', montobbo:[], fromAuto:true});
+    return true;
+  }
+}
+window._onKmBatch=function(all){
   try{
-    if(!data || !data.gari || data.km==null) return;
+    if(!all || !all.length) return;
     if(!vehicles || vehicles.length===0) return;
     if(window._saving) return;
-    let baFromGari=baNum(String(data.gari));
-    if(!baFromGari || baFromGari===999999) return;
-    let v=vehicles.find(x=>baNum(x.ba)===baFromGari);
-    if(!v) return;
-    let ds=String(data.dateStr||'');
-    let month='', dateStr='';
-    if(ds && ds.includes('-')){
-      let p=ds.split('-'); month=p[0]+'-'+p[1]; dateStr=parseInt(p[2],10)+'/'+parseInt(p[1],10)+'/'+p[0];
-    }else{
-      let d=new Date();
-      month=d.toISOString().slice(0,7); dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-    }
-    let newInKm=Number(data.km);
-    if(!newInKm) return;
-    let sameDay=entries.find(e=>e.vid===v.id && e.month===month && e.dateStr===dateStr);
-    if(sameDay){
-      if(Number(sameDay.inKm)===newInKm) return;
-      sameDay.inKm=newInKm;
-    }else{
-      entries.push({vid:v.id, month:month, dateStr:dateStr, inKm:newInKm, comment:'-', montobbo:[], fromAuto:true});
-    }
-    save(); render();
-  }catch(e){ console.log('auto km',e); }
+    let changed=false;
+    all.forEach(d=>{ if(applyOneKm(d)) changed=true; });
+    if(changed){ save(); render(); }
+  }catch(e){ console.log('auto km batch',e); }
 };
+window._onKmEntry=function(data){ window._onKmBatch([data]); };
 const POL_MONTOBBO=['কে টু','গ্রীজ এমপি-০২','ব্রেক ফ্লুইড','এইচ ডি-৩০','জি এক্স-৯০','অটো ট্রান্সমিশন ফ্লুইড','এন্টিকোর মাইনাস এস কিউ-৩৬','১৫ ডব্লিউ ৪০','২০ ডব্লিউ ৫০','৮০ ডব্লিউ ৯০'];
 let selectedMontobbo=[];
 function openMontobbo(){ if(!CAN_EDIT) return; $('montobboList').innerHTML=POL_MONTOBBO.map(g=>`<div class="polRow"><b>${g}</b><input id="mq-${g}" type="number" placeholder="লিটার" value="1"><button onclick="addMontobboItem('${g}')">+ ADD</button></div>`).join(''); renderMontobboSel(); $('montobboPop').classList.remove('hidden'); }
