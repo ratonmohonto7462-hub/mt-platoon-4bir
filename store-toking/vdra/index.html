@@ -96,6 +96,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, doc, setDoc, onSnapshot, getDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyBGiXYT6hsfbe5UzjqZEB7cfs7Oz8uKxYc", authDomain: "admin-clk.firebaseapp.com", projectId: "admin-clk", storageBucket: "admin-clk.firebasestorage.app", messagingSenderId: "515452290143", appId: "1:515452290143:web:42c55faae53fe3eb5907ea", measurementId: "G-JEJT3BD49W" };
 let cloudDoc=null, isCloud=false, lastUpdated=0, ledgerDoc=null;
+let kmFirstLoad=true;
 try{
   const app=initializeApp(firebaseConfig);
   const db=getFirestore(app);
@@ -109,7 +110,7 @@ try{
       if(d.updatedAt && d.updatedAt===lastUpdated) return;
       if(d.updatedAt) lastUpdated=d.updatedAt;
       if(window._saving) return;
-      if(d.vehicles) localStorage.setItem('vdra_vehicles',JSON.stringify(d.vehicles));
+      if(d.vehicles && d.vehicles.length>0) localStorage.setItem('vdra_vehicles',JSON.stringify(d.vehicles));
       if(d.entries) localStorage.setItem('vdra_entries',JSON.stringify(d.entries));
       if(d.month) localStorage.setItem('vdra_month',d.month);
       if(d.curId) localStorage.setItem('vdra_cur',d.curId);
@@ -125,25 +126,23 @@ try{
     }
   });
   onSnapshot(collection(db,"km_entries"),(snap)=>{
+    if(kmFirstLoad){ kmFirstLoad=false; return; }
     snap.docChanges().forEach(ch=>{
       if(ch.type==="added" || ch.type==="modified"){
         let data=ch.doc.data();
-        let tries=0;
-        let timer=setInterval(()=>{
-          tries++;
-          if(window._onKmEntry){ clearInterval(timer); window._onKmEntry(data); }
-          if(tries>20) clearInterval(timer);
-        },200);
+        if(window._onKmEntry) window._onKmEntry(data);
       }
     });
   });
 }catch(e){ document.getElementById('syncStatus').textContent="● Local Mode"; }
 window._cloudSave=async()=>{
   if(!isCloud||!cloudDoc) return;
+  let vlist=JSON.parse(localStorage.getItem('vdra_vehicles')||'[]');
+  if(!vlist || vlist.length===0) return;
   window._saving=true;
   try{
     let ts=Date.now(); lastUpdated=ts;
-    await setDoc(cloudDoc,{ vehicles:JSON.parse(localStorage.getItem('vdra_vehicles')||'[]'), entries:JSON.parse(localStorage.getItem('vdra_entries')||'[]'), month:localStorage.getItem('vdra_month')||'', curId:localStorage.getItem('vdra_cur')||'', updatedAt:ts });
+    await setDoc(cloudDoc,{ vehicles:vlist, entries:JSON.parse(localStorage.getItem('vdra_entries')||'[]'), month:localStorage.getItem('vdra_month')||'', curId:localStorage.getItem('vdra_cur')||'', updatedAt:ts });
   }catch(e){ console.log(e); }
   setTimeout(()=>window._saving=false,1500);
 };
@@ -183,7 +182,7 @@ function typeOrder(t){
   if(t.includes('জীপ')) return 1;
   if(t.includes('মাইক্রো')) return 2;
   if(t.includes('পিকআপ')) return 3;
-  if(t.includes('৩ টন')||t.includes('3 টন')||t.includes('৩')) return 4;
+  if(t.includes('৩ টন')||t.includes('3 টন')) return 4;
   return 7;
 }
 function baNum(s){ let e=bn2en(String(s||'')).replace(/[^0-9]/g,''); return e?parseInt(e,10):999999; }
@@ -227,8 +226,9 @@ function getKhorochFor(v,month){
 window._onKmEntry=function(data){
   try{
     if(!data || !data.gari || data.km==null) return;
-    let gariStr=String(data.gari);
-    let baFromGari=baNum(gariStr);
+    if(!vehicles || vehicles.length===0) return;
+    if(window._saving) return;
+    let baFromGari=baNum(String(data.gari));
     if(!baFromGari || baFromGari===999999) return;
     let v=vehicles.find(x=>baNum(x.ba)===baFromGari);
     if(!v) return;
@@ -237,31 +237,17 @@ window._onKmEntry=function(data){
     if(ds && ds.includes('-')){
       let p=ds.split('-'); month=p[0]+'-'+p[1]; dateStr=parseInt(p[2],10)+'/'+parseInt(p[1],10)+'/'+p[0];
     }else{
-      let d=data.createdAt?new Date(data.createdAt):new Date();
+      let d=new Date();
       month=d.toISOString().slice(0,7); dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
     }
     let newInKm=Number(data.km);
     if(!newInKm) return;
-    let sameDay=entries.find(e=>e.vid===v.id && e.month===month && e.dateStr===dateStr && !e.fromManual);
-    if(!sameDay){
-      let manualSame=entries.find(e=>e.vid===v.id && e.month===month && e.dateStr===dateStr);
-      if(manualSame){
-        if(Number(manualSame.inKm)===newInKm) return;
-        manualSame.inKm=newInKm;
-        save(); render(); return;
-      }
-    }
+    let sameDay=entries.find(e=>e.vid===v.id && e.month===month && e.dateStr===dateStr);
     if(sameDay){
       if(Number(sameDay.inKm)===newInKm) return;
       sameDay.inKm=newInKm;
     }else{
       entries.push({vid:v.id, month:month, dateStr:dateStr, inKm:newInKm, comment:'-', montobbo:[], fromAuto:true});
-      entries.sort((a,b)=>{
-        if(a.vid!==b.vid) return 0;
-        if(a.month!==b.month) return a.month.localeCompare(b.month);
-        let da=a.dateStr.split('/').map(Number), db=b.dateStr.split('/').map(Number);
-        return (da[2]*10000+da[1]*100+da[0])-(db[2]*10000+db[1]*100+db[0]);
-      });
     }
     save(); render();
   }catch(e){ console.log('auto km',e); }
@@ -274,4 +260,55 @@ function addMontobboItem(g){ let inp=document.getElementById('mq-'+g); let liter
 function updateMontobboBtn(){ let btn=$('f-commentBtn'); if(btn) btn.textContent = selectedMontobbo.length ? '💬 '+selectedMontobbo.map(m=>m.grade+' '+m.liters+'লি').join(', ') : 'পিওএল আইটেম'; }
 function closeMontobbo(){ $('montobboPop').classList.add('hidden'); }
 function selectVeh(id){ if(curId===id){ curId=''; } else { curId=id; } editMode=false; editId=null; selectedMontobbo=[]; save(); render(); }
-function findEntryIndex(eObj){ return entries.indexOf(eObj);
+function findEntryIndex(eObj){ return entries.indexOf(eObj); }
+function updateKmEntry(listIdx,newVal){ let list=entries.filter(e=>e.vid===curId&&e.month===selectedMonth); let eObj=list[listIdx]; if(!eObj) return; let gi=findEntryIndex(eObj); if(gi<0) return; entries[gi].inKm=parseFloat(newVal)||0; save(); render(); }
+function deleteKmEntry(listIdx){ let list=entries.filter(e=>e.vid===curId&&e.month===selectedMonth); let eObj=list[listIdx]; if(!eObj) return; if(!confirm('এই কিঃমিঃ এন্ট্রি ডিলিট করবো?')) return; let gi=findEntryIndex(eObj); if(gi>=0) entries.splice(gi,1); save(); render(); }
+function updateMontobboLiters(listIdx,mIdx,newVal){ let list=entries.filter(e=>e.vid===curId&&e.month===selectedMonth); let eObj=list[listIdx]; if(!eObj||!eObj.montobbo||!eObj.montobbo[mIdx]) return; eObj.montobbo[mIdx].liters=parseFloat(newVal)||0; save(); render(); }
+function deleteMontobboItem(listIdx,mIdx){ let list=entries.filter(e=>e.vid===curId&&e.month===selectedMonth); let eObj=list[listIdx]; if(!eObj||!eObj.montobbo) return; if(!confirm('এই POL আইটেম ডিলিট করবো?')) return; eObj.montobbo.splice(mIdx,1); save(); render(); }
+function render(){
+  $('monthBtn').textContent=bnMonth(selectedMonth)+' ▼';
+  let q=$('search').value.toLowerCase();
+  let sorted=[...vehicles].sort((a,b)=>{
+    let ta=typeOrder(a.type), tb=typeOrder(b.type);
+    if(ta!==tb) return ta-tb;
+    return baNum(b.ba)-baNum(a.ba);
+  });
+  if(q){ sorted=sorted.filter(v=>v.ba.includes(q)||v.type.toLowerCase().includes(q)); }
+  $('vehList').innerHTML=sorted.map((v,i)=>{
+    let isOpen=v.id===curId; let {list,tKm,tF}=calcFor(v); let grohon=getGrohonFor(v,selectedMonth); let tanki=getTankiFor(v,selectedMonth); let isEditing=editMode && editId===v.id; let detail='';
+    if(isOpen){
+      let rows=list.map((e,idx)=>{ let out=getOutFor(v.id,list,idx), km=e.inKm-out, fuel=(km/v.kpl).toFixed(1); let inCell=isEditing?`<input type="number" value="${e.inKm}" onchange="updateKmEntry(${idx},this.value)">`:`${bn(e.inKm)}`; let actCell=isEditing?`<button class="miniDel" onclick="event.stopPropagation();deleteKmEntry(${idx})">🗑️</button>`:`-`; return `<tr><td>${bn(idx+1)}</td><td>${bn(e.dateStr)}</td><td>${bn(out)}</td><td>${inCell}</td><td>${bn(km)}</td><td>${bn(fuel)} লি</td><td>${actCell}</td></tr>`; }).join('')||`<tr><td colspan=7>এন্ট্রি নাই</td></tr>`;
+      let nextOut=list.length?list[list.length-1].inKm:(entries.filter(e=>e.vid===v.id&&e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]?.inKm||v.start);
+      let belowRows=''; let belowCount=0;
+      list.forEach((e,idx)=>{ (e.montobbo||[]).forEach((m,mIdx)=>{ belowCount++; let litCell=isEditing?`<input type="number" step="0.1" value="${m.liters}" onchange="updateMontobboLiters(${idx},${mIdx},this.value)">`:`${bn(m.liters)} লি`; let actCell=isEditing?`<button class="miniDel" onclick="event.stopPropagation();deleteMontobboItem(${idx},${mIdx})">🗑️</button>`:''; belowRows+=`<tr><td>${bn(belowCount)}</td><td>${bn(e.dateStr)}</td><td>${m.grade}</td><td>${litCell}</td>${isEditing?`<td>${actCell}</td>`:''}</tr>`; }); });
+      let belowHtml = belowCount ? `<div class="belowWrap"><div class="belowTitle">পিওএল আইটেম</div><table class="belowTable"><thead><tr><th>ক্রমিক</th><th>তারিখ</th><th>নাম</th><th>পরিমাণ</th>${isEditing?'<th>ডিলিট</th>':''}</tr></thead><tbody>${belowRows}</tbody></table></div>` : '';
+      detail=`<div class="vehDetail"><div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"> <div><label>বিএ নং</label>${isEditing?`<input id="e-ba" value="${v.ba}">`:`<b>${bn(v.ba)}</b>`}</div> <div><label>গাড়ির প্রকার</label>${isEditing?`<select id="e-type"><option ${v.type==='মোটর সাইকেল'?'selected':''}>মোটর সাইকেল</option><option ${v.type==='জীপ'?'selected':''}>জীপ</option><option ${v.type==='পিকআপ'?'selected':''}>পিকআপ</option><option ${v.type==='৩ টন'?'selected':''}>৩ টন</option><option ${v.type==='মাইক্রো'?'selected':''}>মাইক্রো</option><option ${v.type==='এসি বাস'?'selected':''}>এসি বাস</option><option ${v.type==='নন এসি বাস'?'selected':''}>নন এসি বাস</option></select>`:`<b>${v.type}</b>`}</div> <div><label>মাস শুরুর কিঃমিঃ</label>${isEditing?`<input id="e-start" type="number" value="${v.start}">`:`<b>${bn(v.start)}</b>`}</div> <div><label>কেপিএল</label>${isEditing?`<input id="e-kpl" type="number" value="${v.kpl}">`:`<b>${bn(v.kpl)}</b>`}</div> <div><label>চলতি মাসে গ্রহণ</label>${isEditing?`<input id="e-grohon" type="number" step="0.1" value="${grohon}">`:`<b>${bn(grohon.toFixed(1))} লিটার</b>`}</div> <div><label>ট্যাংকি ব্যালেন্স</label><b>${bn(tanki.toFixed(1))} লিটার</b></div> <div><label>মোট তেল খরচ</label><b>${bn(tF.toFixed(1))} লিটার</b></div> <div><label>মোট কিঃমিঃ</label><b style="color:#122e18;font-size:20px">${bn(tKm)}</b></div> </div>${isEditing?`<div style="display:flex;gap:8px;margin-top:8px"><button class="editSmall" style="flex:1" onclick="saveVehicle('${v.id}')">✔️ সেভ</button><button class="editSmallRed" style="flex:1" onclick="cancelEdit()">❌ বাতিল</button></div>`:''}</div> <div class="sumbox"><div class="sum"><small>বরাদ্দ কিঃমিঃ</small><b>${bn(v.auth)}</b></div><div class="sum"><small>চলিত কিঃমিঃ</small><b>${bn(tKm)}</b></div><div class="sum"><small>অবশিষ্ট কিঃমিঃ</small><b>${bn(v.auth-tKm)}</b></div></div> ${CAN_EDIT?`<div class="entry"><b>ইন কিঃমিঃ</b><div class="inRow"><input type="number" id="f-in" placeholder="ইন কিঃমিঃ"><button type="button" id="f-commentBtn" class="montobboBtn" onclick="openMontobbo()">পিওএল আইটেম</button></div><div class="entryRow"><button class="addKmBtn" onclick="addEntry()">ADD</button></div></div>`:''} <div class="tableWrap"><table class="table"><thead><tr><th>ক্র/নং</th><th>তারিখ</th><th>আউট কিঃমিঃ</th><th>ইন কিঃমিঃ</th><th>কিঃমিঃ</th><th>তেল খরচ</th><th>মন্তব্য</th></tr></thead><tbody>${rows}</tbody></table></div>${belowHtml}</div>`;
+    }
+    return `<div class="vehItem"><div class="vehHead ${isOpen?'active':''}"><div onclick="selectVeh('${v.id}')" style="flex:1"><b>${bn(i+1)}. বিএ নং - ${bn(v.ba)}</b><br><small>${v.type} | মোট কিঃমিঃ ${bn(tKm)} | গ্রহণ ${bn(grohon.toFixed(1))}লি | ট্যাংকি ${bn(tanki.toFixed(1))}লি</small></div><div class="vehBtns">${CAN_EDIT?`<button class="iconBtn" onclick="event.stopPropagation();toggleEdit('${v.id}')">✏️</button><button class="iconBtn del" onclick="event.stopPropagation();deleteVehicle('${v.id}')">🗑️</button>`:''}</div></div>${detail}</div>`;
+  }).join('')||'<div style="text-align:center;padding:10px">গাড়ি নাই</div>';
+  applyRole();
+}
+function addEntry(){
+  if(!CAN_EDIT) return alert('COMMAND');
+  let inKmRaw=$('f-in').value; let inKm=inKmRaw?parseFloat(inKmRaw):0; let montobbo=[...selectedMontobbo];
+  if(!inKm && !montobbo.length) return alert('ইন কিঃমিঃ দাও নাইলে মন্তব্য থেকে আইটেম দাও');
+  let d=new Date(); let dateStr=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(); let iso=d.toISOString().slice(0,10); let v=vehicles.find(x=>x.id===curId); let list=entries.filter(e=>e.vid===curId&&e.month===selectedMonth); let nextOut=list.length?list[list.length-1].inKm:(entries.filter(e=>e.vid===curId&&e.month<selectedMonth).sort((a,b)=>b.inKm-a.inKm)[0]?.inKm||(v?v.start:0));
+  if(!inKm){ inKm=nextOut; }
+  let comment='-'; let newEntry={vid:curId, month:selectedMonth, dateStr, inKm, comment, montobbo}; entries.push(newEntry);
+  montobbo.forEach(m=>{ let item={ba:v?v.ba:'', grade:m.grade, liters:m.liters, date:iso, month:selectedMonth, entryDate:dateStr, ts:Date.now()}; if(window._ledgerSave) window._ledgerSave(item); let oc=JSON.parse(localStorage.getItem('vehicle_oil_changes')||'[]'); oc.push({ba:v?v.ba:'', type:'montobbo', grade:m.grade, liters:m.liters, month:selectedMonth, date:iso, ts:Date.now()}); localStorage.setItem('vehicle_oil_changes',JSON.stringify(oc)); });
+  selectedMontobbo=[]; save(); render();
+}
+function toggleEdit(id){ if(!CAN_EDIT) return; curId=id; if(editMode && editId===id){ editMode=false; editId=null; } else { editMode=true; editId=id; } render(); }
+function cancelEdit(){ editMode=false; editId=null; render(); }
+function saveVehicle(id){ let v=vehicles.find(x=>x.id===id); if(!v) return; v.ba=$('e-ba').value; v.type=$('e-type').value; v.start=+$('e-start').value; v.kpl=+$('e-kpl').value; if(!v.grohonByMonth) v.grohonByMonth={}; v.grohonByMonth[selectedMonth]=parseFloat($('e-grohon').value)||0; editMode=false; editId=null; save(); render(); }
+function deleteVehicle(id){ if(!CAN_EDIT) return; let v=vehicles.find(x=>x.id===id); if(confirm('বিএ '+ (v?v.ba:'') +' ডিলিট করবো? সব এন্ট্রি মুছে যাবে!')){ vehicles=vehicles.filter(x=>x.id!==id); entries=entries.filter(e=>e.vid!==id); if(curId===id) curId=''; save(); render(); } }
+function openMonth(){ let months=[...new Set(entries.filter(e=>e.vid===curId).map(e=>e.month))]; if(!months.includes(selectedMonth)) months.push(selectedMonth); months.sort().reverse(); $('monthList').innerHTML=months.map(m=>`<button class="${m===selectedMonth?'active':''}" onclick="selectMonth('${m}')">${bnMonth(m)}</button>`).join(''); $('monthPop').classList.remove('hidden'); }
+function selectMonth(m){ selectedMonth=m; save(); closeMonth(); render(); }
+function closeMonth(){ $('monthPop').classList.add('hidden'); }
+function addNewMonth(){ if(!CAN_EDIT) return alert('COMMAND'); let d=new Date(); let nm=prompt('নতুন মাস', d.toISOString().slice(0,7)); if(nm){ selectedMonth=nm; save(); closeMonth(); render(); } }
+function openAddVeh(){ if(!CAN_EDIT) return alert('COMMAND'); $('vehPop').classList.remove('hidden'); }
+function closeAddVeh(){ $('vehPop').classList.add('hidden'); }
+function saveNewVehicle(){ if(!CAN_EDIT) return; let ba=$('n-ba').value, start=+$('n-start').value, kpl=+$('n-kpl').value||9, auth=+$('n-auth').value||700; if(!ba||!start) return alert('বিএ নং আর মাস শুরুর কিঃমিঃ দাও'); let id='v'+Date.now(); vehicles.push({id,ba,type:$('n-type').value,start,kpl,auth,grohonByMonth:{}}); curId=id; save(); closeAddVeh(); $('n-ba').value=''; $('n-start').value=''; render(); }
+window.reloadData=()=>{ let vv=JSON.parse(localStorage.getItem('vdra_vehicles')||'[]'); if(vv && vv.length>0) vehicles=vv; let ee=JSON.parse(localStorage.getItem('vdra_entries')||'[]'); if(ee) entries=ee; selectedMonth=localStorage.getItem('vdra_month')||selectedMonth; curId=localStorage.getItem('vdra_cur')||curId; render(); };
+applyRole(); render();
+</script></body></html>
