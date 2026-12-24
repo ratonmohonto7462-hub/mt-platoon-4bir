@@ -3,68 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PARTS</title>
+<title>Leave Card - Senanibas Align Eng</title>
 <style>
-body{background:#1a1a1a;color:#fff;padding:12px;font-family:sans-serif;margin:0}
-.top{display:flex;gap:10px}
-.back-btn{background:#d4af37;border:0;padding:10px 16px;border-radius:10px;font-weight:800}
-.add-btn{flex:1;background:#25D366;border:0;border-radius:10px;font-weight:900;font-size:16px}
-.search{width:100%;padding:12px;margin:14px 0;border-radius:25px;border:1px solid #d4af37;background:#111;color:#fff;box-sizing:border-box;font-size:15px}
-.card{background:#222;border:1px solid #444;border-radius:14px;padding:12px;margin-bottom:12px}
-.card img{width:100%;height:200px;object-fit:cover;border-radius:10px}
-.card h3{margin:8px 0 4px 0;color:#d4af37}
-.card p{margin:0;color:#bbb;font-size:13px}
-.del{width:100%;padding:8px;background:#c62828;color:#fff;border:0;border-radius:8px;margin-top:8px;font-weight:700}
-.empty{text-align:center;margin-top:60px;font-size:18px}
-</style>
-</head>
-<body>
-<div class="top">
-<button class="back-btn" onclick="location.href='index.html'">⬅ BACK</button>
-<button class="add-btn" id="addBtn" onclick="location.href='add-parts.html'">+ ADD PARTS</button>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;font-family:SolaimanLipi,'Noto Sans Bengali'}
+body{margin:0;background:#e5e5e5}
+.panel{max-width:560px;margin:8px auto;background:#fff;padding:10px;border-radius:10px}
+.panel input{width:100%;padding:8px;margin:3px 0;border:1.2px solid #777;border-radius:5px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:7px;font-weight:900;margin-top:6px}
+.a4{width:210mm;height:297mm;background:#fff;margin:0 auto;display:flex;flex-direction:column;padding:0 10mm}
+.copy{width:190mm;height:93.5mm;min-height:93.5mm;max-height:93.5mm;padding-top:4mm;display:flex;flex-direction:column;gap:2.8mm;margin-bottom:1mm;border-bottom:0.6px dashed #888}
+.copy:last-child{border:none}
+.top{font-size:7.9pt;line-height:10pt;width:186mm;margin-left:2mm;margin-right:2mm;text-align:justify;text-align-last:justify;white-space:nowrap;font-weight:500}
+.title{font-size:10.2pt;font-weight:900;text-decoration:underline;text-align:center;margin:0.5mm 0}
+.line{font-size:8.9pt;line-height:11.5pt;display:flex;align-items:center;width:190mm;white-space:nowrap}
+.dot{border-bottom:1px dotted #000;flex:1;margin:0 1.3mm;min-width:4mm;text-align:center;font-weight:700;font-size:8.7pt}
+.b{font-weight:900;flex-shrink:0}
+.sd{border-bottom:1px dotted #000;text-align:center;font-weight:700;margin:0 1mm}
+.sd4{width:4mm;min-width:4mm}
+.sd6{width:6mm;min-width:6mm}
+.sd10{width:10mm;min-width:10mm}
+.sd24{width:26mm;min-width:26mm}
+.gap2{margin-top:6.5mm}
+.lbl{font-size:9pt;font-weight:700;color:#444;margin-top:5px}
+@media print{body{background:#fff} .panel{display:none} .a4{padding:0 10mm}}
+</style></head><body>
+
+<div class="panel">
+<div class="r"><input id="no" value="৪৫২১০২৮"><input id="pod" value="সৈনিক"></div>
+<input id="name" value="রতন চন্দ্র মহন্ত">
+<div class="lbl">কোম্পানী/শাখা আগের blank</div>
+<input id="firstBox" placeholder="এখানে লিখলে Company এর আগের ........ তে বসবে">
+<div class="r"><input id="comp" value="ঢাকা"><input id="gram" value="বাগপুর"></div>
+<div class="r"><input id="po" value="উত্তর পানাপুকুর"><input id="thana" value="গংগাচড়া"></div>
+<div class="r"><input id="zela" value="রংপুর"><input id="tele" placeholder="টেলিগ্রাম"></div>
+<input id="mob" value="০১৭০৭-৯১২০৯৪">
+<button class="btn" onclick="window.print()">Save as PDF - ISO A4</button>
 </div>
-<input class="search" id="search" placeholder="🔍   Search Parts..." oninput="renderParts()">
-<div id="list"></div>
+
+<div class="a4" id="a4"></div>
+
 <script>
-// Role চেক - সব জায়গা থেকে খুঁজবো
-function getRole(){
-  let r = localStorage.getItem("mt_role") || localStorage.getItem("role") || localStorage.getItem("mtRole") || localStorage.getItem("user_role") || "";
-  return r.toUpperCase();
+function render(){
+ const V=id=>document.getElementById(id).value.trim();
+ const d={no:V('no'),pod:V('pod'),name:V('name'),first:V('firstBox'),comp:V('comp'),gram:V('gram'),po:V('po'),thana:V('thana'),zela:V('zela'),tele:V('tele'),mob:V('mob')};
+ const dot=t=> t?`<span class="dot">${t}</span>`:`<span class="dot"></span>`;
+ let one=`<div class="copy">
+ <div class="top">আমি এই মর্মে প্রত্যয়ন করছি যে, যে কোন প্রকার ছুটি থাকাকালীন আমি কোন প্রকার মটর সাইকেলে আরোহন করবো না এবং চালাবো না বলে নিম্নে স্বাক্ষর করলাম।</div>
+ <div class="title">ছুটির সনদ পত্র</div>
+ <div class="line"><span class="b">নং</span>${dot(d.no)}<span class="b">পদবী</span>${dot(d.pod)}<span class="b">নাম</span>${dot(d.name)}<span class="b">ইউনিট</span><span class="dot">৪ বীর</span></div>
+ <div class="line">${dot(d.first)}<span class="b">কোম্পানী/শাখা</span><span class="dot">${d.comp}</span><span class="b">সেনানিবাস। তাহাকে</span><span class="dot"></span><span class="b">/</span><span class="dot"></span><span class="b">/২০২৬</span></div>
+ <div class="line"><span class="b">হইতে</span><span class="dot"></span><span class="b">/</span><span class="dot"></span><span class="b">/২০২৬ ইং পর্যন্ত মোট</span><span class="dot"></span><span class="b">দিনের ছুটি মঞ্জুর করা হলো।</span></div>
+ <div class="title" style="font-size:8.8pt">ছুটি থাকাকালীন তাহার ঠিকানা নিম্নরূপ</div>
+ <div class="line"><span class="b">গ্রাম</span>${dot(d.gram)}<span class="b">পোষ্ট</span>${dot(d.po)}<span class="b">থানা/উপজেলা</span>${dot(d.thana)}</div>
+ <div class="line"><span class="b">টেলিগ্রাম অফিস</span>${dot(d.tele)}<span class="b">জেলা</span>${dot(d.zela)}</div>
+ <div class="line gap2"><span class="b">স্থান</span><span class="sd sd4"></span><span class="sd sd10">ঢাকা</span><span class="sd sd4"></span><span class="b">সেনানিবাস।</span></div>
+ <div class="line"><span class="b">তারিখ</span><span class="sd sd6"></span><span class="b">/</span><span class="sd sd6"></span><span class="b">/২০২৬ ইং। মোবাঃ</span><span class="sd sd24">${d.mob}</span></div>
+ </div>`;
+ document.getElementById('a4').innerHTML=one+one+one;
 }
-function isMTCLK(){
-  let r = getRole();
-  // COMMAND / MT CLK থাকলে MT CLK, শুধু COMMAND থাকলে না
-  return r.includes("MT CLK") || r.includes("MTCLK");
-}
-
-function renderParts(){
-  let q = document.getElementById('search').value.toLowerCase();
-  let list = JSON.parse(localStorage.getItem("parts") || "[]");
-  let box = document.getElementById('list');
-  let showDel = isMTCLK();
-
-  // COMMAND হলে ADD বাটন লুকাও
-  document.getElementById('addBtn').style.display = showDel ? "block" : "none";
-
-  let filtered = list.filter(p => (p.name + " " + (p.desc||"")).toLowerCase().includes(q));
-  if(filtered.length === 0){ box.innerHTML = '<div class="empty">No Parts Yet</div>'; return; }
-  let h = "";
-  filtered.forEach((p) => {
-    let realIndex = list.indexOf(p);
-    let delBtn = showDel ? `<button class="del" onclick="delPart(${realIndex})">🗑️ Delete</button>` : "";
-    h += `<div class="card"><img src="${p.imageUrl}"><h3>${p.name}</h3><p>${p.desc || ""}</p>${delBtn}</div>`;
-  });
-  box.innerHTML = h;
-}
-function delPart(i){
-  if(!isMTCLK()){ alert("⛔ Only MT CLK can delete"); return; }
-  if(!confirm("Delete করবা?")) return;
-  let list = JSON.parse(localStorage.getItem("parts") || "[]");
-  list.splice(i, 1);
-  localStorage.setItem("parts", JSON.stringify(list));
-  renderParts();
-}
-renderParts();
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',render));
+render();
 </script>
-</body>
-</html>
+</body></html>
