@@ -2,111 +2,125 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>আলো - সাহায্য চাই</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>আলো - অন্ধ বন্ধুর সাহায্য</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e60000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-body{font-family:Arial; text-align:center; background:#FFF9E6; margin:0; padding:15px;}
-h1{font-size:38px; color:#1A56DB; margin:15px 0 5px;}
-p{font-size:20px; margin:8px 0;}
-#bigBtn{width:100%; height:340px; background:#DC2626; color:white; font-size:42px; font-weight:bold; border:none; border-radius:40px; margin-top:15px; line-height:1.3; box-shadow:0 10px 25px rgba(0,0,0,0.3);}
-#bigBtn:disabled{background:#16A34A;}
-#roomBox{display:none; background:white; padding:18px; border-radius:20px; margin-top:15px;}
-#roomCode{font-size:44px; font-weight:bold; color:#1A56DB;}
-#statusBox{background:#FEF3C7; padding:12px; border-radius:15px; margin-top:12px; font-size:18px; font-weight:bold; text-align:left;}
-.ok{color:#16A34A;} .wait{color:#EA580C;}
-iframe{width:100%; height:420px; border:none; border-radius:15px; background:#000; margin-top:12px; display:none;}
-.small{font-size:15px; color:#555;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Hind Siliguri,sans-serif;background:#fff;color:#111;text-align:center;padding:15px}
+h1{font-size:32px;color:#e60000;margin-top:10px}
+p{font-size:20px;margin:10px 0}
+#bigBtn{width:280px;height:280px;border-radius:50%;background:#e60000;color:#fff;font-size:32px;font-weight:bold;border:8px solid #ffcccc;box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer}
+#bigBtn.locked{background:green;border-color:#b6ffba}
+#status{font-size:22px;font-weight:bold;margin:15px 0;min-height:60px}
+#roomBox{font-size:24px;background:#fff3cd;padding:12px;border-radius:12px;display:none}
+#meet{width:100%;height:420px;border:none;border-radius:15px;display:none;margin-top:10px}
+#installBtn{background:#111;color:#fff;padding:12px 20px;border:none;border-radius:10px;font-size:18px;margin-top:10px}
 </style>
 </head>
 <body>
-
-<h1>🌟 আলো 🌟</h1>
-<p><b>শুধু নিচের ১টা লাল বাটনে চাপ দাও<br>বাকি সব অটো হয়ে যাবে</b></p>
-
-<button id="bigBtn" onclick="sobiAuto()">🆘<br>সাহায্য চাই<br><span style="font-size:22px;">এই একটায় চাপ দাও</span></button>
-
-<div id="roomBox">
-<h2>✅ সাহায্য চাওয়া হয়েছে</h2>
-<p>তোমার কোড:</p>
-<div id="roomCode"></div>
-<p class="small">এই কোডটা তোমার বন্ধু দেখে নিবে, তোমার কিছু করা লাগবে না</p>
-</div>
-
-<div id="statusBox" style="display:none;">
-<div id="s1">⏳ ক্যামেরা চালু হচ্ছে...</div>
-<div id="s2">⏳ মাইক চালু হচ্ছে...</div>
-<div id="s3">⏳ লোকেশন নেওয়া হচ্ছে...</div>
-<div id="s4">⏳ স্ক্রিন শেয়ার চাওয়া হচ্ছে...</div>
-<div id="s5">⏳ সাহায্যকারীর সাথে কানেক্ট হচ্ছে...</div>
-</div>
-
-<iframe id="jitsiFrame" allow="camera; microphone; fullscreen; display-capture"></iframe>
-<p class="small" id="nicheText" style="display:none;">তুমি এখন সাহায্যকারীর সাথে কানেক্টেড। চিন্তা করো না, সাহায্য আসছে।</p>
+<h1>আলো</h1>
+<p>আমি তোমার পাশে আছি</p>
+<div id="status">সাহায্য লাগলে নিচের লাল বাটনে ১ বার চাপ দাও</div>
+<button id="bigBtn" onclick="startAlo()">সাহায্য<br>লাগবে</button>
+<div id="roomBox">তোমার রুম কোড: <b id="roomCode"></b><br>এই কোডটা সাহায্যকারীকে বলো</div>
+<iframe id="meet" allow="camera; microphone; fullscreen; display-capture"></iframe>
+<br><button id="installBtn" onclick="installApp()">অ্যাপ ইনস্টল করো</button>
+<p style="font-size:15px;color:#666">বন্ধ করতে চাইলে বাটনে ৩ সেকেন্ড ধরে চাপ দিয়ে রাখো</p>
 
 <script>
-let room = "";
-function bolun(t){try{let m=new SpeechSynthesisUtterance(t); m.lang='bn-BD'; m.rate=0.85; speechSynthesis.speak(m);}catch(e){}}
-function ok(id, txt){document.getElementById(id).innerHTML="✅ "+txt; document.getElementById(id).className="ok";}
+let room = localStorage.getItem('alo_room');
+let locked = false;
+let pressTimer;
+let deferredPrompt;
 
-async function sobiAuto(){
-  // ১. রুম বানাও
-  room = "Alo-" + Math.floor(1000 + Math.random()*9000);
-  localStorage.setItem("alo_room", room);
-  document.getElementById('roomCode').innerText = room;
-  document.getElementById('roomBox').style.display = 'block';
-  document.getElementById('statusBox').style.display = 'block';
-  document.getElementById('nicheText').style.display = 'block';
+if(!room){
+  room = 'Alo-' + Math.floor(1000 + Math.random()*9000);
+  localStorage.setItem('alo_room', room);
+}
+document.getElementById('roomCode').innerText = room;
 
-  let btn = document.getElementById('bigBtn');
-  btn.disabled = true;
-  btn.innerHTML = "✅<br>হয়ে গেছে<br><span style='font-size:22px;'>আর চাপ দেওয়া লাগবে না</span>";
-
-  bolun("সাহায্য চাওয়া হয়েছে। সবকিছু অটো চালু হচ্ছে। একটু অপেক্ষা করো।");
-
-  // ২. ক্যামেরা + মাইক অটো
-  try{
-    let stream = await navigator.mediaDevices.getUserMedia({video:true, audio:true});
-    ok("s1","ক্যামেরা চালু হয়ে গেছে");
-    ok("s2","মাইক চালু হয়ে গেছে");
-    // ক্যামেরা বন্ধ করে দিই, Jitsi তে আবার চালু হবে
-    stream.getTracks().forEach(t=>t.stop());
-  }catch(e){
-    document.getElementById('s1').innerHTML="⚠️ ক্যামেরা Allow দাও, আমি আবার চেষ্টা করছি";
-  }
-
-  // ৩. লোকেশন অটো
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(function(pos){
-      let link="https://maps.google.com/?q="+pos.coords.latitude+","+pos.coords.longitude;
-      localStorage.setItem("alo_loc", link);
-      ok("s3","লোকেশন পাওয়া গেছে, বন্ধু দেখতে পারবে");
-    },function(){
-      document.getElementById('s3').innerHTML="⚠️ লোকেশন Allow দাও";
-    });
-  }
-
-  // ৪. স্ক্রিন শেয়ার অটো চাইবে - ১ বার Allow দিলেই হবে
-  try{
-    let sStream = await navigator.mediaDevices.getDisplayMedia({video:true});
-    ok("s4","স্ক্রিন শেয়ার চালু হয়ে গেছে, বন্ধু তোমার স্ক্রিন দেখতে পারবে");
-    // স্ক্রিন শেয়ার চালু থাকবে, বন্ধ করবো না
-  }catch(e){
-    document.getElementById('s4').innerHTML="ℹ️ স্ক্রিন শেয়ার Allow দিলে বন্ধু তোমার স্ক্রিন দেখতে পারবে। না দিলেও ক্যামেরা দিয়ে দেখতে পারবে।";
-  }
-
-  // ৫. Jitsi তে অটো ঢুকায় দাও - বন্ধুকে আর কিছু করতে হবে না
-  let frame = document.getElementById('jitsiFrame');
-  frame.style.display='block';
-  frame.src="https://meet.jit.si/"+room;
-  ok("s5","সাহায্যকারীর সাথে কানেক্ট হয়ে গেছে");
-  bolun("সব হয়ে গেছে। তোমার বন্ধু এখন তোমার ক্যামেরা আর স্ক্রিন দেখতে পারবে। তোমার রুমের নাম "+room+"। চিন্তা করো না, সাহায্য আসছে।");
+// PWA Service Worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js');
 }
 
-window.onload=function(){
-  setTimeout(function(){
-    bolun("আলোতে স্বাগতম। সাহায্য লাগলে শুধু লাল বাটনে একবার চাপ দাও। বাকি সব অটো হয়ে যাবে।");
-  },800);
-};
+// স্ক্রিন জ্বালিয়ে রাখা
+async function keepScreenOn(){
+  try{ if('wakeLock' in navigator){ await navigator.wakeLock.request('screen'); } }catch(e){}
+}
+
+// কথা বলানো
+function speak(text){
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'bn-BD'; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+
+// ১ বাটনে সব চালু
+function startAlo(){
+  if(locked){ speak('সাহায্য уже চলছে, আর চাপ দিতে হবে না'); return; }
+  locked = true;
+  const btn = document.getElementById('bigBtn');
+  btn.classList.add('locked');
+  btn.innerHTML = 'সাহায্য<br>চলছে...';
+  document.getElementById('status').innerText = 'হয়ে গেছে! সাহায্য আসছে, এই পেজেই থাকো';
+  document.getElementById('roomBox').style.display = 'block';
+  document.getElementById('meet').style.display = 'block';
+  document.getElementById('meet').src = 'https://meet.jit.si/' + room + '#config.startWithAudioMuted=false&config.startWithVideoMuted=false';
+  speak('হয়ে গেছে। সাহায্য আসছে। তুমি এই পেজেই থাকো, কোথাও যেও না।');
+  keepScreenOn();
+}
+
+// ৩ সেকেন্ড ধরে চাপ দিলে বন্ধ হবে
+const btnEl = document.getElementById('bigBtn');
+btnEl.addEventListener('touchstart', ()=>{
+  if(!locked) return;
+  pressTimer = setTimeout(()=>{
+    if(confirm('তুমি কি সত্যি বন্ধ করতে চাও?')){
+      locked = false;
+      btnEl.classList.remove('locked');
+      btnEl.innerHTML = 'সাহায্য<br>লাগবে';
+      document.getElementById('meet').src = '';
+      document.getElementById('meet').style.display = 'none';
+      document.getElementById('status').innerText = 'সাহায্য বন্ধ হয়ে গেছে';
+      speak('সাহায্য বন্ধ হয়ে গেছে');
+    }
+  }, 3000);
+});
+btnEl.addEventListener('touchend', ()=>{ clearTimeout(pressTimer); });
+
+// বের হতে চাইলে আটকানো
+window.addEventListener('beforeunload', (e)=>{
+  if(locked){
+    e.preventDefault();
+    e.returnValue = 'সাহায্য চলছে, বের হলে সাহায্য বন্ধ হয়ে যাবে';
+  }
+});
+
+// Install Prompt
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault(); deferredPrompt = e;
+});
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); }
+  else{ alert('উপরে ৩ ডটে চাপ দিয়ে Add to Home Screen এ চাপ দাও'); }
+}
+
+// ভয়েসে অটো চালু: বন্ধু যদি বলে "সাহায্য লাগবে"
+if('webkitSpeechRecognition' in window){
+  const rec = new webkitSpeechRecognition();
+  rec.lang = 'bn-BD'; rec.continuous = true;
+  rec.onresult = (e)=>{
+    const t = e.results[e.results.length-1][0].transcript;
+    if(t.includes('সাহায্য')) startAlo();
+  };
+  try{ rec.start(); }catch(e){}
+}
 </script>
 </body>
 </html>
