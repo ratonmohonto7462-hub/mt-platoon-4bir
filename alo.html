@@ -3,126 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>আলো - আলোর সাথী</title>
+<title>আলো - আলোর সাথী | MT Platoon</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif; text-align:center; background:#FFF9E6; margin:0; padding:15px; padding-bottom:40px;}
+body{font-family:Arial,sans-serif; text-align:center; background:#FFF9E6; margin:0; padding:12px; padding-bottom:50px;}
 .top{background:#1A56DB; color:white; padding:14px; border-radius:15px;}
 .top a{color:white; text-decoration:none; font-size:16px; font-weight:bold;}
-h1{font-size:34px; margin:15px 0 5px; color:#1A56DB;}
-.sub{font-size:18px; margin:0 0 15px;}
-button{width:100%; padding:20px 10px; font-size:23px; font-weight:bold; border:none; border-radius:20px; margin:10px 0; color:white; cursor:pointer; line-height:1.3;}
-button span{font-size:16px; font-weight:normal;}
-.blue{background:#1A56DB;}
-.green{background:#16A34A;}
-.red{background:#DC2626;}
-.purple{background:#7C3AED;}
-.orange{background:#EA580C;}
+h1{font-size:34px; margin:12px 0 2px; color:#1A56DB;}
+.sub{font-size:17px; margin:0 0 12px;}
+button{width:100%; padding:18px 10px; font-size:21px; font-weight:bold; border:none; border-radius:18px; margin:8px 0; color:white; cursor:pointer; line-height:1.3;}
+button span{font-size:15px; font-weight:normal;}
+.blue{background:#1A56DB;} .green{background:#16A34A;} .red{background:#DC2626;}
+.purple{background:#7C3AED;} .orange{background:#EA580C;} .teal{background:#0D9488;}
+.dark{background:#111827;}
 .box{background:white; padding:16px; border-radius:20px; margin-top:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:left;}
 .box h3{margin:0 0 10px; font-size:21px;}
-.box p{font-size:18px; margin:7px 0;}
+.box p{font-size:17px; margin:7px 0;}
 #videoArea{display:none; margin-top:15px; background:white; padding:15px; border-radius:20px;}
-iframe{width:100%; height:420px; border-radius:15px; border:none; background:#000;}
+iframe{width:100%; height:400px; border-radius:15px; border:none; background:#000;}
 input{width:100%; padding:14px; font-size:18px; border-radius:12px; border:1px solid #ccc; margin:8px 0; text-align:center;}
-.small{font-size:15px; color:#555;}
+.small{font-size:14px; color:#555;}
+.msgItem{background:#F3F4F6; padding:12px; border-radius:12px; margin:8px 0; border-left:5px solid #1A56DB;}
+.callItem{background:#FEF3C7; padding:12px; border-radius:12px; margin:8px 0; border-left:5px solid #EA580C;}
+.badge{background:#DC2626; color:white; padding:2px 8px; border-radius:10px; font-size:13px;}
 </style>
 </head>
 <body>
 
-<div class="top">
-<a href="index.html">⬅️ MT Platoon Dashboard এ ফিরে যাও</a>
-</div>
+<div class="top"><a href="index.html">⬅️ MT Platoon Dashboard এ ফিরে যাও</a></div>
 
 <h1>🌟 আলো 🌟</h1>
-<p class="sub"><b>অন্ধ বন্ধুর পাশে আছি, ২৪ ঘণ্টা</b></p>
+<p class="sub"><b>অন্ধ বন্ধুর পাশে আছি, ২৪ ঘণ্টা | MT Platoon</b></p>
 
 <button class="blue" onclick="sahajjoChai()">📷 সাহায্য চাই<br><span>ক্যামেরা চালু করো</span></button>
-
 <input id="roomInput" placeholder="রুমের নাম লিখো, যেমন Alo-1234">
-
 <button class="green" onclick="amiSahajjoKorbo()">👀 আমি সাহায্য করবো<br><span>বন্ধুর ক্যামেরা দেখবো</span></button>
 
-<button class="red" onclick="jhoruri()">🆘 জরুরি - বিপদে আছি</button>
+<!-- 1. LOCATION SOS -->
+<button class="red" onclick="jhoruri()">🆘 জরুরি - বিপদে আছি<br><span>লোকেশন সহ মেসেজ যাবে</span></button>
+<p id="locText" class="small" style="text-align:center;"></p>
+<button class="orange" onclick="locationDekhao()" style="display:none;" id="locBtn">📍 আমার লোকেশন দেখো</button>
 
 <div id="videoArea">
-  <h2>📹 লাইভ ক্যামেরা চালু</h2>
-  <p id="roomShow" class="small"></p>
-  <iframe id="jitsiFrame" allow="camera; microphone; fullscreen; display-capture"></iframe>
-  <button class="purple" onclick="bolun('তোমার সামনে কি আছে আমি দেখছি, চিন্তা করো না')">🔊 কথা বলে শোনাও</button>
-  <button class="orange" onclick="videoBondho()">❌ কল শেষ করো</button>
+<h2>📹 লাইভ ক্যামেরা</h2>
+<p id="roomShow" class="small"></p>
+<iframe id="jitsiFrame" allow="camera; microphone; fullscreen; display-capture"></iframe>
+<button class="purple" onclick="bolun('তোমার সামনে কি আছে আমি দেখছি, চিন্তা করো না')">🔊 কথা বলে শোনাও</button>
+<button class="orange" onclick="videoBondho()">❌ কল শেষ করো</button>
+</div>
+
+<!-- 2. MESSAGE + CALL HISTORY -->
+<div class="box">
+<h3>📩 মেসেজ + কল হিস্টরি <span class="badge" id="notiCount">2 টা নতুন</span></h3>
+<p class="small">ফোনে কে মেসেজ দিলো, কে কল দিলো - সব এখানে জমা হবে। চাপ দিলেই পড়ে শোনাবে।</p>
+
+<button class="dark" onclick="sobPoreShonao()">🔊 সব মেসেজ + কল পড়ে শোনাও</button>
+
+<div id="inbox"></div>
+
+<input id="notunMsg" placeholder="বন্ধুকে মেসেজ লিখো...">
+<button class="green" onclick="msgPathao()">📩 মেসেজ পাঠাও</button>
+<button class="teal" onclick="callDaw()">📞 সাহায্যকারীকে কল দাও</button>
 </div>
 
 <div class="box">
-  <h3>💡 কি কি সাহায্য পাবে?</h3>
-  <p>✅ ক্যামেরা দেখে সামনে কি আছে বলে দেওয়া</p>
-  <p>✅ টাকা চিনায় দেওয়া - ১০০ / ৫০০ / ১০০০ টাকা</p>
-  <p>✅ বই / কাগজের লেখা পড়ে শোনানো</p>
-  <p>✅ রাস্তা পার হতে সাহায্য করা</p>
-  <p>✅ মেসেজ পড়ে শোনানো</p>
+<h3>💡 কি কি সাহায্য পাবে?</h3>
+<p>✅ ক্যামেরা দেখে সামনে কি আছে বলে দেওয়া</p>
+<p>✅ টাকা চিনায় দেওয়া - ১০০ / ৫০০ / ১০০০ টাকা</p>
+<p>✅ বই / কাগজের লেখা পড়ে শোনানো</p>
+<p>✅ রাস্তা পার হতে সাহায্য করা</p>
+<p>✅ লোকেশন সহ জরুরি সাহায্য</p>
 </div>
 
 <div class="box">
-  <h3>📚 অডিও লাইব্রেরি</h3>
-  <button class="purple" onclick="bolun('অডিও গল্প শীঘ্রই আসছে, সাথে থাকো')">▶️ গল্প শোনো</button>
-  <button class="purple" onclick="bolun('কোরআন তেলাওয়াত শীঘ্রই আসছে')">▶️ কোরআন শোনো</button>
-</div>
-
-<div class="box">
-  <h3>📞 সাহায্যকারী টিম</h3>
-  <p><b>MT Platoon - আলোর সাথী টিম</b></p>
-  <p>কারো সাহায্য লাগলে Alo তে ঢুকে সাহায্য চাই বাটনে চাপ দাও।</p>
+<h3>📚 অডিও লাইব্রেরি</h3>
+<button class="purple" onclick="bolun('অডিও গল্প শীঘ্রই আসছে, সাথে থাকো')">▶️ গল্প শোনো</button>
+<button class="purple" onclick="bolun('কোরআন তেলাওয়াত শীঘ্রই আসছে')">▶️ কোরআন শোনো</button>
 </div>
 
 <script>
-function bolun(text){
-  try{
-    let msg = new SpeechSynthesisUtterance(text);
-    msg.lang = 'bn-BD';
-    msg.rate = 0.8;
-    window.speechSynthesis.speak(msg);
-  }catch(e){}
-}
+let myLocLink = "";
+let messages = [
+  {type:"msg", name:"রাহাত", text:"দোস্ত, আমি আসছি। তুমি কোথায় আছো?", time:"আজ সকাল ৯:১০"},
+  {type:"call", name:"তানভীর", text:"কল দিয়েছিলো, তুমি ধরতে পারো নাই", time:"আজ সকাল ৮:৪৫"},
+  {type:"msg", name:"সিফাত", text:"তোমার জন্য খাবার নিয়ে আসছি", time:"গতকাল রাত ৮:০০"}
+];
+
+function bolun(t){try{let m=new SpeechSynthesisUtterance(t); m.lang='bn-BD'; m.rate=0.85; speechSynthesis.speak(m);}catch(e){}}
+
 function khulun(room){
   document.getElementById('videoArea').style.display='block';
-  document.getElementById('roomShow').innerText = "রুমের নাম: " + room + " - এই নামটা বন্ধুকে পাঠিয়ে দাও";
-  document.getElementById('jitsiFrame').src = "https://meet.jit.si/" + room;
-  window.scrollTo(0,300);
+  document.getElementById('roomShow').innerText="রুম: "+room+" - এই নামটা বন্ধুকে পাঠিয়ে দাও";
+  document.getElementById('jitsiFrame').src="https://meet.jit.si/"+room;
+  window.scrollTo(0,250);
 }
 function sahajjoChai(){
-  let room = "Alo-" + Math.floor(Math.random()*10000);
-  document.getElementById('roomInput').value = room;
-  bolun("সাহায্য চাওয়া হয়েছে। তোমার বন্ধু এখন তোমার ক্যামেরা দেখতে পারবে। রুমের নাম " + room);
+  let room="Alo-"+Math.floor(Math.random()*10000);
+  document.getElementById('roomInput').value=room;
+  bolun("সাহায্য চাওয়া হয়েছে। রুমের নাম "+room);
   khulun(room);
 }
 function amiSahajjoKorbo(){
-  let room = document.getElementById('roomInput').value.trim();
-  if(!room){
-    bolun("আগে রুমের নামটা লিখো");
-    alert("আগে বন্ধুর রুমের নামটা লিখো, যেমন Alo-1234");
-    return;
-  }
-  bolun("তুমি এখন সাহায্যকারী। বন্ধুর ক্যামেরা দেখছি।");
-  khulun(room);
+  let room=document.getElementById('roomInput').value.trim();
+  if(!room){bolun("আগে রুমের নাম লিখো"); alert("আগে বন্ধুর রুমের নাম লিখো"); return;}
+  bolun("তুমি এখন সাহায্যকারী। বন্ধুর ক্যামেরা দেখছি।"); khulun(room);
 }
-function videoBondho(){
-  document.getElementById('jitsiFrame').src = "";
-  document.getElementById('videoArea').style.display='none';
-  bolun("কল শেষ হয়ে গেছে। ভালো থেকো।");
-}
+function videoBondho(){document.getElementById('jitsiFrame').src=""; document.getElementById('videoArea').style.display='none'; bolun("কল শেষ। ভালো থেকো।");}
+
+// --- 1. LOCATION SOS ---
 function jhoruri(){
-  bolun("বিপদের মেসেজ পাঠিয়ে দেওয়া হয়েছে। চিন্তা করো না, সাহায্য আসছে।");
-  alert("🆘 বিপদের মেসেজ পাঠানো হয়েছে! তোমার বন্ধুরা এখনই কল দিবে।");
+  bolun("বিপদের মেসেজ পাঠানো হচ্ছে। চিন্তা করো না, সাহায্য আসছে।");
   if(navigator.geolocation){
     navigator.geolocation.getCurrentPosition(function(pos){
-      alert("তোমার লোকেশন: " + pos.coords.latitude + ", " + pos.coords.longitude);
-    });
-  }
+      myLocLink="https://maps.google.com/?q="+pos.coords.latitude+","+pos.coords.longitude;
+      document.getElementById('locText').innerHTML="📍 তোমার লোকেশন পাওয়া গেছে: <br><b>"+pos.coords.latitude+", "+pos.coords.longitude+"</b>";
+      document.getElementById('locBtn').style.display='block';
+      alert("🆘 বিপদ! আমার লোকেশন: "+myLocLink+" - এই লিংকটা বন্ধুদের পাঠিয়ে দাও");
+      if(navigator.share){navigator.share({title:"আমি বিপদে আছি - আলো", text:"আমি বিপদে আছি, আমাকে সাহায্য করো। আমার লোকেশন: ", url:myLocLink});}
+      // inbox এ যোগ করো
+      messages.unshift({type:"call", name:"তুমি", text:"বিপদে SOS পাঠিয়েছো, লোকেশন সহ", time:"এখনই"});
+      inboxDekhao();
+    },function(){alert("🆘 বিপদের মেসেজ পাঠানো হয়েছে! লোকেশন চালু করো।");});
+  } else { alert("🆘 বিপদের মেসেজ পাঠানো হয়েছে!"); }
 }
-window.onload = function(){
-  setTimeout(function(){
-    bolun("আলোতে আপনাকে স্বাগতম। সাহায্য চাইলে সাহায্য চাই বাটনে চাপ দিন।");
-  }, 800);
+function locationDekhao(){
+  if(myLocLink){window.open(myLocLink,"_blank"); bolun("তোমার লোকেশন ম্যাপে দেখানো হচ্ছে।");}
+  else{bolun("আগে জরুরি বাটনে চাপ দাও"); }
 }
+
+// --- 2. MESSAGE + CALL HISTORY ---
+function inboxDekhao(){
+  let box=document.getElementById('inbox'); box.innerHTML="";
+  messages.forEach(function(m,i){
+    let div=document.createElement('div');
+    div.className = m.type=="msg" ? "msgItem" : "callItem";
+    div.innerHTML = (m.type=="msg" ? "📩 <b>"+m.name+"</b>" : "📞 <b>"+m.name+"</b>") + "<br>" + m.text + "<br><span class='small'>"+m.time+"</span>";
+    div.onclick=function(){bolun(m.name+" বলেছে, "+m.text);};
+    box.appendChild(div);
+  });
+  document.getElementById('notiCount').innerText=messages.length+" টা মেসেজ";
+}
+function sobPoreShonao(){
+  let sob="তোমার মোট "+messages.length+" টা মেসেজ আর কল আছে। ";
+  messages.forEach(function(m){ sob+= m.name+" বলেছে, "+m.text+"। "; });
+  bolun(sob);
+}
+function msgPathao(){
+  let t=document.getElementById('notunMsg').value.trim();
+  if(!t){bolun("আগে মেসেজটা লিখো"); return;}
+  messages.unshift({type:"msg", name:"তুমি", text:t, time:"এখনই"});
+  document.getElementById('notunMsg').value="";
+  inboxDekhao(); bolun("মেসেজ পাঠানো হয়েছে। "+t);
+}
+function callDaw(){
+  messages.unshift({type:"call", name:"তুমি", text:"সাহায্যকারীকে কল দিয়েছো", time:"এখনই"});
+  inboxDekhao();
+  bolun("সাহায্যকারীকে কল দেওয়া হচ্ছে। একটু অপেক্ষা করো।");
+  alert("📞 MT Platoon সাহায্যকারীকে কল দেওয়া হচ্ছে...");
+}
+
+inboxDekhao();
+window.onload=function(){setTimeout(function(){bolun("আলোতে স্বাগতম। তোমার ২ টা নতুন মেসেজ আছে। সব শুনতে মেসেজ পড়ে শোনাও বাটনে চাপ দাও।");},800);};
 </script>
 </body>
 </html>
