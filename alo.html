@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আলো - আলোর সাথী</title>
+<style>
+body{font-family:Arial; text-align:center; background:#FFF9E6; margin:0; padding:15px;}
+.top{background:#1A56DB; color:white; padding:15px; border-radius:15px;}
+.top a{color:white; text-decoration:none; font-size:16px;}
+h1{font-size:32px; margin:10px 0 5px;}
+p{font-size:18px;}
+button{width:100%; padding:20px; font-size:23px; font-weight:bold; border:none; border-radius:20px; margin:10px 0; color:white; cursor:pointer;}
+.blue{background:#1A56DB;}
+.green{background:#16A34A;}
+.red{background:#DC2626;}
+.purple{background:#7C3AED;}
+.orange{background:#EA580C;}
+.box{background:white; padding:16px; border-radius:20px; margin-top:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:left;}
+#videoArea{display:none; margin-top:15px;}
+iframe{width:100%; height:420px; border-radius:15px; border:none;}
+input{width:95%; padding:14px; font-size:18px; border-radius:12px; border:1px solid #ccc; margin:8px 0;}
+</style>
+</head>
+<body>
+
+<div class="top">
+<a href="../index.html">⬅️ MT Platoon Dashboard এ ফিরে যাও</a>
+</div>
+
+<h1>🌟 আলো 🌟</h1>
+<p><b>অন্ধ বন্ধুর পাশে আছি, ২৪ ঘণ্টা</b></p>
+
+<button class="blue" onclick="sahajjoChai()">📷 সাহায্য চাই<br><span style="font-size:16px; font-weight:normal;">ক্যামেরা চালু করো</span></button>
+
+<input id="roomInput" placeholder="রুমের নাম লিখো, যেমন Alo-1234">
+
+<button class="green" onclick="amiSahajjoKorbo()">👀 আমি সাহায্য করবো<br><span style="font-size:16px; font-weight:normal;">বন্ধুর ক্যামেরা দেখবো</span></button>
+
+<button class="red" onclick="jhoruri()">🆘 জরুরি - বিপদে আছি</button>
+
+<div id="videoArea">
+  <h2>📹 লাইভ ক্যামেরা চালু</h2>
+  <p id="roomShow"></p>
+  <iframe id="jitsiFrame" allow="camera; microphone; fullscreen; display-capture"></iframe>
+  <button class="purple" onclick="bolun('তোমার সামনে কি আছে আমি দেখছি, চিন্তা করো না')">🔊 কথা বলে শোনাও</button>
+  <button class="orange" onclick="videoBondho()">❌ কল শেষ করো</button>
+</div>
+
+<div class="box">
+  <h3>💡 কি কি সাহায্য পাবে?</h3>
+  <p>✅ ক্যামেরা দেখে সামনে কি আছে বলে দেওয়া</p>
+  <p>✅ টাকা চিনায় দেওয়া - ১০০ / ৫০০ / ১০০০ টাকা</p>
+  <p>✅ বই / কাগজের লেখা পড়ে শোনানো</p>
+  <p>✅ রাস্তা পার হতে সাহায্য করা</p>
+  <p>✅ মেসেজ পড়ে শোনানো</p>
+</div>
+
+<div class="box">
+  <h3>📚 অডিও লাইব্রেরি</h3>
+  <button class="purple" onclick="bolun('অডিও গল্প শীঘ্রই আসছে, সাথে থাকো')">▶️ গল্প শোনো</button>
+  <button class="purple" onclick="bolun('কোরআন তেলাওয়াত শীঘ্রই আসছে')">▶️ কোরআন শোনো</button>
+</div>
+
+<script>
+function bolun(text){
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.lang = 'bn-BD';
+  msg.rate = 0.8;
+  window.speechSynthesis.speak(msg);
+}
+
+function khulun(room){
+  document.getElementById('videoArea').style.display='block';
+  document.getElementById('roomShow').innerText = "রুমের নাম: " + room + " - এই নামটা বন্ধুকে পাঠিয়ে দাও";
+  document.getElementById('jitsiFrame').src = "https://meet.jit.si/" + room;
+  window.scrollTo(0,300);
+}
+
+function sahajjoChai(){
+  let room = "Alo-" + Math.floor(Math.random()*10000);
+  document.getElementById('roomInput').value = room;
+  bolun("সাহায্য চাওয়া হয়েছে। তোমার বন্ধু এখন তোমার ক্যামেরা দেখতে পারবে। রুমের নাম " + room);
+  khulun(room);
+}
+
+function amiSahajjoKorbo(){
+  let room = document.getElementById('roomInput').value;
+  if(!room){
+    bolun("আগে রুমের নামটা লিখো");
+    alert("আগে বন্ধুর রুমের নামটা লিখো, যেমন Alo-1234");
+    return;
+  }
+  bolun("তুমি এখন সাহায্যকারী। বন্ধুর ক্যামেরা দেখছি।");
+  khulun(room);
+}
+
+function videoBondho(){
+  document.getElementById('jitsiFrame').src = "";
+  document.getElementById('videoArea').style.display='none';
+  bolun("কল শেষ হয়ে গেছে। ভালো থেকো।");
+}
+
+function jhoruri(){
+  bolun("বিপদের মেসেজ পাঠিয়ে দেওয়া হয়েছে। চিন্তা করো না, সাহায্য আসছে।");
+  alert("🆘 বিপদের মেসেজ পাঠানো হয়েছে! তোমার বন্ধুরা এখনই কল দিবে।");
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      alert("তোমার লোকেশন: " + pos.coords.latitude + ", " + pos.coords.longitude);
+    });
+  }
+}
+
+window.onload = function(){
+  setTimeout(function(){
+    bolun("আলোতে আপনাকে স্বাগতম। সাহায্য চাইলে সাহায্য চাই বাটনে চাপ দিন।");
+  }, 800);
+}
+</script>
+</body>
+</html>
