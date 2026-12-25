@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আলো - সাহায্যকারী | MT Platoon</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial; text-align:center; background:#EFF6FF; margin:0; padding:12px; padding-bottom:50px;}
+.top{background:#111827; color:white; padding:14px; border-radius:15px;}
+.top a{color:white; text-decoration:none; font-weight:bold;}
+h1{font-size:30px; color:#1A56DB;}
+button{width:100%; padding:16px; font-size:20px; font-weight:bold; border:none; border-radius:16px; margin:8px 0; color:white; cursor:pointer;}
+.blue{background:#1A56DB;} .green{background:#16A34A;} .red{background:#DC2626;} .purple{background:#7C3AED;} .orange{background:#EA580C;} .dark{background:#111827;}
+.box{background:white; padding:16px; border-radius:20px; margin-top:12px; text-align:left; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.box h3{margin:0 0 10px;}
+input{width:100%; padding:14px; font-size:18px; border-radius:12px; border:1px solid #ccc; text-align:center;}
+iframe{width:100%; height:400px; border-radius:15px; border:none; background:#000;}
+.small{font-size:14px; color:#555;}
+.logItem{background:#ECFDF5; padding:10px; border-radius:10px; margin:6px 0; border-left:5px solid #16A34A;}
+.msgItem{background:#F3F4F6; padding:10px; border-radius:10px; margin:6px 0; border-left:5px solid #1A56DB;}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">⬅️ Dashboard এ ফিরে যাও</a></div>
+<h1>👀 সাহায্যকারী প্যানেল</h1>
+<p><b>বন্ধুর সবকিছু তুমি এখান থেকে দেখবা</b></p>
+
+<div class="box">
+<h3>🔑 বন্ধুর রুম কোড লিখো</h3>
+<input id="roomInput" placeholder="যেমন Alo-1234">
+<button class="blue" onclick="connect()">📷 বন্ধুর ক্যামেরা + স্ক্রিন দেখো</button>
+<p id="roomShow" class="small"></p>
+<div id="videoArea" style="display:none;">
+<iframe id="jitsiFrame" allow="camera; microphone; fullscreen; display-capture"></iframe>
+<button class="purple" onclick="bolun('বন্ধু, আমি তোমাকে দেখছি। চিন্তা করো না, আমি আছি')">🔊 বন্ধুকে কথা বলে শোনাও</button>
+</div>
+</div>
+
+<div class="box">
+<h3>📍 বন্ধুর লোকেশন</h3>
+<button class="red" onclick="locChao()">📍 লোকেশন চাও</button>
+<p id="locText" class="small"></p>
+<button class="orange" onclick="locKhulo()" style="display:none;" id="locBtn">🗺️ ম্যাপে দেখো</button>
+</div>
+
+<div class="box">
+<h3>👣 বন্ধু কোথায় চাপ দিলো</h3>
+<div id="tapLog"><div class="logItem">এখনো কোনো চাপ দেওয়া হয় নাই</div></div>
+<button class="dark" onclick="testLog()">🧪 টেস্ট - চাপের হিসাব দেখো</button>
+</div>
+
+<div class="box">
+<h3>📩 বন্ধুর মেসেজ + কল</h3>
+<div id="inbox"></div>
+<input id="msgInput" placeholder="বন্ধুকে মেসেজ লিখো...">
+<button class="green" onclick="msgPathao()">📩 বন্ধুকে মেসেজ পাঠাও</button>
+<button class="purple" onclick="msgPoreShonao()">🔊 মেসেজ পড়ে শোনাও</button>
+</div>
+
+<script>
+let myLoc="";
+let msgs=[{n:"বন্ধু", t:"আমি সাহায্য চাই বাটনে চাপ দিয়েছি", time:"এখনই"}];
+function bolun(t){try{let m=new SpeechSynthesisUtterance(t); m.lang='bn-BD'; m.rate=0.85; speechSynthesis.speak(m);}catch(e){}}
+function connect(){
+  let r=document.getElementById('roomInput').value.trim();
+  if(!r){alert("আগে বন্ধুর রুম কোড লিখো"); return;}
+  document.getElementById('videoArea').style.display='block';
+  document.getElementById('roomShow').innerText="কানেক্টেড: "+r;
+  document.getElementById('jitsiFrame').src="https://meet.jit.si/"+r;
+  addLog("বন্ধুর ক্যামেরায় কানেক্ট হয়েছো - রুম "+r);
+  bolun("বন্ধুর ক্যামেরায় কানেক্ট হয়েছি।");
+}
+function addLog(t){
+  let box=document.getElementById('tapLog');
+  let d=document.createElement('div'); d.className="logItem"; d.innerText="👣 "+t+" - "+new Date().toLocaleTimeString('bn-BD');
+  box.prepend(d);
+}
+function testLog(){addLog("বন্ধু সাহায্য চাই বাটনে চাপ দিয়েছে");}
+function locChao(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(p){
+      myLoc="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;
+      document.getElementById('locText').innerText="বন্ধুর লোকেশন: "+p.coords.latitude+", "+p.coords.longitude;
+      document.getElementById('locBtn').style.display='block';
+      addLog("লোকেশন পাওয়া গেছে");
+    },function(){alert("লোকেশন Allow দাও");});
+  }
+}
+function locKhulo(){if(myLoc) window.open(myLoc,"_blank");}
+function inboxShow(){
+  let b=document.getElementById('inbox'); b.innerHTML="";
+  msgs.forEach(m=>{let d=document.createElement('div'); d.className="msgItem"; d.innerHTML="<b>"+m.n+"</b><br>"+m.t+"<br><span class='small'>"+m.time+"</span>"; b.appendChild(d);});
+}
+function msgPathao(){
+  let t=document.getElementById('msgInput').value.trim(); if(!t) return;
+  msgs.unshift({n:"তুমি", t:t, time:"এখনই"}); document.getElementById('msgInput').value=""; inboxShow(); bolun("মেসেজ পাঠানো হয়েছে। "+t); addLog("বন্ধুকে মেসেজ পাঠিয়েছো");
+}
+function msgPoreShonao(){let s=""; msgs.forEach(m=>{s+=m.n+" বলেছে, "+m.t+"। ";}); bolun(s);}
+inboxShow();
+</script>
+</body>
+</html>
