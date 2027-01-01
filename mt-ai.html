@@ -31,7 +31,7 @@ button{width:50px;height:50px;flex:none;border-radius:50%;background:#c8a951;col
 let WORKER="https://fancy-bar-8def.ratonmohonto7462.workers.dev";
 let GITHUB_USER="ratonmohonto2482", GITHUB_REPO="MT-AI";
 let role=localStorage.getItem('mt_role')||'COMMAND';
-let allBooks="", siteData="লোড হইতেছে", pageCache={};
+let allBooks="", siteData="লোড হইতেছে", pageCache={}, bookNames="";
 let myLinks=`বাংলাদেশ আর্মি: https://www.army.mil.bd/ জয়েন আর্মি: https://join.army.mil.bd/ সৈনিক আবেদন: http://sainik.teletalk.com.bd/ ISPR: https://ispr.gov.bd/ ক্যাডেট কলেজ: https://cadetcollege.army.mil.bd/ প্রতিরক্ষা মন্ত্রণালয়: https://mod.gov.bd/ উইকিপিডিয়া বাংলাদেশ সেনাবাহিনী: https://bn.wikipedia.org/wiki/বাংলাদেশ_সেনাবাহিনী আর্মি চাকরির বিজ্ঞপ্তি: https://bdgovtnotice.com/bangladesh-army-job-circular/`;
 let pages=["vehicle.html","vehicle-detail.html","vehicle-problem.html","contact.html","duty.html","diba.html","ratri.html","seniority.html","parts.html","add-parts.html","km.html","km-list.html","qr.html","officers.html","career.html","leave-card-maker.html","required.html","instruction.html","helper.html","alo.html","group.html","4bir.html","mt-platoon.html","mtpm.html","store-toking/","home/live-convoy/"];
 function addText(t,cls){let d=document.createElement("div");d.className=cls;d.innerText=t;document.getElementById('chat').appendChild(d);document.getElementById('chat').scrollTop=999999;return d;}
@@ -44,6 +44,7 @@ async function loadBooks(){
   let files=await res.json();
   if(!Array.isArray(files))throw new Error(files.message||"GitHub error");
   let txt=files.filter(f=>f.name.toLowerCase().endsWith(".txt"));
+  bookNames=txt.map((f,i)=>(i+1)+". "+f.name).join("\n");
   let parts=await Promise.all(txt.map(async f=>{try{let r=await fetchT(f.download_url,20000);return "\n\n--- "+f.name+" ---\n"+await r.text();}catch(e){return "";}}));
   allBooks=parts.join("");
   document.getElementById('status').innerText="4 BIR MT • "+role+" • "+txt.length+"টা বই পড়া হইছে";
@@ -98,7 +99,7 @@ async function ask(){
  input.value="";addText(q,"me");
  let loading=addText("খুঁজতেছি...","ai");
  let pageHit=await searchPages(q);
- let prompt="তুমি MT AI, 4 BIR MT-এর সহকারী। সবসময় বাংলায় উত্তর দিবে, প্রশ্ন Banglish বা ইংরেজিতে হইলেও বাংলায় উত্তর দিবে। খালি ব্যবহারকারী ইংরেজিতে কইতে কইলে ইংরেজিতে কইবে। ব্যবহারকারী এখন "+role+" হিসাবে ঢুকছে। নিচের ওয়েবসাইটের তথ্য, বইয়ের অংশ আর লিংক ব্যবহার কইরা উত্তর দাও। ওয়েবসাইটের তথ্যে উত্তর থাকলে ওইখান থাইকাই দাও, বইতে থাকলে বই থাইকা দাও। কোন পাতায় গেলে পাওয়া যাইবো জানলে পাতার নামটাও কইয়া দাও।\n\nওয়েবসাইটের তথ্য:\n"+siteData+"\n\nপাতায় খুঁইজা পাওয়া:\n"+pageHit+"\n\nলিংক:\n"+myLinks+"\n\nবইয়ের অংশ:\n"+findPart(q)+"\n\nপ্রশ্ন: "+q;
+ let prompt="তুমি MT AI, 4 BIR MT-এর সহকারী। সবসময় বাংলায় উত্তর দিবে, প্রশ্ন Banglish বা ইংরেজিতে হইলেও বাংলায় উত্তর দিবে। খালি ব্যবহারকারী ইংরেজিতে কইতে কইলে ইংরেজিতে কইবে। ব্যবহারকারী এখন "+role+" হিসাবে ঢুকছে। প্রথমে নিচের ওয়েবসাইটের তথ্য আর বইতে খুঁজবে, ওইখানে থাকলে ওইখান থাইকাই উত্তর দিবে। ওইখানে না থাকলে তুমি নিজের জানা থাইকা উত্তর দিবে, 'তথ্য নাই' কইবে না। কোন পাতায় গেলে পাওয়া যাইবো জানলে পাতার নামটাও কইয়া দাও।\n\nওয়েবসাইটের তথ্য:\n"+siteData+"\n\nপাতায় খুঁইজা পাওয়া:\n"+pageHit+"\n\nলিংক:\n"+myLinks+"\n\nমোট বইয়ের নামের লিস্ট:\n"+bookNames+"\n\nবইয়ের অংশ:\n"+findPart(q)+"\n\nপ্রশ্ন: "+q;
  try{
   let res=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt})});
   let data=await res.json();
