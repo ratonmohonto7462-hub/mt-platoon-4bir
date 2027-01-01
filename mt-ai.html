@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0a1a0f;color:#fff;height:100vh;display:flex;flex-direction:column}
+.top{background:#122e18;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.back{font-size:24px;cursor:pointer}.logo{width:42px;height:42px;border-radius:50%}
+.top b{font-size:18px}.role{font-size:11px;color:#c8a951;font-weight:900}
+#chat{flex:1;overflow:auto;padding:14px}
+.msg{max-width:85%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.5;font-size:15px;white-space:pre-line}
+.ai{background:#132a18;border:1px solid #1e4a28}
+.me{background:#c8a951;color:#0f2110;margin-left:auto;font-weight:700}
+.bar{display:flex;gap:8px;padding:10px;background:#122e18}
+.bar input{flex:1;border:1px solid #c8a951;background:#0f2110;color:#fff;border-radius:24px;padding:12px 16px;outline:none;font-size:15px}
+.bar button{border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer}
+#micBtn{background:#1e4a28;color:#fff}#sendBtn{background:#c8a951}
+.quick{display:flex;gap:8px;overflow:auto;padding:8px 10px}
+.quick button{background:#132a18;color:#c8ffc8;border:1px solid #1e4a28;border-radius:20px;padding:8px 14px;white-space:nowrap;cursor:pointer}
+</style></head><body>
+<div class="top"><div class="back" onclick="history.back()">⬅️</div><img class="logo" src="mt-ai-logo.png"><div><b>MT AI</b><br><span class="role" id="roleText"></span></div></div>
+<div class="quick">
+<button onclick="ask('আজকে ডিউটি কার কার')">আজকের ডিউটি</button>
+<button onclick="ask('সিনিয়রিটি লিস্ট দাও')">সিনিয়রিটি</button>
+<button onclick="ask('মোট গাড়ি কয়টা')">মোট গাড়ি</button>
+<button onclick="ask('মোট লোক কয়জন')">মোট লোক</button>
+<button onclick="ask('সুটি সিনিয়রিটি টপ ৩')">সুটি টপ ৩</button>
+</div>
+<div id="chat"></div>
+<div class="bar"><button id="micBtn" onclick="mic()">🎤</button><input id="q" placeholder="MT AI কে জিজ্ঞাসা করো..." onkeydown="if(event.key=='Enter')send()"><button id="sendBtn" onclick="send()">➤</button></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {getFirestore,collection,getDocs,query,where} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const seniorityConfig={apiKey:"AIzaSyBGiXYT6hsfbe5UzjqZEB7cfs7Oz8uKxYc",authDomain:"admin-clk.firebaseapp.com",projectId:"admin-clk",storageBucket:"admin-clk.firebasestorage.app",messagingSenderId:"515452290143",appId:"1:515452290143:web:42c55faae53fe3eb5907ea"};
+const dutyCfg={apiKey:"AIzaSyA20sb3YtRdC8DitkUThITrfg3c8kNDdHU",authDomain:"mt-platoon-c408a.firebaseapp.com",projectId:"mt-platoon-c408a",storageBucket:"mt-platoon-c408a.firebasestorage.app",messagingSenderId:"431652749602",appId:"1:431652749602:web:891152974fae7d0895657b"};
+const sDB=getFirestore(initializeApp(seniorityConfig,"sApp"));
+const dDB=getFirestore(initializeApp(dutyCfg,"dApp"));
+
+let role=localStorage.getItem('mt_role')||'COMMAND';
+document.getElementById('roleText').innerText=role;
+
+let seniority=[],vehicles=[],duty=[];
+function add(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.innerText=t;document.getElementById('chat').appendChild(d);d.scrollIntoView();}
+function days(j){let d=new Date(j);return isNaN(d)?0:Math.floor((new Date()-d)/86400000);}
+
+async function load(){
+ add('আসসালামুয়ালাইকুম। আমি MT AI। তথ্য লোড হইতেছে...','ai');
+ try{let s=await getDocs(collection(sDB,"seniority"));s.forEach(x=>{let c=x.data();if(c.nam)seniority.push(c);});
+ seniority.sort((a,b)=>new Date(a.jogdan)-new Date(b.jogdan));}catch(e){}
+ try{let v=await getDocs(collection(sDB,"vehicles"));v.forEach(x=>vehicles.push(x.data()));}catch(e){}
+ try{let now=new Date(),isDay=now.getHours()>=6&&now.getHours()<18;
+ let dmy=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+now.getFullYear();
+ let snap=await getDocs(query(collection(dDB,isDay?"dibaDuty":"ratriRoster"),where("date","==",dmy)));
+ snap.forEach(x=>duty.push(x.data()));}catch(e){}
+ add('তথ্য লোড হইছে। জিজ্ঞাসা করো, যেমন: আজকে ডিউটি কার, সিনিয়রিটি লিস্ট, মোট গাড়ি কয়টা।','ai');
+}
+load();
+
+window.ask=function(t){document.getElementById('q').value=t;send();}
+window.send=function(){
+ let q=document.getElementById('q').value.trim();if(!q)return;
+ document.getElementById('q').value='';add(q,'me');
+ let s=q.toLowerCase(),ans='';
+ if(s.includes('ডিউটি')||s.includes('duty')){
+   ans=duty.length?('আজকে ডিউটিতে '+duty.length+' জন:\n'+duty.map((d,i)=>(i+1)+'. '+Object.values(d).join(' ')).join('\n')):'আজকের ডিউটির তথ্য পাই নাই।';
+ }else if(s.includes('সুটি')||s.includes('suty')){
+   ans='সুটি সিনিয়রিটি টপ ৩:\n'+seniority.slice(0,3).map((p,i)=>(i+1)+'. '+p.podobi+' '+p.nam+' - '+days(p.jogdan)+' দিন').join('\n');
+ }else if(s.includes('সিনিয়রিটি')||s.includes('seniority')||s.includes('লিস্ট')){
+   ans='সিনিয়রিটি লিস্ট ('+seniority.length+' জন):\n'+seniority.map((p,i)=>(i+1)+'. '+p.podobi+' '+p.nam).join('\n');
+ }else if(s.includes('গাড়ি')||s.includes('vehicle')){
+   ans='মোট গাড়ি '+vehicles.length+' টা।';
+ }else if(s.includes('লোক')||s.includes('manpower')||s.includes('কয়জন')){
+   ans='মোট লোক '+seniority.length+' জন।';
+ }else{
+   let f=seniority.filter(p=>(p.nam||'').toLowerCase().includes(s)||s.includes((p.nam||'').toLowerCase()));
+   ans=f.length?f.map(p=>p.podobi+' '+p.nam+'\nযোগদান: '+(p.jogdan||'-')+'\nদিন: '+days(p.jogdan)).join('\n\n')
+   :'এইটা আমি এখনো বুঝি নাই। ডিউটি, সিনিয়রিটি, গাড়ি, লোক, এইগুলা জিজ্ঞাসা করো।';
+ }
+ setTimeout(()=>add(ans,'ai'),300);
+}
+window.mic=function(){
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){alert('এই ফোনে মুখে বলা চলবো না');return;}
+ let r=new R();r.lang='bn-BD';r.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;send();};r.start();
+}
+</script></body></html>
