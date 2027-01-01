@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>MT AI</title>
 <style>
-*{box-sizing:border-box}html,body{height:100dvh;overflow:hidden}body{font-family:sans-serif;background:#0a1a0f;color:#fff;margin:0;display:flex;flex-direction:column}
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{font-family:sans-serif;background:#0a1a0f;color:#fff;margin:0;display:flex;flex-direction:column;position:fixed;inset:0}
 header{background:#122e18;padding:10px 14px;display:flex;align-items:center;gap:12px;border-bottom:2px solid #c8a951;flex:none}
 .back{font-size:24px;cursor:pointer}.logo{width:46px;height:46px;border-radius:50%;object-fit:cover}
 header h2{margin:0}header h2 span{color:#c8a951}header small{color:#8aa88f}
@@ -28,6 +28,18 @@ button{width:50px;height:50px;flex:none;border-radius:50%;background:#c8a951;col
 <div id="chat"></div>
 <div class="bottom"><button id="micBtn" onclick="mic()">🎤</button><input id="q" placeholder="মেসেজ লিখুন..." onkeydown="if(event.key=='Enter')ask()"><button onclick="ask()">➤</button></div>
 <script>
+function fitKeyboard(){
+ if(window.visualViewport){
+  document.body.style.height=window.visualViewport.height+"px";
+  document.body.style.top=window.visualViewport.offsetTop+"px";
+  document.getElementById('chat').scrollTop=999999;
+ }
+}
+if(window.visualViewport){
+ window.visualViewport.addEventListener('resize',fitKeyboard);
+ window.visualViewport.addEventListener('scroll',fitKeyboard);
+}
+fitKeyboard();
 let WORKER="https://fancy-bar-8def.ratonmohonto7462.workers.dev";
 let GITHUB_USER="ratonmohonto2482", GITHUB_REPO="MT-AI";
 let role=localStorage.getItem('mt_role')||'COMMAND';
